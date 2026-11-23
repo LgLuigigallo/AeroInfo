@@ -43,7 +43,11 @@ assert(
 
 // 3. Verify that candidate IATAs are present in STATIC_SEO_APPROVED_IATAS
 const seoAirportsFile = readFileSync('src/lib/seo/airports.ts', 'utf8');
-const expectedIatas = ['VCE', 'CTA', 'PMO', 'FLR', 'TRN', 'VRN', 'CAG', 'LPA', 'TFS', 'IST', 'BRU', 'SIN'];
+const expectedIatas = [
+  'VCE', 'CTA', 'PMO', 'FLR', 'TRN', 'VRN', 'CAG', 'LPA', 'TFS', 'IST', 'BRU', 'SIN',
+  'OPO', 'SVQ', 'VLC', 'AGP', 'ALC', 'MAN', 'EDI', 'BHX', 'NCE', 'LYS', 'MRS', 'GVA',
+  'BSL', 'HAM', 'DUS', 'OSL', 'BGO', 'DOH', 'BDS', 'TSF'
+];
 for (const iata of expectedIatas) {
   assert(
     seoAirportsFile.includes(`'${iata}'`),
@@ -55,8 +59,27 @@ for (const iata of expectedIatas) {
 assert(
   seoAirportsFile.includes('aena.es') &&
   seoAirportsFile.includes('enac.gov.it') &&
-  seoAirportsFile.includes('aeroportidipuglia.it'),
+  seoAirportsFile.includes('aeroportidipuglia.it') &&
+  seoAirportsFile.includes('avinor.no') &&
+  seoAirportsFile.includes('dohahamadairport.com'),
   'evaluateAirportSeoQuality must include official authority domains'
 );
+
+// 5. Verify 3-day research & insertion cron cadence in vercel.json
+const vercelJson = JSON.parse(readFileSync('vercel.json', 'utf8'));
+assert(
+  vercelJson.crons?.[0]?.schedule === '0 3 */3 * *',
+  'vercel.json must schedule cron sync every 3 days (0 3 */3 * *)'
+);
+
+// 6. Verify AVIATION_REGISTRY contains the 20 new curated airports
+const registryFile = readFileSync('src/lib/compiler/aviation-registry.ts', 'utf8');
+const new20Iatas = ['OPO', 'SVQ', 'VLC', 'AGP', 'ALC', 'MAN', 'EDI', 'BHX', 'NCE', 'LYS', 'MRS', 'GVA', 'BSL', 'HAM', 'DUS', 'OSL', 'BGO', 'DOH', 'BDS', 'TSF'];
+for (const iata of new20Iatas) {
+  assert(
+    registryFile.includes(`${iata}:`),
+    `AVIATION_REGISTRY must contain definition for ${iata}`
+  );
+}
 
 console.log('✅ ALL AUTONOMOUS EXPANSION TESTS PASSED SUCCESSFULLY!');

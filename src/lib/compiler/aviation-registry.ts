@@ -3708,6 +3708,3226 @@ export const AVIATION_REGISTRY: Record<string, Airport> = {
       }
     ]
   },
+
+  // PORTOGALLO - Aeroporto Francisco Sá Carneiro di Porto (OPO)
+  OPO: {
+    id: "opo",
+    iata: "OPO",
+    icao: "LPPR",
+    name_it: "Aeroporto Francisco Sá Carneiro di Porto",
+    name_en: "Porto Francisco Sá Carneiro Airport",
+    name_es: "Aeropuerto Francisco Sá Carneiro de Oporto",
+    city_it: "Porto",
+    city_en: "Porto",
+    city_es: "Oporto",
+    country_it: "Portogallo",
+    country_en: "Portugal",
+    country_es: "Portugal",
+    countryCode: "PT",
+    officialWebsite: "https://www.aeroportoporto.pt",
+    coordinates: {
+      lat: 41.2481,
+      lng: -8.6814
+    },
+    difficultyRating: 2,
+    difficultyLabel_it: "Moderno ed efficiente con collegamento metro diretto",
+    difficultyLabel_en: "Modern and efficient with direct metro connection",
+    averageSecurityWaitMin: 12,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 2.5
+    },
+    navigationAdvice_it: "Terminal unico luminoso e ben organizzato su tre piani. I controlli di sicurezza si trovano al terzo piano partenze. I gate Schengen e non-Schengen sono facilmente raggiungibili a piedi.",
+    navigationAdvice_en: "Single well-organized terminal across three levels. Security checkpoints are located on the third floor departure area. Schengen and non-Schengen gates are easily reachable on foot.",
+    securityPolicy: {
+      has3DScanners: false,
+      scannersNote_it: "Scanner radiogeni convenzionali. Obbligatorio estrarre liquidi e grandi dispositivi elettronici.",
+      scannersNote_en: "Standard X-ray scanners. Liquids and large electronic devices must be removed and placed in separate trays.",
+      liquidsAllowance_it: "Massimo 100ml per contenitore in sacchetto trasparente richiudibile da 1 litro",
+      liquidsAllowance_en: "Max 100ml per container in a transparent resealable 1-litre plastic bag",
+      liquidsMustBeRemoved: true,
+      liquidsNote_it: "I contenitori superiori a 100ml non sono consentiti al controllo di sicurezza, eccetto medicinali essenziali e alimenti per neonati.",
+      liquidsNote_en: "Containers larger than 100ml are not permitted through security screening, except baby food and prescribed liquid medication.",
+      electronicsInBag: false,
+      electronicsNote_it: "Computer portatili, tablet e altri grandi dispositivi elettronici devono essere estratti dal bagaglio.",
+      electronicsNote_en: "Laptops, tablets, and large electronics must be removed from hand luggage and placed in screening trays.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni ammessi nel bagaglio a mano con batterie LiPo sotto i 100Wh protette da cortocircuito.",
+      dronePolicy_en: "Drones allowed in cabin baggage only with LiPo batteries under 100Wh protected against short circuit.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Solo bagaglio a mano fino a 100Wh (massimo 2 unità di scorta per passeggero). Vietati in stiva.",
+      powerbankPolicy_en: "Hand luggage only up to 100Wh (maximum 2 spare units per passenger). Strictly forbidden in checked baggage.",
+      officialSourceUrl: "https://www.aeroportoporto.pt/en/opo/passenger-guide/security-control",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "main",
+      name: "Terminal Principal",
+      transferInfo_it: "Unico terminal passeggeri integrato per voli nazionali, europei e intercontinentali.",
+      transferInfo_en: "Single integrated passenger terminal handling all domestic, European, and intercontinental flights."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "TAP Air Portugal",
+      iataCode: "TP",
+      terminal: "Terminal Principal",
+      checkInZone: "Zona A/B"
+    },
+      {
+      airlineName: "Ryanair",
+      iataCode: "FR",
+      terminal: "Terminal Principal",
+      checkInZone: "Zona C"
+    },
+      {
+      airlineName: "EasyJet",
+      iataCode: "U2",
+      terminal: "Terminal Principal",
+      checkInZone: "Zona B"
+    }
+    ],
+    venues: [
+      {
+      id: "opo-dutyfree",
+      name: "Porto Duty Free Store",
+      category: "duty_free",
+      terminal: "Terminal Principal",
+      location: "Airside Partenze",
+      hours: "04:30 - 23:00",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Profumi, cosmetici, vini di Porto e souvenir.",
+      highlightNote_en: "Fragrances, cosmetics, Port wines, and souvenirs."
+    },
+      {
+      id: "opo-alemanha",
+      name: "Cervejaria Nortada & Café",
+      category: "cafe",
+      terminal: "Terminal Principal",
+      location: "Airside Gate 15",
+      hours: "05:00 - 22:30",
+      isEarlyMorning: true,
+      serviceType: "coffee_snack",
+      highlightNote_it: "Birre artigianali locali, pasteis de nata e caffè espresso.",
+      highlightNote_en: "Local craft beers, pasteis de nata, and espresso."
+    }
+    ],
+    transports: [
+      {
+      id: "opo-metro",
+      type: "metro",
+      name_it: "Metro do Porto (Linha E Violeta)",
+      name_en: "Metro do Porto (Line E Violet)",
+      duration: "28 min",
+      frequency: "Ogni 20-30 min",
+      estimatedCost: "2,15 €",
+      pickupLocation_it: "Stazione sotterranea Aeroporto",
+      pickupLocation_en: "Underground airport metro station",
+      details_it: "La Linea E collega direttamente l’aeroporto al centro di Porto (stazione Trindade) ogni 20-30 minuti.",
+      details_en: "Metro Line E connects the airport directly to downtown Porto (Trindade station) every 20-30 minutes."
+    },
+      {
+      id: "opo-bus",
+      type: "bus",
+      name_it: "STCP Bus 601 & 602",
+      name_en: "STCP Bus 601 & 602",
+      duration: "45 min",
+      frequency: "Ogni 25 min",
+      estimatedCost: "2,50 €",
+      pickupLocation_it: "Fermata bus fronte Arrivi",
+      pickupLocation_en: "Bus stop outside Arrivals",
+      details_it: "Autobus urbani STCP con corse frequenti per Cordoaria e Boavista.",
+      details_en: "STCP urban buses running frequently towards Cordoaria and Boavista."
+    }
+    ],
+    amenities: [
+      {
+      id: "opo-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito Illimitato",
+      title_en: "Free Unlimited Wi-Fi",
+      location_it: "Intero terminal",
+      location_en: "Entire terminal building",
+      details_it: "Wi-Fi gratuito ad alta velocità illimitato disponibile in tutta la struttura.",
+      details_en: "Free unlimited high-speed Wi-Fi available throughout the terminal."
+    },
+      {
+      id: "opo-power",
+      category: "power_charging",
+      title_it: "Stazioni di Ricarica Dispositivi",
+      title_en: "Device Charging Stations",
+      location_it: "Presso i gate d’imbarco",
+      location_en: "At departure gates",
+      details_it: "Colonnine di ricarica con porte USB e prese standard europee.",
+      details_en: "Charging stations equipped with USB sockets and European outlets.",
+      availability: "moderate"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // SPAGNA - Aeroporto di Siviglia-San Pablo (SVQ)
+  SVQ: {
+    id: "svq",
+    iata: "SVQ",
+    icao: "LEZL",
+    name_it: "Aeroporto di Siviglia-San Pablo",
+    name_en: "Seville San Pablo Airport",
+    name_es: "Aeropuerto de Sevilla",
+    city_it: "Siviglia",
+    city_en: "Seville",
+    city_es: "Sevilla",
+    country_it: "Spagna",
+    country_en: "Spain",
+    country_es: "España",
+    countryCode: "ES",
+    officialWebsite: "https://www.aena.es",
+    coordinates: {
+      lat: 37.418,
+      lng: -5.8931
+    },
+    difficultyRating: 1,
+    difficultyLabel_it: "Aerostazione compatta con architettura andalusa",
+    difficultyLabel_en: "Compact terminal with traditional Andalusian architecture",
+    averageSecurityWaitMin: 10,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 2.5
+    },
+    navigationAdvice_it: "Terminal passeggeri recentemente rinnovato e ampliato. Il controllo di sicurezza è situato al piano 1 partenze con percorsi lineari verso i gate da 1 a 14.",
+    navigationAdvice_en: "Recently renovated and expanded passenger terminal. Security checkpoint is located on level 1 departures with straightforward paths towards gates 1 to 14.",
+    securityPolicy: {
+      has3DScanners: false,
+      scannersNote_it: "Scanner radiogeni convenzionali Aena. Necessario separare liquidi ed elettronica nelle vaschette.",
+      scannersNote_en: "Standard Aena X-ray screening. Liquids and electronic items must be placed into separate screening trays.",
+      liquidsAllowance_it: "Massimo 100ml per flacone all’interno di una busta trasparente da 1 litro",
+      liquidsAllowance_en: "Max 100ml per bottle inside a single transparent 1-litre resealable bag",
+      liquidsMustBeRemoved: true,
+      liquidsNote_it: "Tutti i flaconi superiori a 100ml devono essere riposti nel bagaglio da stiva.",
+      liquidsNote_en: "All containers exceeding 100ml must be packed in hold baggage.",
+      electronicsInBag: false,
+      electronicsNote_it: "Computer portatili, tablet ed e-reader vanno estratti e mostrati separatamente.",
+      electronicsNote_en: "Laptops, tablets, and e-readers must be taken out of bags for inspection.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni consentiti in cabina se conformi ai limiti di peso e con batterie entro i 100Wh.",
+      dronePolicy_en: "Drones permitted in cabin luggage if within size limits and batteries under 100Wh.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Ammessi solo nel bagaglio a mano fino a 100Wh per prevenire incendi in stiva.",
+      powerbankPolicy_en: "Allowed in cabin baggage only up to 100Wh to prevent hold fire hazards.",
+      officialSourceUrl: "https://www.aena.es/es/pasajeros/controles-seguridad.html",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "t1",
+      name: "Terminal 1",
+      transferInfo_it: "Terminal unico disposto su due livelli principali con area arrivi al piano terra e partenze al primo piano.",
+      transferInfo_en: "Single terminal arranged across two main levels with arrivals on ground floor and departures on first floor."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "Ryanair",
+      iataCode: "FR",
+      terminal: "Terminal 1",
+      checkInZone: "Banchi 1-15"
+    },
+      {
+      airlineName: "Vueling",
+      iataCode: "VY",
+      terminal: "Terminal 1",
+      checkInZone: "Banchi 16-28"
+    },
+      {
+      airlineName: "Iberia",
+      iataCode: "IB",
+      terminal: "Terminal 1",
+      checkInZone: "Banchi 29-36"
+    }
+    ],
+    venues: [
+      {
+      id: "svq-dutyfree",
+      name: "Sevilla Duty Free",
+      category: "duty_free",
+      terminal: "Terminal 1",
+      location: "Partenze Piano 1",
+      hours: "05:30 - 22:30",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Prodotti tipici andalusi, olio extravergine, liquori e profumeria.",
+      highlightNote_en: "Andalusian regional olive oils, local spirits, and cosmetics."
+    },
+      {
+      id: "svq-tapas",
+      name: "La Bellota Tapas Bar",
+      category: "dining",
+      terminal: "Terminal 1",
+      location: "Airside Gate 5",
+      hours: "06:00 - 22:00",
+      serviceType: "table_service",
+      highlightNote_it: "Jamón ibérico di qualità, tapas tradizionali e vino tinto.",
+      highlightNote_en: "High quality Iberian ham, traditional tapas, and Spanish wines."
+    }
+    ],
+    transports: [
+      {
+      id: "svq-ea",
+      type: "bus",
+      name_it: "TUSSAM Línea Especial Aeropuerto (EA)",
+      name_en: "TUSSAM Airport Express Line (EA)",
+      duration: "35 min",
+      frequency: "Ogni 15-20 min",
+      estimatedCost: "4,00 €",
+      pickupLocation_it: "Fronte uscita Arrivi Piano Terra",
+      pickupLocation_en: "Outside Arrivals Ground Level",
+      details_it: "Bus navetta rapido EA tra l’aeroporto e Plaza de Armas con fermate intermedie a Santa Justa FS.",
+      details_en: "EA express shuttle bus connecting the airport to Plaza de Armas with stops at Santa Justa train station."
+    },
+      {
+      id: "svq-taxi",
+      type: "taxi",
+      name_it: "Taxi Ufficiale Siviglia (Tariffa Única)",
+      name_en: "Official Seville Taxi (Flat Rate)",
+      duration: "20 min",
+      frequency: "Disponibile h24",
+      estimatedCost: "25,00 - 28,00 €",
+      pickupLocation_it: "Piazzale taxi uscite arrivi",
+      pickupLocation_en: "Taxi rank directly outside arrivals",
+      details_it: "Tariffa fissa aeroportuale ufficiale per il centro urbano di Siviglia (circa 25-28 euro a seconda dell’orario).",
+      details_en: "Official flat taxi fare to central Seville (approx 25-28 EUR depending on weekday/night timetable)."
+    }
+    ],
+    amenities: [
+      {
+      id: "svq-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito Aena",
+      title_en: "Free Aena Wi-Fi",
+      location_it: "Intero terminal",
+      location_en: "Throughout passenger terminal",
+      details_it: "Rete Wi-Fi gratuita \"AIRPORT FREE WIFI AENA\" ad accesso illimitato in tutto il terminal.",
+      details_en: "Free unlimited Wi-Fi network \"AIRPORT FREE WIFI AENA\" available throughout the terminal building."
+    },
+      {
+      id: "svq-power",
+      category: "power_charging",
+      title_it: "Colonnine Ricarica Dispositivi",
+      title_en: "Device Charging Units",
+      location_it: "Zona gate 1-14",
+      location_en: "Gate boarding area 1-14",
+      details_it: "Postazioni per ricaricare smartphone e computer portatili.",
+      details_en: "Workstations with outlets for charging phones and laptops.",
+      availability: "moderate"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // SPAGNA - Aeroporto di Valencia-Manises (VLC)
+  VLC: {
+    id: "vlc",
+    iata: "VLC",
+    icao: "LEVC",
+    name_it: "Aeroporto di Valencia-Manises",
+    name_en: "Valencia Manises Airport",
+    name_es: "Aeropuerto de Valencia",
+    city_it: "Valencia",
+    city_en: "Valencia",
+    city_es: "Valencia",
+    country_it: "Spagna",
+    country_en: "Spain",
+    country_es: "España",
+    countryCode: "ES",
+    officialWebsite: "https://www.aena.es",
+    coordinates: {
+      lat: 39.4893,
+      lng: -0.4816
+    },
+    difficultyRating: 1,
+    difficultyLabel_it: "Scorrevole con due linee di metropolitana diretta",
+    difficultyLabel_en: "Smooth hub with two direct metro underground lines",
+    averageSecurityWaitMin: 11,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 2.5
+    },
+    navigationAdvice_it: "Due terminal passeggeri interconnessi (T1 e Terminal Regionale). I controlli di sicurezza centralizzati si trovano al primo piano. La stazione della metropolitana è situata al piano interrato.",
+    navigationAdvice_en: "Two interconnected passenger terminals (T1 and Regional Terminal). Centralized security screening is located on level 1. Metro station is located directly on the basement floor.",
+    securityPolicy: {
+      has3DScanners: false,
+      scannersNote_it: "Scanner radiogeni Aena tradizionali. Liquidi ed elettronica devono essere separati.",
+      scannersNote_en: "Traditional Aena X-ray scanners. Liquids and electronic equipment must be placed separately.",
+      liquidsAllowance_it: "Massimo 100ml per contenitore in sacchetto richiudibile trasparente da 1 litro",
+      liquidsAllowance_en: "Max 100ml per container in a transparent resealable 1-litre plastic bag",
+      liquidsMustBeRemoved: true,
+      liquidsNote_it: "I liquidi oltre 100ml sono proibiti ai varchi di sicurezza e devono viaggiare in stiva.",
+      liquidsNote_en: "Liquids over 100ml are prohibited at checkpoints and must be stowed in checked baggage.",
+      electronicsInBag: false,
+      electronicsNote_it: "Tutti i laptop e i tablet devono essere estratti e posti in vaschetta.",
+      electronicsNote_en: "All laptops and tablets must be removed and placed into trays for screening.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni ammessi nel bagaglio a mano con batterie entro i 100Wh con morsetti isolati.",
+      dronePolicy_en: "Drones permitted in cabin baggage with batteries under 100Wh with terminals protected.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Ammessi solo in cabina fino a 100Wh. Vietato imbarcarli nella stiva dell’aereo.",
+      powerbankPolicy_en: "Permitted in cabin luggage only up to 100Wh. Forbidden in aircraft hold luggage.",
+      officialSourceUrl: "https://www.aena.es/es/pasajeros/controles-seguridad.html",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "t1",
+      name: "Terminal 1 & Regionale",
+      transferInfo_it: "Terminal principale collegato direttamente all’area regionale per tutti i voli nazionali e internazionali.",
+      transferInfo_en: "Main terminal seamlessly connected to the regional section handling all domestic and international flights."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "Ryanair",
+      iataCode: "FR",
+      terminal: "Terminal 1",
+      checkInZone: "Banchi 1-20"
+    },
+      {
+      airlineName: "Vueling",
+      iataCode: "VY",
+      terminal: "Terminal 1",
+      checkInZone: "Banchi 21-32"
+    },
+      {
+      airlineName: "Air Europa",
+      iataCode: "UX",
+      terminal: "Terminal 1",
+      checkInZone: "Banchi 33-40"
+    }
+    ],
+    venues: [
+      {
+      id: "vlc-dutyfree",
+      name: "Valencia Duty Free",
+      category: "duty_free",
+      terminal: "Terminal 1",
+      location: "Partenze Piano 1",
+      hours: "05:00 - 22:30",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Prodotti tipici valenciani, profumeria e cioccolati.",
+      highlightNote_en: "Valencian artisan goods, perfumery, and chocolates."
+    },
+      {
+      id: "vlc-horchata",
+      name: "Café & Horchatería Valenciana",
+      category: "cafe",
+      terminal: "Terminal 1",
+      location: "Airside Gate B",
+      hours: "06:00 - 22:00",
+      serviceType: "coffee_snack",
+      highlightNote_it: "Horchata tradizionale fresca e fartons artigianali.",
+      highlightNote_en: "Fresh traditional horchata drink and artisanal fartons pastries."
+    }
+    ],
+    transports: [
+      {
+      id: "vlc-metro",
+      type: "metro",
+      name_it: "Metrovalencia (Líneas 3 y 5)",
+      name_en: "Metrovalencia (Lines 3 & 5)",
+      duration: "22 min",
+      frequency: "Ogni 10-15 min",
+      estimatedCost: "4,80 €",
+      pickupLocation_it: "Piano interrato Aeroporto",
+      pickupLocation_en: "Basement level terminal station",
+      details_it: "Le linee 3 (rossa) e 5 (verde) arrivano direttamente alla stazione centrale Xàtiva e al porto.",
+      details_en: "Lines 3 (red) and 5 (green) connect directly to Xàtiva central station and the marina port."
+    },
+      {
+      id: "vlc-bus",
+      type: "bus",
+      name_it: "MetroBus Línea 150",
+      name_en: "MetroBus Line 150",
+      duration: "40 min",
+      frequency: "Ogni 25 min",
+      estimatedCost: "1,45 €",
+      pickupLocation_it: "Fermata bus uscite Piano Terra",
+      pickupLocation_en: "Bus shelter outside Ground Floor",
+      details_it: "Bus urbano economico che collega l’aeroporto con il centro di Valencia passando per Mislata e Quart.",
+      details_en: "Affordable city bus connecting the airport to central Valencia via Mislata and Quart de Poblet."
+    }
+    ],
+    amenities: [
+      {
+      id: "vlc-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito Aena",
+      title_en: "Free Aena Wi-Fi",
+      location_it: "Intero terminal",
+      location_en: "Throughout passenger terminal",
+      details_it: "Connessione Wi-Fi gratuita \"AIRPORT FREE WIFI AENA\" disponibile in tutto il terminal.",
+      details_en: "Free Wi-Fi network \"AIRPORT FREE WIFI AENA\" with unlimited access across all terminal gates."
+    },
+      {
+      id: "vlc-power",
+      category: "power_charging",
+      title_it: "Prese e Colonnine di Ricarica",
+      title_en: "Power Outlets and Charging Stations",
+      location_it: "Presso le sedute dell’area imbarchi",
+      location_en: "Near waiting area boarding seats",
+      details_it: "Prese USB per la ricarica rapida di smartphone e tablet.",
+      details_en: "USB charging points for tablets and mobile devices.",
+      availability: "moderate"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // SPAGNA - Aeroporto di Málaga-Costa del Sol (AGP)
+  AGP: {
+    id: "agp",
+    iata: "AGP",
+    icao: "LEMG",
+    name_it: "Aeroporto di Málaga-Costa del Sol",
+    name_en: "Málaga Costa del Sol Airport",
+    name_es: "Aeropuerto de Málaga-Costa del Sol",
+    city_it: "Malaga",
+    city_en: "Málaga",
+    city_es: "Málaga",
+    country_it: "Spagna",
+    country_en: "Spain",
+    country_es: "España",
+    countryCode: "ES",
+    officialWebsite: "https://www.aena.es",
+    coordinates: {
+      lat: 36.6749,
+      lng: -4.4991
+    },
+    difficultyRating: 2,
+    difficultyLabel_it: "Grande aeroporto turistico con treno Cercanías diretto",
+    difficultyLabel_en: "Major holiday gateway with direct Cercanías train link",
+    averageSecurityWaitMin: 14,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 2.5
+    },
+    navigationAdvice_it: "Due terminal attivi (T2 e T3) collegati internamente. I controlli di sicurezza centralizzati si trovano al piano 1 del Terminal 3. La stazione ferroviaria Cercanías si trova all’uscita del T3.",
+    navigationAdvice_en: "Two connected active terminals (T2 and T3). Central security checkpoint is situated on level 1 of Terminal 3. The Cercanías suburban train station is directly opposite the T3 arrivals forecourt.",
+    securityPolicy: {
+      has3DScanners: false,
+      scannersNote_it: "Scanner radiogeni Aena convenzionali con corsie veloci. Necessario estrarre liquidi ed elettronica.",
+      scannersNote_en: "Conventional Aena X-ray equipment with fast-track lanes. Liquids and electronics must be placed in trays.",
+      liquidsAllowance_it: "Massimo 100ml per contenitore in sacchetto di plastica trasparente richiudibile da 1 litro",
+      liquidsAllowance_en: "Max 100ml per container in a transparent resealable 1-litre plastic bag",
+      liquidsMustBeRemoved: true,
+      liquidsNote_it: "Liquidi oltre i 100ml non sono consentiti se non acquistati al duty-free dopo i varchi di sicurezza.",
+      liquidsNote_en: "Liquids over 100ml are not allowed through security unless purchased airside at duty-free shops.",
+      electronicsInBag: false,
+      electronicsNote_it: "Computer portatili, tablet e fotocamere devono essere rimossi dal bagaglio e posizionati nelle vaschette.",
+      electronicsNote_en: "Laptops, tablets, and large cameras must be extracted from cabin bags and placed on screening trays.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni ammessi nel bagaglio a mano con batterie LiPo sotto i 100Wh dotate di protezione dai cortocircuiti.",
+      dronePolicy_en: "Drones permitted in carry-on baggage with LiPo batteries below 100Wh safely insulated.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Ammessi esclusivamente nel bagaglio a mano fino a 100Wh. Vietati nel bagaglio da stiva.",
+      powerbankPolicy_en: "Permitted exclusively in cabin luggage up to 100Wh. Strictly forbidden in hold luggage.",
+      officialSourceUrl: "https://www.aena.es/es/pasajeros/controles-seguridad.html",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "t3",
+      name: "Terminal 3",
+      transferInfo_it: "Terminal principale moderno per tutti i voli europei, nazionali e intercontinentali.",
+      transferInfo_en: "Main modern terminal building handling all European, domestic, and intercontinental traffic."
+    },
+      {
+      id: "t2",
+      name: "Terminal 2",
+      transferInfo_it: "Terminal collegato al T3 con gate addizionali per partenze a medio raggio.",
+      transferInfo_en: "Terminal joined to T3 providing additional departure gates for regional and leisure routes."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "Ryanair",
+      iataCode: "FR",
+      terminal: "Terminal 3",
+      checkInZone: "Banchi 300-330"
+    },
+      {
+      airlineName: "EasyJet",
+      iataCode: "U2",
+      terminal: "Terminal 3",
+      checkInZone: "Banchi 340-360"
+    },
+      {
+      airlineName: "Vueling",
+      iataCode: "VY",
+      terminal: "Terminal 3",
+      checkInZone: "Banchi 370-385"
+    }
+    ],
+    venues: [
+      {
+      id: "agp-dutyfree",
+      name: "Málaga Duty Free Walkthrough",
+      category: "duty_free",
+      terminal: "Terminal 3",
+      location: "Partenze Piano 1",
+      hours: "04:30 - 23:30",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Grande negozio duty-free walkthrough con specialità andaluse e cosmetica.",
+      highlightNote_en: "Spacious walkthrough duty-free shop with Andalusian gastronomy and cosmetics."
+    },
+      {
+      id: "agp-giraldilla",
+      name: "BiBo Dani García Tapas & Bar",
+      category: "dining",
+      terminal: "Terminal 3",
+      location: "Airside Gate D",
+      hours: "06:00 - 22:30",
+      serviceType: "table_service",
+      highlightNote_it: "Cucina gourmet d’autore dello chef stellato Dani García.",
+      highlightNote_en: "Gourmet Andalusian creations by Michelin-starred chef Dani García."
+    }
+    ],
+    transports: [
+      {
+      id: "agp-cercanias",
+      type: "train",
+      name_it: "Renfe Cercanías (Línea C-1)",
+      name_en: "Renfe Cercanías (Line C-1)",
+      duration: "12 min",
+      frequency: "Ogni 20 min",
+      estimatedCost: "1,80 €",
+      pickupLocation_it: "Stazione ferroviaria fronte T3 Arrivi",
+      pickupLocation_en: "Train station opposite T3 arrivals",
+      details_it: "Il treno Cercanías C-1 collega l’aeroporto a Málaga Centro Alameda in 12 min e a Torremolinos/Fuengirola.",
+      details_en: "Cercanías train C-1 connects the airport to Málaga Centro Alameda in 12 min and to Fuengirola."
+    },
+      {
+      id: "agp-bus",
+      type: "bus",
+      name_it: "EMT Línea Express A",
+      name_en: "EMT Express Line A",
+      duration: "25 min",
+      frequency: "Ogni 20-25 min",
+      estimatedCost: "4,00 €",
+      pickupLocation_it: "Piazzale bus antistante T3 Arrivi",
+      pickupLocation_en: "Bus terminal outside T3 arrivals",
+      details_it: "Bus rapido Aeroporto - Centro Città con fermate a Paseo del Parque e stazione Maria Zambrano.",
+      details_en: "Airport Express Bus Line A to city center with stops at Paseo del Parque and Maria Zambrano station."
+    }
+    ],
+    amenities: [
+      {
+      id: "agp-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito Illimitato",
+      title_en: "Free Unlimited Wi-Fi",
+      location_it: "Terminal 2 e Terminal 3",
+      location_en: "Terminal 2 & Terminal 3 concourses",
+      details_it: "Wi-Fi gratuito ad alta velocità senza limiti offerto da Aena in tutti i gate.",
+      details_en: "Free high-speed unlimited Wi-Fi provided by Aena across all gate piers."
+    },
+      {
+      id: "agp-water",
+      category: "water_refill",
+      title_it: "Fontanelle di Acqua Potabile",
+      title_en: "Drinking Water Fountains",
+      location_it: "Presso i blocchi servizi igienici airside",
+      location_en: "Near restroom blocks airside",
+      details_it: "Punti gratuiti per riempire borracce e bottiglie vuote dopo i controlli.",
+      details_en: "Complimentary fountains for refilling water bottles post-security.",
+      availability: "abundant"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // SPAGNA - Aeroporto di Alicante-Elche Miguel Hernández (ALC)
+  ALC: {
+    id: "alc",
+    iata: "ALC",
+    icao: "LEAL",
+    name_it: "Aeroporto di Alicante-Elche Miguel Hernández",
+    name_en: "Alicante–Elche Miguel Hernández Airport",
+    name_es: "Aeropuerto de Alicante-Elche Miguel Hernández",
+    city_it: "Alicante",
+    city_en: "Alicante",
+    city_es: "Alicante",
+    country_it: "Spagna",
+    country_en: "Spain",
+    country_es: "España",
+    countryCode: "ES",
+    officialWebsite: "https://www.aena.es",
+    coordinates: {
+      lat: 38.2822,
+      lng: -0.5582
+    },
+    difficultyRating: 1,
+    difficultyLabel_it: "Grande terminal moderno ad alta capacità e facile orientamento",
+    difficultyLabel_en: "Modern high-capacity single terminal with intuitive layout",
+    averageSecurityWaitMin: 12,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 2.5
+    },
+    navigationAdvice_it: "Terminal unico NAT (Nuova Area Terminale) disposto su più livelli. I varchi di sicurezza si trovano al livello 2 partenze. I gate da B21 a C50 sono serviti da ampi corridoi lineari.",
+    navigationAdvice_en: "Single NAT terminal organized over multiple floors. Security gates are located on level 2 departures. Gates B21 through C50 are served by wide, easily navigable corridors.",
+    securityPolicy: {
+      has3DScanners: false,
+      scannersNote_it: "Controlli radiogeni Aena convenzionali. Liquidi ed elettronica devono essere rimossi dal bagaglio.",
+      scannersNote_en: "Standard Aena X-ray equipment. Liquids and electronics must be placed in separate screening trays.",
+      liquidsAllowance_it: "Massimo 100ml per flacone all’interno di una busta trasparente richiudibile da 1 litro",
+      liquidsAllowance_en: "Max 100ml per bottle in a single clear resealable 1-litre plastic bag",
+      liquidsMustBeRemoved: true,
+      liquidsNote_it: "Tutti i liquidi oltre 100ml devono essere stivati, eccetto prescrizioni mediche e alimenti speciali.",
+      liquidsNote_en: "All liquids exceeding 100ml must be stowed in the hold, except essential medical supplies and baby milk.",
+      electronicsInBag: false,
+      electronicsNote_it: "Laptop, tablet ed e-reader vanno estratti e sottoposti a scansione separata.",
+      electronicsNote_en: "Laptops, tablets, and e-readers must be extracted for separate X-ray inspection.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni ammessi nel bagaglio a mano con batterie fino a 100Wh con contatti protetti.",
+      dronePolicy_en: "Drones allowed in cabin baggage with battery rating up to 100Wh and terminals protected.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Solo nel bagaglio a mano fino a 100Wh (massimo 2 unità per viaggiatore). Vietati in stiva.",
+      powerbankPolicy_en: "Cabin baggage only up to 100Wh (max 2 units per traveler). Strictly banned in the hold.",
+      officialSourceUrl: "https://www.aena.es/es/pasajeros/controles-seguridad.html",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "nat",
+      name: "Terminal NAT",
+      transferInfo_it: "Grande terminale passeggeri integrato per voli dell’area Schengen e destinazioni del Regno Unito.",
+      transferInfo_en: "Large integrated passenger terminal serving Schengen routes and extensive UK leisure flights."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "Ryanair",
+      iataCode: "FR",
+      terminal: "Terminal NAT",
+      checkInZone: "Banchi 1-35"
+    },
+      {
+      airlineName: "EasyJet",
+      iataCode: "U2",
+      terminal: "Terminal NAT",
+      checkInZone: "Banchi 36-55"
+    },
+      {
+      airlineName: "Jet2.com",
+      iataCode: "LS",
+      terminal: "Terminal NAT",
+      checkInZone: "Banchi 56-75"
+    }
+    ],
+    venues: [
+      {
+      id: "alc-dutyfree",
+      name: "Alicante Duty Free",
+      category: "duty_free",
+      terminal: "Terminal NAT",
+      location: "Partenze Livello 2",
+      hours: "04:30 - 23:00",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Torroni di Jijona artigianali, vini della Costa Blanca e profumi.",
+      highlightNote_en: "Traditional Jijona nougat, Costa Blanca wines, and duty-free perfumes."
+    },
+      {
+      id: "alc-costabocados",
+      name: "Valor Chocolatería & Café",
+      category: "cafe",
+      terminal: "Terminal NAT",
+      location: "Airside Gate B25",
+      hours: "05:30 - 22:30",
+      serviceType: "coffee_snack",
+      highlightNote_it: "Cioccolata con churros della famosa cioccolateria spagnola Valor.",
+      highlightNote_en: "Famous Spanish Valor hot chocolate and fresh churros."
+    }
+    ],
+    transports: [
+      {
+      id: "alc-c6",
+      type: "bus",
+      name_it: "Vectalia Subús Línea C-6",
+      name_en: "Vectalia Subús Line C-6",
+      duration: "20 min",
+      frequency: "Ogni 20 min",
+      estimatedCost: "3,85 €",
+      pickupLocation_it: "Piano 2 Partenze fermata bus",
+      pickupLocation_en: "Level 2 Departures bus stop",
+      details_it: "La Linea C-6 collega l’aeroporto al centro di Alicante e alla stazione ferroviaria Luceros ogni 20 minuti.",
+      details_en: "Line C-6 links the airport with central Alicante and Luceros railway/tram station every 20 minutes."
+    },
+      {
+      id: "alc-alsa-benidorm",
+      type: "bus",
+      name_it: "Alsa Bus Benidorm Directo",
+      name_en: "Alsa Direct Benidorm Coach",
+      duration: "45 min",
+      frequency: "Ogni 60 min",
+      estimatedCost: "9,95 €",
+      pickupLocation_it: "Piano 2 piazzale autobus interurbani",
+      pickupLocation_en: "Level 2 intercity coach platforms",
+      details_it: "Servizio pullman diretto Alsa dall’aeroporto alla stazione degli autobus di Benidorm.",
+      details_en: "Direct Alsa coach shuttle from the terminal arrivals level straight to Benidorm bus station."
+    }
+    ],
+    amenities: [
+      {
+      id: "alc-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito Aena",
+      title_en: "Free Aena Wi-Fi",
+      location_it: "Intero terminal NAT",
+      location_en: "Throughout NAT terminal",
+      details_it: "Wi-Fi gratuito Aena ad alta velocità disponibile senza limiti di tempo.",
+      details_en: "Free high-speed Aena Wi-Fi available without session time limits."
+    },
+      {
+      id: "alc-power",
+      category: "power_charging",
+      title_it: "Colonnine Ricarica Dispositivi",
+      title_en: "Device Charging Towers",
+      location_it: "Area imbarchi B e C",
+      location_en: "Boarding gate areas B and C",
+      details_it: "Torrette con porte USB per la ricarica gratuita dei dispositivi elettronici.",
+      details_en: "Charging towers with USB slots for complimentary mobile device recharging.",
+      availability: "moderate"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // REGNO UNITO - Aeroporto di Manchester (MAN)
+  MAN: {
+    id: "man",
+    iata: "MAN",
+    icao: "EGCC",
+    name_it: "Aeroporto di Manchester",
+    name_en: "Manchester Airport",
+    name_es: "Aeropuerto de Mánchester",
+    city_it: "Manchester",
+    city_en: "Manchester",
+    city_es: "Mánchester",
+    country_it: "Regno Unito",
+    country_en: "United Kingdom",
+    country_es: "Reino Unido",
+    countryCode: "GB",
+    officialWebsite: "https://www.manchesterairport.co.uk",
+    coordinates: {
+      lat: 53.3537,
+      lng: -2.275
+    },
+    difficultyRating: 2,
+    difficultyLabel_it: "Importante snodo intercontinentale con Skylink pedonale",
+    difficultyLabel_en: "Major intercontinental hub with Skylink moving walkways",
+    averageSecurityWaitMin: 18,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 3
+    },
+    navigationAdvice_it: "Aeroporto a tre terminal (T1, T2, T3) collegati dal percorso coperto Skylink e dalla stazione ferroviaria integrata The Station. Il Terminal 2 è stato notevolmente ampliato e modernizzato.",
+    navigationAdvice_en: "Three-terminal hub (T1, T2, T3) connected via the covered Skylink moving walkways and The Station rail hub. Terminal 2 has undergone substantial state-of-the-art expansion.",
+    securityPolicy: {
+      has3DScanners: true,
+      scannersNote_it: "Installazione progressiva di scanner TC Smiths Detection di nuova generazione con mantenimento del limite 100ml.",
+      scannersNote_en: "Ongoing rollout of next-generation Smiths Detection CT scanners while retaining the 100ml standard rule.",
+      liquidsAllowance_it: "Massimo 100ml per contenitore in sacchetto trasparente da 1 litro secondo le direttive UK DfT",
+      liquidsAllowance_en: "Max 100ml per container in a transparent 1-litre bag adhering to UK DfT travel guidance",
+      liquidsMustBeRemoved: false,
+      liquidsNote_it: "Nelle corsie dotate di nuovi scanner 3D i liquidi entro 100ml possono rimanere nel bagaglio.",
+      liquidsNote_en: "In lanes equipped with new 3D scanners, liquids up to 100ml can remain inside hand baggage.",
+      electronicsInBag: true,
+      electronicsNote_it: "Computer e tablet possono rimanere all’interno del bagaglio nelle corsie con tecnologia 3D CT.",
+      electronicsNote_en: "Laptops and tablets can stay inside bags on lanes with active next-gen 3D CT technology.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni ammessi nel bagaglio a mano con batterie LiPo staccate e protette entro i 100Wh.",
+      dronePolicy_en: "Drones permitted in cabin luggage with LiPo batteries detached and protected under 100Wh.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Ammessi solo nel bagaglio a mano fino a 100Wh. Proibito inserirli nei bagagli registrati.",
+      powerbankPolicy_en: "Allowed only in carry-on bags up to 100Wh. Forbidden from checked hold luggage.",
+      officialSourceUrl: "https://www.manchesterairport.co.uk/at-the-airport/security",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "t2",
+      name: "Terminal 2",
+      transferInfo_it: "Terminal principale rimodernato per voli a lungo raggio, compagnie legacy e rotte transatlantiche.",
+      transferInfo_en: "Main modernized terminal flagship facility handling long-haul, full-service, and transatlantic flights."
+    },
+      {
+      id: "t1",
+      name: "Terminal 1",
+      transferInfo_it: "Terminal passeggeri operativo per voli europei e charter con collegamento diretto a The Station.",
+      transferInfo_en: "Passenger terminal handling European and holiday charter services connected directly to The Station."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "Virgin Atlantic",
+      iataCode: "VS",
+      terminal: "Terminal 2",
+      checkInZone: "Zona Partenze T2"
+    },
+      {
+      airlineName: "EasyJet",
+      iataCode: "U2",
+      terminal: "Terminal 1",
+      checkInZone: "Zona Partenze T1"
+    },
+      {
+      airlineName: "Ryanair",
+      iataCode: "FR",
+      terminal: "Terminal 3",
+      checkInZone: "Zona Partenze T3"
+    }
+    ],
+    venues: [
+      {
+      id: "man-biza-dutyfree",
+      name: "Biza World Duty Free",
+      category: "duty_free",
+      terminal: "Terminal 2",
+      location: "Partenze Airside",
+      hours: "04:00 - 22:30",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Ampio assortimento duty-free di liquori britannici, cosmetici e moda.",
+      highlightNote_en: "Extensive duty-free range of British spirits, luxury cosmetics, and fashion."
+    },
+      {
+      id: "man-amber-alehouse",
+      name: "The Amber Alehouse",
+      category: "dining",
+      terminal: "Terminal 2",
+      location: "Airside Food Court",
+      hours: "04:30 - 22:00",
+      isEarlyMorning: true,
+      serviceType: "table_service",
+      highlightNote_it: "Gastropub tradizionale con birre artigianali di Manchester e piatti caldi.",
+      highlightNote_en: "Traditional gastropub serving local Manchester craft ales and warm meals."
+    }
+    ],
+    transports: [
+      {
+      id: "man-train",
+      type: "train",
+      name_it: "TransPennine Express & Northern Rail",
+      name_en: "TransPennine Express & Northern Rail",
+      duration: "18 min",
+      frequency: "Ogni 10 min",
+      estimatedCost: "6,50 £",
+      pickupLocation_it: "Stazione ferroviaria integrata The Station",
+      pickupLocation_en: "The Station integrated airport rail hub",
+      details_it: "Treni frequenti ogni 10 minuti dalla stazione The Station a Manchester Piccadilly.",
+      details_en: "Frequent direct trains every 10 minutes from The Station direct to Manchester Piccadilly."
+    },
+      {
+      id: "man-metrolink",
+      type: "train",
+      name_it: "Manchester Metrolink Tram",
+      name_en: "Manchester Metrolink Tram",
+      duration: "45 min",
+      frequency: "Ogni 12 min",
+      estimatedCost: "5,20 £",
+      pickupLocation_it: "Banchina tram presso The Station",
+      pickupLocation_en: "Tram platforms at The Station",
+      details_it: "Tram Metrolink diretto verso Victoria e Cornbrook con fermate diffuse nell’area metropolitana.",
+      details_en: "Metrolink tram line running to Cornbrook and Victoria with wide metropolitan area coverage."
+    }
+    ],
+    amenities: [
+      {
+      id: "man-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito MAG",
+      title_en: "Free MAG Wi-Fi",
+      location_it: "Tutti i terminal T1, T2 e T3",
+      location_en: "Across Terminals 1, 2, and 3",
+      details_it: "Rete Wi-Fi gratuita \"MAG Airports\" con 4 ore di navigazione libera.",
+      details_en: "Free \"MAG Airports\" Wi-Fi providing 4 hours of complimentary connection."
+    },
+      {
+      id: "man-water",
+      category: "water_refill",
+      title_it: "Punti Ricarica Borracce",
+      title_en: "Free Water Refill Stations",
+      location_it: "Vicino ai gate d’imbarco",
+      location_en: "Near departure gate areas",
+      details_it: "Erogatori di acqua filtrata gratuita disponibili in tutte le aree partenze.",
+      details_en: "Complimentary filtered water stations available across all departures.",
+      availability: "abundant"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // REGNO UNITO - Aeroporto di Edimburgo (EDI)
+  EDI: {
+    id: "edi",
+    iata: "EDI",
+    icao: "EGPH",
+    name_it: "Aeroporto di Edimburgo",
+    name_en: "Edinburgh Airport",
+    name_es: "Aeropuerto de Edimburgo",
+    city_it: "Edimburgo",
+    city_en: "Edinburgh",
+    city_es: "Edimburgo",
+    country_it: "Regno Unito",
+    country_en: "United Kingdom",
+    country_es: "Reino Unido",
+    countryCode: "GB",
+    officialWebsite: "https://www.edinburghairport.com",
+    coordinates: {
+      lat: 55.95,
+      lng: -3.3725
+    },
+    difficultyRating: 1,
+    difficultyLabel_it: "Terminale compatto con tram diretto per Princes Street",
+    difficultyLabel_en: "Compact terminal with direct tram line to Princes Street",
+    averageSecurityWaitMin: 12,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 2.5
+    },
+    navigationAdvice_it: "Terminal unico disposto su due livelli. L’area partenze e i controlli di sicurezza si trovano al primo piano. I gate sono disposti lungo due moli facilmente raggiungibili in 5-10 minuti a piedi.",
+    navigationAdvice_en: "Single passenger terminal built on two floors. Departures and main security hall are on the upper floor. Gates are aligned along two piers easily accessible within 5-10 minutes on foot.",
+    securityPolicy: {
+      has3DScanners: true,
+      scannersNote_it: "Installazione di nuovi scanner TC di sicurezza avanzata con rispetto della regola 100ml per passeggeri.",
+      scannersNote_en: "Advanced CT scanner installation progressing smoothly under standard UK 100ml liquid limits.",
+      liquidsAllowance_it: "Massimo 100ml per contenitore in sacchetto trasparente da 1 litro",
+      liquidsAllowance_en: "Max 100ml per container in a transparent resealable 1-litre plastic bag",
+      liquidsMustBeRemoved: false,
+      liquidsNote_it: "Nelle corsie con scanner di nuova generazione non è richiesto estrarre i liquidi da 100ml.",
+      liquidsNote_en: "In lanes with new generation security scanners, 100ml liquids do not need to be removed from bags.",
+      electronicsInBag: true,
+      electronicsNote_it: "Laptop e tablet possono rimanere nelle borse sui varchi abilitati con scanner 3D CT.",
+      electronicsNote_en: "Laptops and tablets may remain inside cabin bags on lanes with 3D CT equipment.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni ammessi solo come bagaglio a mano con batterie LiPo staccate e sotto i 100Wh.",
+      dronePolicy_en: "Drones permitted strictly in cabin baggage with LiPo batteries detached and under 100Wh.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Solo nel bagaglio a mano fino a 100Wh (max 2 unità). Severamente vietati nei bagagli da stiva.",
+      powerbankPolicy_en: "In cabin baggage only up to 100Wh (max 2 units). Strictly prohibited in checked luggage.",
+      officialSourceUrl: "https://www.edinburghairport.com/prepare/airport-security",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "main",
+      name: "Main Passenger Terminal",
+      transferInfo_it: "Terminal unico passeggeri integrato per voli del Regno Unito, rotte europee e collegamenti USA.",
+      transferInfo_en: "Single integrated passenger terminal handling UK domestic, European, and direct transatlantic services."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "EasyJet",
+      iataCode: "U2",
+      terminal: "Main Terminal",
+      checkInZone: "Hall Partenze A"
+    },
+      {
+      airlineName: "Ryanair",
+      iataCode: "FR",
+      terminal: "Main Terminal",
+      checkInZone: "Hall Partenze B"
+    },
+      {
+      airlineName: "British Airways",
+      iataCode: "BA",
+      terminal: "Main Terminal",
+      checkInZone: "Hall Partenze C"
+    }
+    ],
+    venues: [
+      {
+      id: "edi-dutyfree",
+      name: "World Duty Free Edinburgh",
+      category: "duty_free",
+      terminal: "Main Terminal",
+      location: "Partenze Airside",
+      hours: "04:00 - 22:00",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Vasta selezione di whisky scozzesi single malt, tessuti in tartan e cosmetici.",
+      highlightNote_en: "Extensive Scotch single malt collection, tartan products, and duty-free goods."
+    },
+      {
+      id: "edi-brewhouse",
+      name: "The Sir Walter Scott Wetherspoon",
+      category: "dining",
+      terminal: "Main Terminal",
+      location: "Airside Gate 12",
+      hours: "04:30 - 22:30",
+      isEarlyMorning: true,
+      serviceType: "table_service",
+      highlightNote_it: "Colazioni tradizionali scozzesi complete e birre tipiche alla spina.",
+      highlightNote_en: "Full Scottish breakfast and local real ales on tap."
+    }
+    ],
+    transports: [
+      {
+      id: "edi-tram",
+      type: "train",
+      name_it: "Edinburgh Trams",
+      name_en: "Edinburgh Trams",
+      duration: "32 min",
+      frequency: "Ogni 7 min",
+      estimatedCost: "8,50 £",
+      pickupLocation_it: "Piazzale tram uscendo da Arrivi",
+      pickupLocation_en: "Tram terminal directly outside Arrivals",
+      details_it: "Tram diretto ogni 7 minuti dal terminal fino a Princes Street, St Andrew Square e Newhaven.",
+      details_en: "Direct tram every 7 minutes from the terminal forecourt straight to Princes Street and St Andrew Square."
+    },
+      {
+      id: "edi-bus",
+      type: "bus",
+      name_it: "Lothian Buses Airlink 100",
+      name_en: "Lothian Buses Airlink 100",
+      duration: "25 min",
+      frequency: "Ogni 10 min (h24)",
+      estimatedCost: "5,50 £",
+      pickupLocation_it: "Corsia bus Stance 19 fronte Arrivi",
+      pickupLocation_en: "Bus Stance 19 outside Arrivals",
+      details_it: "Autobus espresso a due piani 24 ore su 24 per Waverley Bridge e centro città.",
+      details_en: "24/7 double-decker express bus service to Waverley Bridge in Edinburgh city center."
+    }
+    ],
+    amenities: [
+      {
+      id: "edi-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito Edimburgo",
+      title_en: "Free Edinburgh Airport Wi-Fi",
+      location_it: "Intero terminal",
+      location_en: "Throughout the airport",
+      details_it: "Rete Wi-Fi ad alta velocità gratuita con due ore di accesso libero rinnovabile.",
+      details_en: "High-speed complimentary Wi-Fi available in two-hour renewable sessions."
+    },
+      {
+      id: "edi-power",
+      category: "power_charging",
+      title_it: "Postazioni Ricarica Elettronica",
+      title_en: "Electronic Device Charging Desks",
+      location_it: "Lungo i corridoi dei gate",
+      location_en: "Along gate departure piers",
+      details_it: "Prese standard UK e porte USB disponibili gratuitamente.",
+      details_en: "Free standard UK plugs and USB power slots.",
+      availability: "moderate"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // REGNO UNITO - Aeroporto di Birmingham (BHX)
+  BHX: {
+    id: "bhx",
+    iata: "BHX",
+    icao: "EGBB",
+    name_it: "Aeroporto di Birmingham",
+    name_en: "Birmingham Airport",
+    name_es: "Aeropuerto de Birmingham",
+    city_it: "Birmingham",
+    city_en: "Birmingham",
+    city_es: "Birmingham",
+    country_it: "Regno Unito",
+    country_en: "United Kingdom",
+    country_es: "Reino Unido",
+    countryCode: "GB",
+    officialWebsite: "https://www.birminghamairport.co.uk",
+    coordinates: {
+      lat: 52.4539,
+      lng: -1.748
+    },
+    difficultyRating: 1,
+    difficultyLabel_it: "Nuova area di sicurezza all’avanguardia e navetta Air-Rail gratuita",
+    difficultyLabel_en: "State-of-the-art security hall with free Air-Rail monorail",
+    averageSecurityWaitMin: 14,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 2.5
+    },
+    navigationAdvice_it: "Terminale unificato recentemente potenziato con nuova sala controlli di sicurezza centralizzata al primo piano. La monorotaia gratuita Air-Rail Link collega l’aeroporto alla stazione Birmingham International in 2 minuti.",
+    navigationAdvice_en: "Unified terminal recently enhanced with a brand new centralized security screening hall on level 1. Free automated Air-Rail Link connects to Birmingham International train station in 2 minutes.",
+    securityPolicy: {
+      has3DScanners: true,
+      scannersNote_it: "Scanner TC 3D Smiths Detection operativi nella nuova sala sicurezza. Vige il limite di 100ml per contenitore per direttiva UK.",
+      scannersNote_en: "Smiths Detection 3D CT scanners operational in new security area. 100ml per container limit applies under UK regulation.",
+      liquidsAllowance_it: "Massimo 100ml per singolo contenitore inserito in un sacchetto trasparente da 1 litro",
+      liquidsAllowance_en: "Max 100ml per individual container placed inside a clear 1-litre plastic bag",
+      liquidsMustBeRemoved: false,
+      liquidsNote_it: "I liquidi fino a 100ml e i cosmetici possono rimanere nel bagaglio nelle corsie con scanner TC.",
+      liquidsNote_en: "Liquids up to 100ml and toiletries can remain inside hand bags on CT scanner lanes.",
+      electronicsInBag: true,
+      electronicsNote_it: "Laptop, tablet ed ebook reader possono rimanere nei bagagli a mano senza estrazione.",
+      electronicsNote_en: "Laptops, tablets, and e-readers can stay inside cabin bags without being taken out.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni ammessi esclusivamente in cabina con batterie LiPo sotto i 100Wh con poli isolati.",
+      dronePolicy_en: "Drones permitted strictly in cabin bags with LiPo batteries below 100Wh with terminals protected.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Ammessi solo nel bagaglio a mano fino a 100Wh. Proibito imbarcarli nella stiva.",
+      powerbankPolicy_en: "Permitted only in carry-on baggage up to 100Wh. Prohibited in aircraft hold.",
+      officialSourceUrl: "https://www.birminghamairport.co.uk/at-the-airport/security",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "main",
+      name: "Main Terminal Building",
+      transferInfo_it: "Terminal passeggeri unificato che serve collegamenti domestici, rotte verso l’Europa e voli di lungo raggio.",
+      transferInfo_en: "Unified passenger terminal serving UK domestic flights, wide European networks, and long-haul routes."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "Jet2.com",
+      iataCode: "LS",
+      terminal: "Main Terminal",
+      checkInZone: "Area Check-in Zone A"
+    },
+      {
+      airlineName: "Ryanair",
+      iataCode: "FR",
+      terminal: "Main Terminal",
+      checkInZone: "Area Check-in Zone B"
+    },
+      {
+      airlineName: "Emirates",
+      iataCode: "EK",
+      terminal: "Main Terminal",
+      checkInZone: "Area Check-in Zone C"
+    }
+    ],
+    venues: [
+      {
+      id: "bhx-dutyfree",
+      name: "World Duty Free Birmingham",
+      category: "duty_free",
+      terminal: "Main Terminal",
+      location: "Partenze Airside",
+      hours: "04:00 - 22:00",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Profumeria internazionale, orologi, distillati e cioccolatini premium.",
+      highlightNote_en: "International perfumes, designer watches, premium spirits, and chocolates."
+    },
+      {
+      id: "bhx-factorybar",
+      name: "Factory Bar and Kitchen",
+      category: "dining",
+      terminal: "Main Terminal",
+      location: "Airside Mezzanino",
+      hours: "04:30 - 21:30",
+      isEarlyMorning: true,
+      serviceType: "table_service",
+      highlightNote_it: "Burger artigianali, colazioni all’inglese e birre regionali.",
+      highlightNote_en: "Artisan burgers, hearty English breakfasts, and regional craft beers."
+    }
+    ],
+    transports: [
+      {
+      id: "bhx-train",
+      type: "train",
+      name_it: "Air-Rail Link + West Midlands Trains",
+      name_en: "Air-Rail Link + West Midlands Trains",
+      duration: "12 min",
+      frequency: "Ogni 8 min",
+      estimatedCost: "4,20 £",
+      pickupLocation_it: "Stazione Air-Rail Link Piano 1",
+      pickupLocation_en: "Air-Rail Link station Level 1",
+      details_it: "Monorotaia gratuita di 2 minuti per Birmingham International e treno diretto per Birmingham New Street.",
+      details_en: "Free 2-minute Air-Rail Link monorail to Birmingham International station, then direct train to New Street."
+    },
+      {
+      id: "bhx-bus",
+      type: "bus",
+      name_it: "National Express West Midlands (Bus X1)",
+      name_en: "National Express West Midlands (Bus X1)",
+      duration: "35 min",
+      frequency: "Ogni 15 min",
+      estimatedCost: "2,60 £",
+      pickupLocation_it: "Fermata bus uscite Piano Terra",
+      pickupLocation_en: "Bus terminal outside Ground Floor",
+      details_it: "Autobus espresso Linea X1 per il centro città di Birmingham e Coventry.",
+      details_en: "Line X1 express bus connecting the airport to Birmingham city center and Coventry."
+    }
+    ],
+    amenities: [
+      {
+      id: "bhx-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito Birmingham",
+      title_en: "Free Birmingham Airport Wi-Fi",
+      location_it: "Intero terminal passeggeri",
+      location_en: "Throughout passenger terminal",
+      details_it: "Wi-Fi gratuito illimitato disponibile in tutta l’aerostazione.",
+      details_en: "Free unlimited Wi-Fi available throughout the terminal building."
+    },
+      {
+      id: "bhx-power",
+      category: "power_charging",
+      title_it: "Punti di Ricarica Dispositivi",
+      title_en: "Device Charging Points",
+      location_it: "Aree d’attesa gate d’imbarco",
+      location_en: "Departure gate waiting areas",
+      details_it: "Prese di alimentazione e porte USB per caricare telefoni e computer.",
+      details_en: "Power outlets and USB points to recharge phones and laptops.",
+      availability: "moderate"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // FRANCIA - Aeroporto di Nizza Costa Azzurra (NCE)
+  NCE: {
+    id: "nce",
+    iata: "NCE",
+    icao: "LFMN",
+    name_it: "Aeroporto di Nizza Costa Azzurra",
+    name_en: "Nice Côte d’Azur Airport",
+    name_es: "Aeropuerto de Niza Costa Azul",
+    city_it: "Nizza",
+    city_en: "Nice",
+    city_es: "Niza",
+    country_it: "Francia",
+    country_en: "France",
+    country_es: "Francia",
+    countryCode: "FR",
+    officialWebsite: "https://www.nice.aeroport.fr",
+    coordinates: {
+      lat: 43.6584,
+      lng: 7.2159
+    },
+    difficultyRating: 2,
+    difficultyLabel_it: "Due terminal costieri con linea tramway diretta per il porto",
+    difficultyLabel_en: "Two seaside terminals with direct tramway lines to the port",
+    averageSecurityWaitMin: 14,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 2.5
+    },
+    navigationAdvice_it: "L’aeroporto dispone di due terminal (T1 e T2) collegati da una navetta tram gratuita. I controlli di sicurezza sono situati al primo piano di ciascun terminal. La vista panoramica sul mare è spettacolare all’atterraggio.",
+    navigationAdvice_en: "The airport has two passenger terminals (T1 and T2) connected by a free tram shuttle. Security checkpoints are situated on level 1 of each building. Beautiful coastal approaches on landing.",
+    securityPolicy: {
+      has3DScanners: false,
+      scannersNote_it: "Scanner radiogeni convenzionali con corsie prioritari Nice Access. Liquidi ed elettronica vanno estratti.",
+      scannersNote_en: "Standard X-ray scanners with Nice Access priority lanes. Liquids and electronics must be removed.",
+      liquidsAllowance_it: "Massimo 100ml per flacone in sacchetto trasparente richiudibile da 1 litro",
+      liquidsAllowance_en: "Max 100ml per bottle in a transparent resealable 1-litre plastic bag",
+      liquidsMustBeRemoved: true,
+      liquidsNote_it: "I contenitori oltre i 100ml non sono consentiti ai controlli e vanno inseriti nel bagaglio da stiva.",
+      liquidsNote_en: "Containers exceeding 100ml are prohibited at security screening and must travel in hold luggage.",
+      electronicsInBag: false,
+      electronicsNote_it: "Laptop, computer portatili e tablet devono essere estratti e collocati nelle vaschette.",
+      electronicsNote_en: "Laptops, portable computers, and tablets must be removed and placed in screening trays.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni ammessi nel bagaglio a mano con batterie LiPo sotto i 100Wh con contatti protetti.",
+      dronePolicy_en: "Drones permitted in carry-on baggage with LiPo batteries under 100Wh with terminals protected.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Ammessi esclusivamente nel bagaglio a mano fino a 100Wh. Vietati nella stiva.",
+      powerbankPolicy_en: "Permitted strictly in cabin baggage up to 100Wh. Forbidden from checked aircraft hold.",
+      officialSourceUrl: "https://www.nice.aeroport.fr/passagers/preparer-son-voyage/formalites-et-surete",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "t1",
+      name: "Terminal 1",
+      transferInfo_it: "Terminal per molte compagnie europee, vettori low cost e collegamenti internazionali.",
+      transferInfo_en: "Terminal serving several European carriers, low-cost airlines, and international flights."
+    },
+      {
+      id: "t2",
+      name: "Terminal 2",
+      transferInfo_it: "Terminal utilizzato da Air France, easyJet e compagnie dell’alleanza SkyTeam.",
+      transferInfo_en: "Terminal used by Air France, easyJet, and SkyTeam alliance member airlines."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "Air France",
+      iataCode: "AF",
+      terminal: "Terminal 2",
+      checkInZone: "Hall Partenze T2"
+    },
+      {
+      airlineName: "EasyJet",
+      iataCode: "U2",
+      terminal: "Terminal 2",
+      checkInZone: "Hall Partenze T2"
+    },
+      {
+      airlineName: "British Airways",
+      iataCode: "BA",
+      terminal: "Terminal 1",
+      checkInZone: "Hall Partenze T1"
+    }
+    ],
+    venues: [
+      {
+      id: "nce-dutyfree",
+      name: "Aelia Duty Free Nice",
+      category: "duty_free",
+      terminal: "Terminal 2",
+      location: "Partenze Airside",
+      hours: "05:00 - 22:00",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Profumi francesi di Grasse, saponi di Provenza e champagne di prestigio.",
+      highlightNote_en: "Grasse French perfumery, Provençal artisanal soaps, and prestigious champagne."
+    },
+      {
+      id: "nce-chezpipo",
+      name: "Chez Pipo Socca Bar",
+      category: "cafe",
+      terminal: "Terminal 1",
+      location: "Airside Gate B",
+      hours: "06:00 - 21:30",
+      serviceType: "coffee_snack",
+      highlightNote_it: "La celebre socca nizzarda calda, pissaladière e caffè espresso.",
+      highlightNote_en: "Famous traditional warm Nice socca chickpea pancake and pissaladière."
+    }
+    ],
+    transports: [
+      {
+      id: "nce-tram",
+      type: "train",
+      name_it: "Lignes d’Azur Tramway (Lignes 2 & 3)",
+      name_en: "Lignes d’Azur Tramway (Lines 2 & 3)",
+      duration: "26 min",
+      frequency: "Ogni 8 min",
+      estimatedCost: "1,70 €",
+      pickupLocation_it: "Banchine tram esterne T1 e T2",
+      pickupLocation_en: "Outdoor tram stations outside T1 & T2",
+      details_it: "Il tram L2 collega entrambi i terminal a Jean Médecin e Port Lympia ogni 8 minuti.",
+      details_en: "Tram line L2 connects both terminals directly to central Jean Médecin and Port Lympia every 8 minutes."
+    },
+      {
+      id: "nce-zou",
+      type: "bus",
+      name_it: "ZOU! Express Bus Cannes & Monaco",
+      name_en: "ZOU! Express Coach Cannes & Monaco",
+      duration: "45 min",
+      frequency: "Ogni 30 min",
+      estimatedCost: "19,00 €",
+      pickupLocation_it: "Piazzale bus terminal arrivi",
+      pickupLocation_en: "Bus bays outside arrivals concourse",
+      details_it: "Autobus espressi regionali ZOU! diretti verso Cannes (Linea 81) e Monaco/Menton (Linea 80).",
+      details_en: "Regional express coaches running directly to Cannes (Line 81) and Monaco (Line 80)."
+    }
+    ],
+    amenities: [
+      {
+      id: "nce-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito Nizza",
+      title_en: "Free Nice Airport Wi-Fi",
+      location_it: "Terminal 1 e Terminal 2",
+      location_en: "Terminal 1 and Terminal 2 buildings",
+      details_it: "Rete Wi-Fi ad alta velocità gratuita senza limiti di tempo in tutta l’aerostazione.",
+      details_en: "Free unlimited high-speed Wi-Fi network throughout both passenger terminals."
+    },
+      {
+      id: "nce-water",
+      category: "water_refill",
+      title_it: "Erogatori Acqua Potabile",
+      title_en: "Drinking Water Fountains",
+      location_it: "Uscite controlli sicurezza e gate",
+      location_en: "Post-security checkpoint exits and gates",
+      details_it: "Fontanelle ecologiche per riempire borracce termiche prima dell’imbarco.",
+      details_en: "Eco-friendly water points for refilling reusable bottles before boarding.",
+      availability: "abundant"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // FRANCIA - Aeroporto di Lione Saint-Exupéry (LYS)
+  LYS: {
+    id: "lys",
+    iata: "LYS",
+    icao: "LFLL",
+    name_it: "Aeroporto di Lione Saint-Exupéry",
+    name_en: "Lyon–Saint-Exupéry Airport",
+    name_es: "Aeropuerto de Lyon-Saint Exupéry",
+    city_it: "Lione",
+    city_en: "Lyon",
+    city_es: "Lyon",
+    country_it: "Francia",
+    country_en: "France",
+    country_es: "Francia",
+    countryCode: "FR",
+    officialWebsite: "https://www.lyonaeroports.com",
+    coordinates: {
+      lat: 45.7256,
+      lng: 5.0811
+    },
+    difficultyRating: 2,
+    difficultyLabel_it: "Hub aeroportuale e stazione TGV ad alta velocità Santiago Calatrava",
+    difficultyLabel_en: "Major hub with Santiago Calatrava high-speed TGV rail station",
+    averageSecurityWaitMin: 15,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 2.5
+    },
+    navigationAdvice_it: "Due terminal passeggeri principali (T1 e T2) uniti dal centro commerciale Le Centre. La spettacolare stazione TGV progettata da Santiago Calatrava è raggiungibile a piedi tramite un ponte coperto in 5 minuti.",
+    navigationAdvice_en: "Two main passenger terminals (T1 and T2) linked via the Le Centre commercial concourse. The stunning Santiago Calatrava TGV railway station is accessible via a covered pedestrian bridge in 5 minutes.",
+    securityPolicy: {
+      has3DScanners: false,
+      scannersNote_it: "Scanner radiogeni tradizionali con corsie automatizzate. Liquidi ed elettronica vanno estratti nelle vaschette.",
+      scannersNote_en: "Traditional X-ray screening with automated tray return. Liquids and electronics must be separated.",
+      liquidsAllowance_it: "Massimo 100ml per contenitore in sacchetto di plastica trasparente da 1 litro",
+      liquidsAllowance_en: "Max 100ml per container in a transparent resealable 1-litre plastic bag",
+      liquidsMustBeRemoved: true,
+      liquidsNote_it: "Flaconi e contenitori oltre i 100ml non sono ammessi al controllo di sicurezza e devono andare in stiva.",
+      liquidsNote_en: "Bottles and containers larger than 100ml are strictly prohibited through security checkpoints.",
+      electronicsInBag: false,
+      electronicsNote_it: "Portatili, tablet e altri dispositivi elettronici di grandi dimensioni devono essere estratti.",
+      electronicsNote_en: "Laptops, tablets, and large electronics must be removed from bags for individual screening.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni ammessi nel bagaglio a mano con batterie LiPo staccate e protette entro i 100Wh.",
+      dronePolicy_en: "Drones permitted in cabin luggage only with batteries under 100Wh removed and safely insulated.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Solo nel bagaglio a mano fino a 100Wh. Proibito il trasporto nella stiva dell’aereo.",
+      powerbankPolicy_en: "Cabin luggage only up to 100Wh. Strictly prohibited inside checked baggage in the hold.",
+      officialSourceUrl: "https://www.lyonaeroports.com/preparer-son-voyage/surete-et-controles",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "t1",
+      name: "Terminal 1",
+      transferInfo_it: "Grande terminal moderno circolare per rotte internazionali, europee e voli a basso costo.",
+      transferInfo_en: "Large circular modern terminal serving international flights, European network, and low-cost carriers."
+    },
+      {
+      id: "t2",
+      name: "Terminal 2",
+      transferInfo_it: "Terminal dedicato principalmente ai voli di Air France e delle compagnie partner SkyTeam.",
+      transferInfo_en: "Terminal dedicated primarily to Air France and partner SkyTeam alliance flight operations."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "Air France",
+      iataCode: "AF",
+      terminal: "Terminal 2",
+      checkInZone: "Area Check-in T2"
+    },
+      {
+      airlineName: "EasyJet",
+      iataCode: "U2",
+      terminal: "Terminal 1",
+      checkInZone: "Area Check-in T1 Hall B"
+    },
+      {
+      airlineName: "Lufthansa",
+      iataCode: "LH",
+      terminal: "Terminal 1",
+      checkInZone: "Area Check-in T1 Hall A"
+    }
+    ],
+    venues: [
+      {
+      id: "lys-dutyfree",
+      name: "Aelia Duty Free Lyon",
+      category: "duty_free",
+      terminal: "Terminal 1",
+      location: "Partenze Place des Lumières",
+      hours: "04:30 - 21:30",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Specialità gastronomiche lionesi, praline rosa, vini della Valle del Rodano.",
+      highlightNote_en: "Lyon gourmet delicacies, pink pralines, and Rhône Valley vintage wines."
+    },
+      {
+      id: "lys-bouchon",
+      name: "Bouchon Lyonnais & Bar",
+      category: "dining",
+      terminal: "Terminal 1",
+      location: "Airside Piano 1",
+      hours: "06:00 - 22:00",
+      serviceType: "table_service",
+      highlightNote_it: "Piatti tradizionali della cucina lionese con servizio al tavolo.",
+      highlightNote_en: "Traditional Lyonnaise bistro fare with comfortable seated table service."
+    }
+    ],
+    transports: [
+      {
+      id: "lys-rhonexpress",
+      type: "train",
+      name_it: "Rhônexpress Tram-Train",
+      name_en: "Rhônexpress Tram-Train",
+      duration: "29 min",
+      frequency: "Ogni 15 min",
+      estimatedCost: "16,70 €",
+      pickupLocation_it: "Stazione Rhônexpress tra T1 e stazione TGV",
+      pickupLocation_en: "Rhônexpress platform between T1 and TGV station",
+      details_it: "Tram-treno rapido con partenze ogni 15 minuti che collega l’aeroporto alla stazione di Lione Part-Dieu.",
+      details_en: "High-speed tram-train departing every 15 minutes connecting directly to Lyon Part-Dieu rail station."
+    },
+      {
+      id: "lys-tgv",
+      type: "train",
+      name_it: "SNCF TGV Gare Saint-Exupéry",
+      name_en: "SNCF TGV Gare Saint-Exupéry",
+      duration: "30 min",
+      frequency: "Secondo orari treni",
+      estimatedCost: "25,00 €",
+      pickupLocation_it: "Gare TGV collegata da passerella mobile",
+      pickupLocation_en: "TGV station connected via moving walkway bridge",
+      details_it: "Treni TGV ad alta velocità diretti verso Parigi, Marsiglia, Torino e Milano dalla stazione aeroportuale.",
+      details_en: "High-speed TGV rail services departing directly from the airport station towards Paris, Marseille, and Milan."
+    }
+    ],
+    amenities: [
+      {
+      id: "lys-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito Lione",
+      title_en: "Free Lyon Airport Wi-Fi",
+      location_it: "Tutti i terminal",
+      location_en: "Throughout airport terminals",
+      details_it: "Wi-Fi gratuito ad alta velocità illimitato disponibile in tutta la struttura.",
+      details_en: "Unlimited free high-speed Wi-Fi available throughout the terminal complex."
+    },
+      {
+      id: "lys-power",
+      category: "power_charging",
+      title_it: "Aree Ricarica Dispositivi",
+      title_en: "Device Charging Spaces",
+      location_it: "Place des Lumières e gate d’imbarco",
+      location_en: "Place des Lumières and departure lounges",
+      details_it: "Tavoli di lavoro cablati con prese 230V e porte USB.",
+      details_en: "Work tables with integrated European power sockets and USB ports.",
+      availability: "abundant"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // FRANCIA - Aeroporto di Marsiglia Provenza (MRS)
+  MRS: {
+    id: "mrs",
+    iata: "MRS",
+    icao: "LFML",
+    name_it: "Aeroporto di Marsiglia Provenza",
+    name_en: "Marseille Provence Airport",
+    name_es: "Aeropuerto de Marsella-Provenza",
+    city_it: "Marsiglia",
+    city_en: "Marseille",
+    city_es: "Marsella",
+    country_it: "Francia",
+    country_en: "France",
+    country_es: "Francia",
+    countryCode: "FR",
+    officialWebsite: "https://www.marseille.aeroport.fr",
+    coordinates: {
+      lat: 43.4393,
+      lng: 5.2214
+    },
+    difficultyRating: 2,
+    difficultyLabel_it: "Nuovo Terminal 1 rinnovato e navetta rapida per Saint-Charles",
+    difficultyLabel_en: "Renovated Terminal 1 flagship with rapid Saint-Charles shuttle",
+    averageSecurityWaitMin: 14,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 2.5
+    },
+    navigationAdvice_it: "Due terminal passeggeri: Terminal 1 (completamente rinnovato con il nuovo molo Cuor di Terminal) e Terminal 2 dedicato ai vettori low cost. La stazione ferroviaria Vitrolles Aéroport è collegata da un bus navetta continuo in 5 minuti.",
+    navigationAdvice_en: "Two passenger terminals: Terminal 1 (fully renovated with the new Coeur d’Aéroport concourse) and Terminal 2 dedicated to low-cost airlines. Vitrolles train station is served by a 5-minute continuous shuttle.",
+    securityPolicy: {
+      has3DScanners: false,
+      scannersNote_it: "Scanner radiogeni convenzionali con gestione fluida delle code. Liquidi ed elettronica vanno rimossi.",
+      scannersNote_en: "Conventional X-ray screening with smooth queue management. Liquids and electronics must be separated.",
+      liquidsAllowance_it: "Massimo 100ml per flacone all’interno di un sacchetto trasparente da 1 litro",
+      liquidsAllowance_en: "Max 100ml per bottle inside a single transparent resealable 1-litre plastic bag",
+      liquidsMustBeRemoved: true,
+      liquidsNote_it: "Qualsiasi liquido in flaconi superiori a 100ml deve essere imbarcato nella stiva.",
+      liquidsNote_en: "Any liquid container exceeding 100ml must be checked into hold luggage.",
+      electronicsInBag: false,
+      electronicsNote_it: "Computer portatili e tablet devono essere estratti dal bagaglio e posizionati nelle vaschette.",
+      electronicsNote_en: "Laptops, tablets, and e-readers must be extracted from hand bags and placed into trays.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni ammessi solo in cabina con batterie LiPo sotto i 100Wh con morsetti isolati.",
+      dronePolicy_en: "Drones permitted in cabin luggage only with LiPo batteries below 100Wh and terminals protected.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Ammessi solo nel bagaglio a mano fino a 100Wh. Vietati rigorosamente nel bagaglio registrato.",
+      powerbankPolicy_en: "Permitted in carry-on baggage only up to 100Wh. Strictly prohibited in checked baggage.",
+      officialSourceUrl: "https://www.marseille.aeroport.fr/passagers/preparer-son-voyage/surete",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "t1",
+      name: "Terminal 1",
+      transferInfo_it: "Terminal principale moderno per voli internazionali, compagnie di bandiera e collegamenti per il Maghreb.",
+      transferInfo_en: "Main modernized terminal for international carriers, legacy airlines, and North African routes."
+    },
+      {
+      id: "t2",
+      name: "Terminal 2",
+      transferInfo_it: "Terminal dedicato a partenze rapide punto-a-punto di Ryanair, easyJet e Volotea.",
+      transferInfo_en: "Terminal dedicated to rapid point-to-point operations for Ryanair, easyJet, and Volotea."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "Air France",
+      iataCode: "AF",
+      terminal: "Terminal 1",
+      checkInZone: "Hall A"
+    },
+      {
+      airlineName: "Ryanair",
+      iataCode: "FR",
+      terminal: "Terminal 2",
+      checkInZone: "Hall Partenze T2"
+    },
+      {
+      airlineName: "Corsair",
+      iataCode: "SS",
+      terminal: "Terminal 1",
+      checkInZone: "Hall B"
+    }
+    ],
+    venues: [
+      {
+      id: "mrs-dutyfree",
+      name: "Aelia Duty Free Marseille",
+      category: "duty_free",
+      terminal: "Terminal 1",
+      location: "Partenze Cœur d’Aéroport",
+      hours: "04:30 - 22:30",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Sapone di Marsiglia certificato, pastis provenzale e profumi.",
+      highlightNote_en: "Authentic Savon de Marseille, Provençal pastis, and perfumes."
+    },
+      {
+      id: "mrs-calanque",
+      name: "Café de la Rade Provençal",
+      category: "cafe",
+      terminal: "Terminal 1",
+      location: "Airside Gate 20",
+      hours: "05:00 - 22:00",
+      isEarlyMorning: true,
+      serviceType: "coffee_snack",
+      highlightNote_it: "Croissant caldi, caffè espresso e snack mediterranei veloci.",
+      highlightNote_en: "Warm croissants, freshly brewed espresso, and Mediterranean snacks."
+    }
+    ],
+    transports: [
+      {
+      id: "mrs-navette91",
+      type: "bus",
+      name_it: "Navette L91 Marseille Saint-Charles",
+      name_en: "L91 Express Shuttle Marseille Saint-Charles",
+      duration: "25 min",
+      frequency: "Ogni 10-15 min",
+      estimatedCost: "10,00 €",
+      pickupLocation_it: "Banchina bus antistante T1 Arrivi",
+      pickupLocation_en: "Bus platform outside T1 Arrivals",
+      details_it: "Navetta bus rapida con partenze ogni 10-15 minuti diretta alla stazione di Marsiglia Saint-Charles.",
+      details_en: "Express shuttle coach running every 10-15 minutes direct to central Marseille Saint-Charles station."
+    },
+      {
+      id: "mrs-train",
+      type: "train",
+      name_it: "SNCF TER Vitrolles Aéroport",
+      name_en: "SNCF TER Vitrolles Airport Rail",
+      duration: "20 min",
+      frequency: "Ogni 30 min",
+      estimatedCost: "6,20 €",
+      pickupLocation_it: "Stazione Vitrolles via navetta bus gratuita",
+      pickupLocation_en: "Vitrolles station via free bus link",
+      details_it: "Treni regionali TER dalla vicina stazione di Vitrolles (raggiungibile in 5 min con navetta gratuita).",
+      details_en: "TER regional trains from nearby Vitrolles station (linked via free 5-minute shuttle bus)."
+    }
+    ],
+    amenities: [
+      {
+      id: "mrs-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito Marsiglia",
+      title_en: "Free Marseille Airport Wi-Fi",
+      location_it: "Terminal 1 e Terminal 2",
+      location_en: "Across T1 and T2 terminals",
+      details_it: "Wi-Fi gratuito ad alta velocità illimitato disponibile in tutti i moli d’imbarco.",
+      details_en: "Free unlimited high-speed Wi-Fi available across all boarding gates."
+    },
+      {
+      id: "mrs-power",
+      category: "power_charging",
+      title_it: "Colonnine Ricarica Dispositivi",
+      title_en: "Device Charging Towers",
+      location_it: "Presso i gate d’imbarco T1 e T2",
+      location_en: "Boarding gate areas T1 and T2",
+      details_it: "Prese per ricaricare smartphone, computer e powerbank.",
+      details_en: "Outlets and USB ports to recharge mobile devices.",
+      availability: "moderate"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // SVIZZERA - Aeroporto di Ginevra-Cointrin (GVA)
+  GVA: {
+    id: "gva",
+    iata: "GVA",
+    icao: "LSGG",
+    name_it: "Aeroporto di Ginevra-Cointrin",
+    name_en: "Geneva Cointrin Airport",
+    name_es: "Aeropuerto de Ginebra",
+    city_it: "Ginevra",
+    city_en: "Geneva",
+    city_es: "Ginebra",
+    country_it: "Svizzera",
+    country_en: "Switzerland",
+    country_es: "Suiza",
+    countryCode: "CH",
+    officialWebsite: "https://www.gva.ch",
+    coordinates: {
+      lat: 46.2381,
+      lng: 6.1089
+    },
+    difficultyRating: 2,
+    difficultyLabel_it: "Scorrevole con settore francese e treno FFS gratuito per la città",
+    difficultyLabel_en: "Smooth hub with French sector and free 7-min SBB train to town",
+    averageSecurityWaitMin: 12,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 2.5
+    },
+    navigationAdvice_it: "Terminal principale T1 con ala est modernizzata e settore francese separato per voli interni alla Francia. La stazione ferroviaria FFS dell’aeroporto è direttamente collegata al terminal con treni frequenti.",
+    navigationAdvice_en: "Main Terminal T1 with modernized East Wing and dedicated French Sector for domestic French flights. SBB airport train station is directly integrated into the arrivals concourse.",
+    securityPolicy: {
+      has3DScanners: false,
+      scannersNote_it: "Scanner radiogeni convenzionali ad alta capacità. Obbligatorio estrarre liquidi e computer portatili.",
+      scannersNote_en: "High-throughput standard X-ray screening. Liquids and portable computers must be extracted into trays.",
+      liquidsAllowance_it: "Massimo 100ml per contenitore in sacchetto trasparente richiudibile da 1 litro",
+      liquidsAllowance_en: "Max 100ml per container in a transparent resealable 1-litre plastic bag",
+      liquidsMustBeRemoved: true,
+      liquidsNote_it: "Tutti i contenitori superiori a 100ml sono vietati al controllo di sicurezza.",
+      liquidsNote_en: "All containers exceeding 100ml are prohibited through security gates.",
+      electronicsInBag: false,
+      electronicsNote_it: "Portatili, tablet e fotocamere reflex devono essere estratti e scansionati separatamente.",
+      electronicsNote_en: "Laptops, tablets, and cameras must be removed and screened in separate trays.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni consentiti in cabina con batterie LiPo sotto i 100Wh con morsetti isolati.",
+      dronePolicy_en: "Drones permitted in cabin luggage with batteries below 100Wh and terminals protected.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Solo nel bagaglio a mano fino a 100Wh. Vietato imbarcarli nella stiva bagagli.",
+      powerbankPolicy_en: "Cabin baggage only up to 100Wh. Strictly prohibited in checked aircraft hold.",
+      officialSourceUrl: "https://www.gva.ch/en/Site/Passagers/Preparation-voyage/Formalites-Surete/Controle-surete",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "t1",
+      name: "Terminal 1",
+      transferInfo_it: "Terminal principale passeggeri con moli d’imbarco A, B, C e la nuova moderna Ala Est per i voli a lungo raggio.",
+      transferInfo_en: "Main passenger terminal with piers A, B, C and the modern East Wing for long-haul intercontinental flights."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "SWISS",
+      iataCode: "LX",
+      terminal: "Terminal 1",
+      checkInZone: "Settore Svizzero Banchi 20-40"
+    },
+      {
+      airlineName: "EasyJet",
+      iataCode: "U2",
+      terminal: "Terminal 1",
+      checkInZone: "Settore Svizzero Banchi 50-70"
+    },
+      {
+      airlineName: "Air France",
+      iataCode: "AF",
+      terminal: "Terminal 1 (Secteur Français)",
+      checkInZone: "Settore Francese"
+    }
+    ],
+    venues: [
+      {
+      id: "gva-dutyfree",
+      name: "Aelia Duty Free Geneva",
+      category: "duty_free",
+      terminal: "Terminal 1",
+      location: "Partenze Airside",
+      hours: "05:30 - 21:30",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Cioccolato svizzero artigianale, orologeria d’alta gamma e cosmetici.",
+      highlightNote_en: "Swiss artisanal chocolates, luxury timepieces, and duty-free beauty items."
+    },
+      {
+      id: "gva-chalet",
+      name: "Le Chalet Suisse & Chocolats",
+      category: "dining",
+      terminal: "Terminal 1",
+      location: "Airside Mezzanino",
+      hours: "06:00 - 22:00",
+      serviceType: "table_service",
+      highlightNote_it: "Fonduta svizzera, raclette e specialità alpine tradizionali.",
+      highlightNote_en: "Authentic Swiss cheese fondue, raclette, and alpine specialties."
+    }
+    ],
+    transports: [
+      {
+      id: "gva-train",
+      type: "train",
+      name_it: "CFF SBB FFS Train",
+      name_en: "CFF SBB FFS Airport Train",
+      duration: "7 min",
+      frequency: "Ogni 12 min",
+      estimatedCost: "Gratuito / 3,50 CHF",
+      pickupLocation_it: "Stazione ferroviaria integrata sotterranea",
+      pickupLocation_en: "Underground integrated airport train station",
+      details_it: "Treni FFS diretti ogni 12 minuti per la stazione centrale di Genève-Cornavin (biglietto gratuito al ritiro bagagli).",
+      details_en: "Direct SBB trains every 12 minutes to central Genève-Cornavin station (free transit ticket available at baggage claim)."
+    },
+      {
+      id: "gva-bus",
+      type: "bus",
+      name_it: "TPG Bus (Lignes 5, 10, 28)",
+      name_en: "TPG City Buses (Lines 5, 10, 28)",
+      duration: "20 min",
+      frequency: "Ogni 10 min",
+      estimatedCost: "3,00 CHF",
+      pickupLocation_it: "Piazzale bus Piano Arrivi",
+      pickupLocation_en: "Bus terminal arrivals forecourt",
+      details_it: "Linee urbane TPG per il centro, le Nazioni Unite (Place des Nations) e Carouge.",
+      details_en: "TPG city buses serving downtown Geneva, the United Nations (Place des Nations), and Carouge."
+    }
+    ],
+    amenities: [
+      {
+      id: "gva-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito GVA",
+      title_en: "Free GVA Wi-Fi",
+      location_it: "Intero terminal",
+      location_en: "Throughout the airport",
+      details_it: "Wi-Fi gratuito \"GVA-FREE-WIFI\" con due ore di connessione gratuita ad alta velocità.",
+      details_en: "Free Wi-Fi \"GVA-FREE-WIFI\" offering two hours of complimentary high-speed connectivity."
+    },
+      {
+      id: "gva-power",
+      category: "power_charging",
+      title_it: "Postazioni Ricarica Dispositivi",
+      title_en: "Work & Charge Stations",
+      location_it: "Ala Est e moli A, B, C",
+      location_en: "East Wing and Piers A, B, C",
+      details_it: "Tavoli di lavoro silenziosi con prese svizzere, europee e USB.",
+      details_en: "Quiet workspaces featuring Swiss, European, and USB charging outlets.",
+      availability: "abundant"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // SVIZZERA - EuroAirport Basilea-Mulhouse-Friburgo (BSL)
+  BSL: {
+    id: "bsl",
+    iata: "BSL",
+    icao: "LFSB",
+    name_it: "EuroAirport Basilea-Mulhouse-Friburgo",
+    name_en: "EuroAirport Basel Mulhouse Freiburg",
+    name_es: "EuroAirport Basilea-Mulhouse-Friburgo",
+    city_it: "Basilea",
+    city_en: "Basel",
+    city_es: "Basilea",
+    country_it: "Svizzera",
+    country_en: "Switzerland",
+    country_es: "Suiza",
+    countryCode: "CH",
+    officialWebsite: "https://www.euroairport.com",
+    coordinates: {
+      lat: 47.59,
+      lng: 7.5292
+    },
+    difficultyRating: 2,
+    difficultyLabel_it: "Aeroporto binazionale franco-svizzero unico al mondo",
+    difficultyLabel_en: "Unique binational French-Swiss airport with dual national exits",
+    averageSecurityWaitMin: 12,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 2.5
+    },
+    navigationAdvice_it: "Struttura binazionale suddivisa fisicamente in Settore Svizzero (CH) e Settore Francese (F). È possibile passare liberamente da un settore all’altro al piano partenze prima dei controlli. I bus per Basilea partono dal lato svizzero, quelli per Saint-Louis dal lato francese.",
+    navigationAdvice_en: "Binational passenger hub physically split into Swiss (CH) and French (F) sectors. Travelers can cross between sectors on the departure floor before security. Basel buses leave from the Swiss side, French shuttles from the French side.",
+    securityPolicy: {
+      has3DScanners: false,
+      scannersNote_it: "Scanner radiogeni convenzionali. Liquidi ed elettronica devono essere riposti separatamente nelle vaschette.",
+      scannersNote_en: "Conventional X-ray screening. Liquids and electronic items must be placed into separate trays.",
+      liquidsAllowance_it: "Massimo 100ml per contenitore all’interno di un sacchetto trasparente da 1 litro",
+      liquidsAllowance_en: "Max 100ml per container inside a single clear 1-litre resealable bag",
+      liquidsMustBeRemoved: true,
+      liquidsNote_it: "Flaconi di capienza oltre 100ml non sono consentiti ai controlli e vanno inseriti nei bagagli da stiva.",
+      liquidsNote_en: "Bottles with capacity exceeding 100ml are not allowed through security and must be checked in.",
+      electronicsInBag: false,
+      electronicsNote_it: "Laptop, computer portatili e tablet vanno estratti e controllati separatamente.",
+      electronicsNote_en: "Laptops, computers, and tablets must be removed and inspected separately.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni ammessi nel bagaglio a mano con batterie entro i 100Wh con poli isolati.",
+      dronePolicy_en: "Drones permitted in cabin luggage with batteries under 100Wh with terminals protected.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Solo nel bagaglio a mano fino a 100Wh. Vietato il trasporto nel bagaglio da stiva.",
+      powerbankPolicy_en: "Cabin luggage only up to 100Wh. Forbidden in checked hold baggage.",
+      officialSourceUrl: "https://www.euroairport.com/en/passengers/travel-preparation/security-controls.html",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "main",
+      name: "Terminal EuroAirport",
+      transferInfo_it: "Terminal passeggeri unificato a due facciate nazionali con partenze congiunte nell’area transiti airside.",
+      transferInfo_en: "Unified passenger terminal with dual national customs forecourts merging into joint airside departure gates."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "EasyJet",
+      iataCode: "U2",
+      terminal: "EuroAirport",
+      checkInZone: "Hall Partenze Svizzero / Francese"
+    },
+      {
+      airlineName: "Wizz Air",
+      iataCode: "W6",
+      terminal: "EuroAirport",
+      checkInZone: "Hall Partenze Francese"
+    },
+      {
+      airlineName: "Lufthansa",
+      iataCode: "LH",
+      terminal: "EuroAirport",
+      checkInZone: "Hall Partenze Svizzero"
+    }
+    ],
+    venues: [
+      {
+      id: "bsl-dutyfree",
+      name: "EuroAirport Duty Free",
+      category: "duty_free",
+      terminal: "EuroAirport",
+      location: "Partenze Airside",
+      hours: "04:30 - 22:00",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Cioccolato svizzero, formaggi alsaziani e vini d’Alsazia.",
+      highlightNote_en: "Fine Swiss chocolates, Alsatian cheeses, and regional wines."
+    },
+      {
+      id: "bsl-bistro",
+      name: "Tri-National Food Plaza",
+      category: "cafe",
+      terminal: "EuroAirport",
+      location: "Airside Gate 30",
+      hours: "05:00 - 21:30",
+      isEarlyMorning: true,
+      serviceType: "coffee_snack",
+      highlightNote_it: "Pretzel freschi, panini svizzeri e caffè espresso.",
+      highlightNote_en: "Fresh pretzels, Swiss sandwiches, and espresso coffee."
+    }
+    ],
+    transports: [
+      {
+      id: "bsl-bus50",
+      type: "bus",
+      name_it: "BVB Bus 50 (Settore Svizzero)",
+      name_en: "BVB Bus 50 (Swiss Sector)",
+      duration: "17 min",
+      frequency: "Ogni 7 min",
+      estimatedCost: "4,70 CHF",
+      pickupLocation_it: "Piazzale arrivi settore svizzero",
+      pickupLocation_en: "Arrivals forecourt Swiss sector",
+      details_it: "Bus espresso BVB 50 dal piazzale svizzero alla stazione ferroviaria di Basilea FFS (Basel SBB) ogni 7 minuti.",
+      details_en: "Express BVB Bus 50 from Swiss exit to Basel SBB central railway station every 7 minutes."
+    },
+      {
+      id: "bsl-distribus",
+      type: "bus",
+      name_it: "Distribus Ligne 11 (Settore Francese)",
+      name_en: "Distribus Line 11 (French Sector)",
+      duration: "10 min",
+      frequency: "Ogni 15-30 min",
+      estimatedCost: "2,50 €",
+      pickupLocation_it: "Piazzale arrivi settore francese",
+      pickupLocation_en: "Arrivals forecourt French sector",
+      details_it: "Bus Distribus 11 dal piazzale francese alla stazione SNCF di Saint-Louis.",
+      details_en: "Distribus 11 bus from French exit to Saint-Louis SNCF train station."
+    }
+    ],
+    amenities: [
+      {
+      id: "bsl-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito EuroAirport",
+      title_en: "Free EuroAirport Wi-Fi",
+      location_it: "Entrambi i settori CH e F",
+      location_en: "Both Swiss and French sectors",
+      details_it: "Wi-Fi gratuito ad alta velocità illimitato disponibile in entrambi i settori nazionali.",
+      details_en: "Free unlimited high-speed Wi-Fi available throughout both national sectors."
+    },
+      {
+      id: "bsl-power",
+      category: "power_charging",
+      title_it: "Prese e Stazioni di Ricarica",
+      title_en: "Power Outlets and Charging Hubs",
+      location_it: "Presso i gate d’imbarco",
+      location_en: "Near all boarding gates",
+      details_it: "Prese multipresa standard europee e porte USB.",
+      details_en: "Multi-standard European outlets and USB charging hubs.",
+      availability: "moderate"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // GERMANIA - Aeroporto di Amburgo Helmut Schmidt (HAM)
+  HAM: {
+    id: "ham",
+    iata: "HAM",
+    icao: "EDDH",
+    name_it: "Aeroporto di Amburgo Helmut Schmidt",
+    name_en: "Hamburg Airport Helmut Schmidt",
+    name_es: "Aeropuerto de Hamburgo Helmut Schmidt",
+    city_it: "Amburgo",
+    city_en: "Hamburg",
+    city_es: "Hamburgo",
+    country_it: "Germania",
+    country_en: "Germany",
+    country_es: "Alemania",
+    countryCode: "DE",
+    officialWebsite: "https://www.hamburg-airport.de",
+    coordinates: {
+      lat: 53.6304,
+      lng: 9.9882
+    },
+    difficultyRating: 1,
+    difficultyLabel_it: "Nuovi scanner CT nei varchi di sicurezza e ferrovia S-Bahn diretta",
+    difficultyLabel_en: "Next-gen CT security scanners and direct S-Bahn city railway",
+    averageSecurityWaitMin: 12,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 2.5
+    },
+    navigationAdvice_it: "Due terminal passeggeri (T1 e T2) uniti dall’Airport Plaza, dove si concentrano i controlli di sicurezza centralizzati e i negozi. La stazione sotterranea della ferrovia urbana S-Bahn si trova direttamente sotto l’Airport Plaza.",
+    navigationAdvice_en: "Two terminals (T1 and T2) connected by the central Airport Plaza housing central security checkpoints and shops. The underground S-Bahn rapid transit station is located right beneath the Plaza.",
+    securityPolicy: {
+      has3DScanners: true,
+      scannersNote_it: "Scanner TC 3D installati nelle corsie dell’Airport Plaza. Vige il limite standard UE di 100ml per contenitore.",
+      scannersNote_en: "3D CT scanners installed in Airport Plaza screening lanes. Standard EU 100ml per container limit applies.",
+      liquidsAllowance_it: "Massimo 100ml per singolo contenitore in sacchetto trasparente richiudibile da 1 litro",
+      liquidsAllowance_en: "Max 100ml per individual container inside a transparent 1-litre resealable bag",
+      liquidsMustBeRemoved: false,
+      liquidsNote_it: "Nelle corsie dotate di nuovi scanner TC non è necessario estrarre i liquidi dal bagaglio.",
+      liquidsNote_en: "In lanes equipped with new CT technology liquids up to 100ml can remain in hand luggage.",
+      electronicsInBag: true,
+      electronicsNote_it: "Computer portatili, tablet e dispositivi elettronici possono rimanere nel bagaglio a mano.",
+      electronicsNote_en: "Laptops, tablets, and electronic devices can remain safely packed inside cabin bags.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni ammessi nel bagaglio a mano con batterie LiPo sotto i 100Wh con contatti protetti.",
+      dronePolicy_en: "Drones permitted in cabin luggage with LiPo batteries below 100Wh with terminals protected.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Solo nel bagaglio a mano fino a 100Wh (max 2 unità). Vietati nella stiva aerea.",
+      powerbankPolicy_en: "Cabin baggage only up to 100Wh (max 2 units). Strictly forbidden in checked hold.",
+      officialSourceUrl: "https://www.hamburg-airport.de/en/depart-arrive/security-control",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "t1",
+      name: "Terminal 1",
+      transferInfo_it: "Terminal per la maggior parte delle compagnie internazionali e voli dell’alleanza oneworld.",
+      transferInfo_en: "Terminal for most international airlines, holiday carriers, and oneworld alliance members."
+    },
+      {
+      id: "t2",
+      name: "Terminal 2",
+      transferInfo_it: "Terminal utilizzato principalmente da Lufthansa, Eurowings e dai partner Star Alliance.",
+      transferInfo_en: "Terminal primarily home to Lufthansa, Eurowings, and partner Star Alliance carriers."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "Lufthansa",
+      iataCode: "LH",
+      terminal: "Terminal 2",
+      checkInZone: "Banchi T2 Partenze"
+    },
+      {
+      airlineName: "Eurowings",
+      iataCode: "EW",
+      terminal: "Terminal 2",
+      checkInZone: "Banchi T2 Partenze"
+    },
+      {
+      airlineName: "Ryanair",
+      iataCode: "FR",
+      terminal: "Terminal 1",
+      checkInZone: "Banchi T1 Partenze"
+    }
+    ],
+    venues: [
+      {
+      id: "ham-dutyfree",
+      name: "Hamburg Duty Free Plaza",
+      category: "duty_free",
+      terminal: "Airport Plaza",
+      location: "Partenze Airside",
+      hours: "04:30 - 22:00",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Grande duty-free centrale con profumi, dolciumi marittimi e liquori tipici.",
+      highlightNote_en: "Central duty-free store with fragrances, maritime sweets, and spirits."
+    },
+      {
+      id: "ham-stpauli",
+      name: "St. Pauli Bar & Restaurant",
+      category: "dining",
+      terminal: "Airport Plaza",
+      location: "Airside Gate A18",
+      hours: "05:00 - 22:30",
+      isEarlyMorning: true,
+      serviceType: "table_service",
+      highlightNote_it: "Currywurst di Amburgo, birre alla spina Astra e hamburger.",
+      highlightNote_en: "Authentic Hamburg currywurst, draught Astra beer, and burgers."
+    }
+    ],
+    transports: [
+      {
+      id: "ham-sbahn",
+      type: "train",
+      name_it: "S-Bahn Hamburg (Linie S1)",
+      name_en: "S-Bahn Hamburg (Line S1)",
+      duration: "25 min",
+      frequency: "Ogni 10 min",
+      estimatedCost: "3,90 €",
+      pickupLocation_it: "Stazione sotterranea Airport Plaza",
+      pickupLocation_en: "Underground station below Airport Plaza",
+      details_it: "La ferrovia urbana S1 parte ogni 10 minuti dai binari sotterranei e arriva ad Hamburg Hauptbahnhof in 25 min.",
+      details_en: "The S1 S-Bahn departs every 10 minutes from underground platforms directly to Hamburg Hauptbahnhof in 25 min."
+    },
+      {
+      id: "ham-taxi",
+      type: "taxi",
+      name_it: "Taxi Ufficiale Hamburg",
+      name_en: "Official Hamburg Taxi",
+      duration: "25 min",
+      frequency: "Disponibile h24",
+      estimatedCost: "35,00 €",
+      pickupLocation_it: "Piazzole esterne T1 e T2",
+      pickupLocation_en: "Outdoor ranks outside T1 and T2",
+      details_it: "Taxi ufficiali disponibili all’esterno di entrambi i terminal verso centro città e porto.",
+      details_en: "Official taxis queued outside both terminals towards central Hamburg and the harbor."
+    }
+    ],
+    amenities: [
+      {
+      id: "ham-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito Amburgo",
+      title_en: "Free Hamburg Airport Wi-Fi",
+      location_it: "Airport Plaza e terminal",
+      location_en: "Airport Plaza and all gates",
+      details_it: "Wi-Fi gratuito ad alta velocità con 24 ore di navigazione libera.",
+      details_en: "Complimentary high-speed Wi-Fi offering 24 hours of free unlimited browsing."
+    },
+      {
+      id: "ham-power",
+      category: "power_charging",
+      title_it: "Postazioni Lavoro e Ricarica",
+      title_en: "Work and Charging Stations",
+      location_it: "Lungo il molo d’imbarco",
+      location_en: "Along the boarding pier",
+      details_it: "Banchi dedicati con prese 230V e USB per lavorare in mobilità.",
+      details_en: "Dedicated desks with European plugs and USB ports for remote work.",
+      availability: "abundant"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // GERMANIA - Aeroporto di Düsseldorf (DUS)
+  DUS: {
+    id: "dus",
+    iata: "DUS",
+    icao: "EDDL",
+    name_it: "Aeroporto di Düsseldorf",
+    name_en: "Düsseldorf Airport",
+    name_es: "Aeropuerto de Düsseldorf",
+    city_it: "Düsseldorf",
+    city_en: "Düsseldorf",
+    city_es: "Düsseldorf",
+    country_it: "Germania",
+    country_en: "Germany",
+    country_es: "Alemania",
+    countryCode: "DE",
+    officialWebsite: "https://www.dus.com",
+    coordinates: {
+      lat: 51.2895,
+      lng: 6.7668
+    },
+    difficultyRating: 1,
+    difficultyLabel_it: "Moli integrati A-B-C con monorotaia SkyTrain per i treni ICE",
+    difficultyLabel_en: "Integrated piers A-B-C with suspended SkyTrain to ICE train station",
+    averageSecurityWaitMin: 14,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 2.5
+    },
+    navigationAdvice_it: "Grande terminal unificato composto da tre moli (Flugsteig A, B e C) collegati da una galleria centrale. La monorotaia sospesa SkyTrain collega rapidamente i terminal alla stazione ferroviaria dei treni ad alta velocità Düsseldorf Flughafen Bahnhof.",
+    navigationAdvice_en: "Large unified terminal consisting of three concourses (Piers A, B, and C) connected via a central hall. The suspended automated SkyTrain links terminals to the Düsseldorf Flughafen ICE railway station.",
+    securityPolicy: {
+      has3DScanners: true,
+      scannersNote_it: "Introduzione di scanner TC di nuova generazione con controllo tridimensionale. Limite di 100ml per contenitore confermato.",
+      scannersNote_en: "Rollout of 3D CT scanners with volumetric inspection. Standard 100ml per container limit enforced.",
+      liquidsAllowance_it: "Massimo 100ml per contenitore in sacchetto trasparente richiudibile da 1 litro",
+      liquidsAllowance_en: "Max 100ml per container in a transparent resealable 1-litre plastic bag",
+      liquidsMustBeRemoved: false,
+      liquidsNote_it: "Nelle corsie con tecnologia TC non è richiesto estrarre i flaconi da 100ml dal bagaglio.",
+      liquidsNote_en: "In lanes equipped with CT technology, 100ml bottles do not have to be taken out of bags.",
+      electronicsInBag: true,
+      electronicsNote_it: "Laptop, tablet e dispositivi elettronici possono rimanere nel bagaglio a mano sulle corsie abilitate.",
+      electronicsNote_en: "Laptops, tablets, and electronic gear may stay inside cabin luggage on equipped lanes.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni ammessi nel bagaglio a mano con batterie LiPo sotto i 100Wh con contatti isolati.",
+      dronePolicy_en: "Drones allowed in cabin baggage with LiPo batteries below 100Wh with terminals insulated.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Ammessi esclusivamente nel bagaglio a mano fino a 100Wh. Vietati nel bagaglio da stiva.",
+      powerbankPolicy_en: "Allowed exclusively in cabin baggage up to 100Wh. Strictly banned in checked hold baggage.",
+      officialSourceUrl: "https://www.dus.com/en/prepare-journey/security-control",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "main",
+      name: "Terminal Düsseldorf (Piers A, B, C)",
+      transferInfo_it: "Terminal unico passeggeri: Molo A (Lufthansa/Star Alliance), Molo B (Eurowings/Schengen), Molo C (voli non-Schengen).",
+      transferInfo_en: "Single passenger terminal: Pier A (Lufthansa/Star Alliance), Pier B (Eurowings/Schengen), Pier C (non-Schengen)."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "Eurowings",
+      iataCode: "EW",
+      terminal: "Molo B",
+      checkInZone: "Area Check-in Molo B"
+    },
+      {
+      airlineName: "Lufthansa",
+      iataCode: "LH",
+      terminal: "Molo A",
+      checkInZone: "Area Check-in Molo A"
+    },
+      {
+      airlineName: "Emirates",
+      iataCode: "EK",
+      terminal: "Molo C",
+      checkInZone: "Area Check-in Molo C"
+    }
+    ],
+    venues: [
+      {
+      id: "dus-dutyfree",
+      name: "Düsseldorf Duty Free Galleria",
+      category: "duty_free",
+      terminal: "Main Terminal",
+      location: "Partenze Airside",
+      hours: "04:30 - 21:30",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Galleria duty-free con moda tedesca, liquori della Renania e cosmetica.",
+      highlightNote_en: "Duty-free galleria featuring German designer goods, regional spirits, and beauty."
+    },
+      {
+      id: "dus-altbier",
+      name: "Hausbrauerei Schumacher Altbier Bar",
+      category: "dining",
+      terminal: "Main Terminal",
+      location: "Airside Molo B",
+      hours: "05:00 - 22:00",
+      isEarlyMorning: true,
+      serviceType: "table_service",
+      highlightNote_it: "Autentica birra scura Altbier di Düsseldorf spillata fresca con stuzzichini renani.",
+      highlightNote_en: "Authentic draught Schumacher Altbier dark ale paired with hearty Rhenish snacks."
+    }
+    ],
+    transports: [
+      {
+      id: "dus-skytrain",
+      type: "train",
+      name_it: "SkyTrain + Deutsche Bahn ICE/RE",
+      name_en: "SkyTrain + Deutsche Bahn ICE/RE",
+      duration: "12 min",
+      frequency: "Ogni 5 min",
+      estimatedCost: "3,40 €",
+      pickupLocation_it: "Stazione SkyTrain Piano Superiore",
+      pickupLocation_en: "Upper level SkyTrain terminal station",
+      details_it: "La monorotaia SkyTrain porta alla stazione Flughafen Bahnhof dove fermano treni RE e ICE per Düsseldorf Hbf.",
+      details_en: "The SkyTrain monorail connects to Flughafen station with direct RE regional and ICE trains to Düsseldorf Hbf."
+    },
+      {
+      id: "dus-sbahn",
+      type: "train",
+      name_it: "S-Bahn Rhein-Ruhr (Linie S11)",
+      name_en: "S-Bahn Rhein-Ruhr (Line S11)",
+      duration: "12 min",
+      frequency: "Ogni 20 min",
+      estimatedCost: "3,40 €",
+      pickupLocation_it: "Stazione sotterranea Terminal Terminalbahnhof",
+      pickupLocation_en: "Basement Terminalbahnhof station",
+      details_it: "La S-Bahn S11 parte dalla stazione sotterranea Terminal Terminalbahnhof direttamente per Düsseldorf Hbf.",
+      details_en: "Line S11 S-Bahn departs directly from the terminal basement station straight to Düsseldorf Hbf."
+    }
+    ],
+    amenities: [
+      {
+      id: "dus-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito Düsseldorf",
+      title_en: "Free Düsseldorf Airport Wi-Fi",
+      location_it: "Moli A, B, C e galleria centrale",
+      location_en: "Piers A, B, C and central mall",
+      details_it: "Connessione Wi-Fi gratuita illimitata e ad alta velocità in tutta l’aerostazione.",
+      details_en: "Unlimited complimentary high-speed Wi-Fi available throughout all terminal concourses."
+    },
+      {
+      id: "dus-power",
+      category: "power_charging",
+      title_it: "Punti di Ricarica Elettronica",
+      title_en: "Electronic Charging Stations",
+      location_it: "Presso tutte le sale d’attesa gate",
+      location_en: "At all gate seating lounges",
+      details_it: "Prese Schuko e porte USB integrate nelle poltroncine.",
+      details_en: "Integrated 230V plugs and USB outlets in seating rows.",
+      availability: "abundant"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // NORVEGIA - Aeroporto di Oslo-Gardermoen (OSL)
+  OSL: {
+    id: "osl",
+    iata: "OSL",
+    icao: "ENGM",
+    name_it: "Aeroporto di Oslo-Gardermoen",
+    name_en: "Oslo Gardermoen Airport",
+    name_es: "Aeropuerto de Oslo-Gardermoen",
+    city_it: "Oslo",
+    city_en: "Oslo",
+    city_es: "Oslo",
+    country_it: "Norvegia",
+    country_en: "Norway",
+    country_es: "Noruega",
+    countryCode: "NO",
+    officialWebsite: "https://avinor.no",
+    coordinates: {
+      lat: 60.1976,
+      lng: 11.1004
+    },
+    difficultyRating: 1,
+    difficultyLabel_it: "Efficienza scandinava in legno e treno Flytoget ad alta velocità",
+    difficultyLabel_en: "Scandinavian timber design with Flytoget high-speed express",
+    averageSecurityWaitMin: 10,
+    recommendedArrivalHours: {
+      domestic: 1.5,
+      international: 2.5
+    },
+    navigationAdvice_it: "Terminal unico luminoso con architettura in legno e pietra norvegese. I varchi di sicurezza con lettori biometrici/barcode si trovano al livello partenze. Il treno rapido Flytoget parte direttamente dal piano sotterraneo ogni 10 minuti.",
+    navigationAdvice_en: "Light-filled single terminal with award-winning timber and stone design. Security gates with automated barcode e-gates are on the departure level. Flytoget high-speed trains depart from basement platforms every 10 minutes.",
+    securityPolicy: {
+      has3DScanners: false,
+      scannersNote_it: "Scanner radiogeni convenzionali Avinor ad alto scorrimento. Obbligatorio separare liquidi ed elettronica.",
+      scannersNote_en: "High-throughput Avinor X-ray screening lanes. Liquids and electronics must be separated into trays.",
+      liquidsAllowance_it: "Massimo 100ml per flacone all’interno di un sacchetto trasparente da 1 litro",
+      liquidsAllowance_en: "Max 100ml per bottle in a single transparent resealable 1-litre plastic bag",
+      liquidsMustBeRemoved: true,
+      liquidsNote_it: "I contenitori oltre i 100ml non sono consentiti ai controlli e devono viaggiare nel bagaglio da stiva.",
+      liquidsNote_en: "Containers larger than 100ml are not allowed through security and must be placed in hold baggage.",
+      electronicsInBag: false,
+      electronicsNote_it: "Computer portatili, tablet e grandi powerbank devono essere estratti e scansionati separatamente.",
+      electronicsNote_en: "Laptops, tablets, and large powerbanks must be removed and placed into screening trays.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni ammessi nel bagaglio a mano con batterie LiPo sotto i 100Wh protette da cortocircuito.",
+      dronePolicy_en: "Drones permitted in cabin luggage with LiPo batteries under 100Wh protected from short circuit.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Ammessi esclusivamente nel bagaglio a mano fino a 100Wh. Vietati nel bagaglio da stiva.",
+      powerbankPolicy_en: "Permitted exclusively in cabin luggage up to 100Wh. Strictly prohibited in checked luggage.",
+      officialSourceUrl: "https://avinor.no/en/airport/oslo-airport/before-departure/security-control/",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "main",
+      name: "Terminal Gardermoen",
+      transferInfo_it: "Grande terminal integrato con moli dedicati ai voli nazionali norvegesi, all’area Schengen e ai voli internazionali.",
+      transferInfo_en: "Large integrated terminal with piers dedicated to Norwegian domestic routes, Schengen, and non-Schengen gates."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "SAS Scandinavian Airlines",
+      iataCode: "SK",
+      terminal: "Gardermoen",
+      checkInZone: "Area Check-in 1-4"
+    },
+      {
+      airlineName: "Norwegian",
+      iataCode: "DY",
+      terminal: "Gardermoen",
+      checkInZone: "Area Check-in 6-9"
+    },
+      {
+      airlineName: "Widerøe",
+      iataCode: "WF",
+      terminal: "Gardermoen",
+      checkInZone: "Area Check-in 2"
+    }
+    ],
+    venues: [
+      {
+      id: "osl-dutyfree",
+      name: "Tax Free Norway Arrivals & Departures",
+      category: "duty_free",
+      terminal: "Gardermoen",
+      location: "Partenze Airside",
+      hours: "00:00 - 24:00",
+      is24Hours: true,
+      serviceType: "duty_free",
+      highlightNote_it: "Uno dei più grandi negozi duty-free al mondo per cosmetica, cioccolata e specialità nordiche.",
+      highlightNote_en: "One of the world’s highest volume duty-free stores for cosmetics and Scandinavian sweets."
+    },
+      {
+      id: "osl-salmon",
+      name: "Fiskeriet Seafood & Salmon Bar",
+      category: "dining",
+      terminal: "Gardermoen",
+      location: "Airside Gate D",
+      hours: "05:30 - 22:30",
+      serviceType: "table_service",
+      highlightNote_it: "Salmone affumicato norvegese di prima scelta, ostriche fresche e panini ai gamberetti.",
+      highlightNote_en: "Prime Norwegian smoked salmon, fresh seafood platters, and shrimp sandwiches."
+    }
+    ],
+    transports: [
+      {
+      id: "osl-flytoget",
+      type: "train",
+      name_it: "Flytoget Airport Express Train",
+      name_en: "Flytoget Airport Express Train",
+      duration: "19 min",
+      frequency: "Ogni 10 min",
+      estimatedCost: "240 NOK (circa 20 €)",
+      pickupLocation_it: "Binari sotterranei stazione aeroportuale",
+      pickupLocation_en: "Underground airport rail platforms",
+      details_it: "Treno espresso ad alta velocità Flytoget per Oslo Sentralstasjon (Oslo S) ogni 10 minuti (19 min di percorrenza).",
+      details_en: "High-speed Flytoget express train to Oslo Sentralstasjon (Oslo S) every 10 minutes (19-minute journey)."
+    },
+      {
+      id: "osl-vy",
+      type: "train",
+      name_it: "Vy Regional Trains (R10, R11, RE10)",
+      name_en: "Vy Regional Trains (R10, R11, RE10)",
+      duration: "23 min",
+      frequency: "Ogni 20 min",
+      estimatedCost: "118 NOK (circa 10,50 €)",
+      pickupLocation_it: "Stazione ferroviaria integrata Gardermoen",
+      pickupLocation_en: "Integrated Gardermoen rail station",
+      details_it: "Treni regionali Vy più economici con fermata a Oslo S e proseguimento verso Drammen.",
+      details_en: "Budget-friendly Vy regional trains stopping at Oslo S and continuing towards Drammen."
+    }
+    ],
+    amenities: [
+      {
+      id: "osl-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito Avinor",
+      title_en: "Free Avinor Wi-Fi",
+      location_it: "Intero terminal",
+      location_en: "Throughout the airport",
+      details_it: "Wi-Fi gratuito ad alta velocità illimitato fornito da Avinor su tutta l’aerostazione.",
+      details_en: "Complimentary high-speed unlimited Wi-Fi provided by Avinor across the airport."
+    },
+      {
+      id: "osl-water",
+      category: "water_refill",
+      title_it: "Distributori di Acqua Pura Norvegese",
+      title_en: "Norwegian Pure Water Refill Stations",
+      location_it: "Uscita sicurezza e tutti i gate",
+      location_en: "Security exit and all gates",
+      details_it: "Punti gratuiti con acqua fresca potabile delle sorgenti norvegesi.",
+      details_en: "Free cold drinking water stations sourced from fresh Norwegian supplies.",
+      availability: "abundant"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // NORVEGIA - Aeroporto di Bergen-Flesland (BGO)
+  BGO: {
+    id: "bgo",
+    iata: "BGO",
+    icao: "ENBR",
+    name_it: "Aeroporto di Bergen-Flesland",
+    name_en: "Bergen Flesland Airport",
+    name_es: "Aeropuerto de Bergen-Flesland",
+    city_it: "Bergen",
+    city_en: "Bergen",
+    city_es: "Bergen",
+    country_it: "Norvegia",
+    country_en: "Norway",
+    country_es: "Noruega",
+    countryCode: "NO",
+    officialWebsite: "https://avinor.no",
+    coordinates: {
+      lat: 60.2934,
+      lng: 5.2181
+    },
+    difficultyRating: 1,
+    difficultyLabel_it: "Terminale moderno premiato con metropolitana leggera Bybanen diretta",
+    difficultyLabel_en: "Award-winning modern terminal with direct Bybanen light rail",
+    averageSecurityWaitMin: 10,
+    recommendedArrivalHours: {
+      domestic: 1.5,
+      international: 2
+    },
+    navigationAdvice_it: "Nuovo Terminal 3 inaugurato di recente con spazi ariosi e design in legno. I controlli di sicurezza automatizzati sono rapidi e situati al piano partenze. La metrotranvia Bybanen parte direttamente dal livello inferiore.",
+    navigationAdvice_en: "Award-winning Terminal 3 facility featuring spacious Scandinavian timber architecture. Fast automated security gates are on the departures floor. The Bybanen light rail terminal is on the lower level.",
+    securityPolicy: {
+      has3DScanners: false,
+      scannersNote_it: "Scanner radiogeni convenzionali Avinor ad alta precisione. Liquidi ed elettronica vanno estratti nelle vaschette.",
+      scannersNote_en: "Precision Avinor conventional X-ray screening. Liquids and electronics must be separated into trays.",
+      liquidsAllowance_it: "Massimo 100ml per flacone all’interno di un sacchetto trasparente richiudibile da 1 litro",
+      liquidsAllowance_en: "Max 100ml per container in a transparent resealable 1-litre plastic bag",
+      liquidsMustBeRemoved: true,
+      liquidsNote_it: "Contenitori superiori a 100ml sono proibiti al controllo di sicurezza e devono viaggiare in stiva.",
+      liquidsNote_en: "Containers larger than 100ml are prohibited at checkpoints and must be packed in checked luggage.",
+      electronicsInBag: false,
+      electronicsNote_it: "Laptop, tablet ed e-reader vanno estratti dal bagaglio a mano prima del controllo.",
+      electronicsNote_en: "Laptops, tablets, and e-readers must be removed from cabin baggage prior to screening.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni ammessi nel bagaglio a mano con batterie LiPo sotto i 100Wh con contatti isolati.",
+      dronePolicy_en: "Drones permitted in cabin baggage with LiPo batteries below 100Wh and terminals protected.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Solo nel bagaglio a mano fino a 100Wh (massimo 2 unità). Vietati nella stiva aerea.",
+      powerbankPolicy_en: "Cabin baggage only up to 100Wh (maximum 2 units). Strictly banned in checked hold.",
+      officialSourceUrl: "https://avinor.no/en/airport/bergen-airport/before-departure/security-control/",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "t3",
+      name: "Terminal 3",
+      transferInfo_it: "Terminal principale moderno per tutte le partenze e gli arrivi nazionali, scandinavi e internazionali.",
+      transferInfo_en: "Main modern terminal for all Norwegian domestic, Scandinavian, and international departures and arrivals."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "SAS Scandinavian Airlines",
+      iataCode: "SK",
+      terminal: "Terminal 3",
+      checkInZone: "Banchi Check-in T3"
+    },
+      {
+      airlineName: "Norwegian",
+      iataCode: "DY",
+      terminal: "Terminal 3",
+      checkInZone: "Banchi Check-in T3"
+    },
+      {
+      airlineName: "Widerøe",
+      iataCode: "WF",
+      terminal: "Terminal 3",
+      checkInZone: "Banchi Check-in T3"
+    }
+    ],
+    venues: [
+      {
+      id: "bgo-dutyfree",
+      name: "Duty Free Flesland",
+      category: "duty_free",
+      terminal: "Terminal 3",
+      location: "Partenze Airside",
+      hours: "05:00 - 23:00",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Prodotti tipici dei fiordi norvegesi, formaggi bruni e cioccolato Freia.",
+      highlightNote_en: "Norwegian fjord specialties, brown goat cheese, and Freia chocolate."
+    },
+      {
+      id: "bgo-bakeri",
+      name: "Godt Brød Økologisk Bakeri",
+      category: "cafe",
+      terminal: "Terminal 3",
+      location: "Airside Gate B",
+      hours: "05:30 - 21:00",
+      serviceType: "coffee_snack",
+      highlightNote_it: "Girelle alla cannella norvegesi appena sfornate (skillingsboller) e caffè biologico.",
+      highlightNote_en: "Freshly baked authentic cinnamon buns (skillingsboller) and organic coffee."
+    }
+    ],
+    transports: [
+      {
+      id: "bgo-bybanen",
+      type: "train",
+      name_it: "Bybanen Light Rail (Linje 1)",
+      name_en: "Bybanen Light Rail (Line 1)",
+      duration: "44 min",
+      frequency: "Ogni 5-10 min",
+      estimatedCost: "44 NOK (circa 3,80 €)",
+      pickupLocation_it: "Piano terra livello inferiore terminal T3",
+      pickupLocation_en: "Ground floor lower level of Terminal 3",
+      details_it: "Metropolitana leggera Bybanen Linea 1 diretta al centro di Bergen (fermata Byparken) ogni 5-10 minuti.",
+      details_en: "Bybanen Line 1 light rail departing every 5-10 minutes directly to central Bergen (Byparken)."
+    },
+      {
+      id: "bgo-flybussen",
+      type: "bus",
+      name_it: "Flybussen Bergen Express",
+      name_en: "Flybussen Bergen Express",
+      duration: "22 min",
+      frequency: "Ogni 15 min",
+      estimatedCost: "149 NOK (circa 12,50 €)",
+      pickupLocation_it: "Fronte arrivi piano terra",
+      pickupLocation_en: "Outside arrivals ground floor",
+      details_it: "Autobus espresso Flybussen rapido per la stazione ferroviaria e i moli Bryggen.",
+      details_en: "Flybussen express coach linking the terminal to Bergen rail station and historic Bryggen wharves."
+    }
+    ],
+    amenities: [
+      {
+      id: "bgo-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito Avinor",
+      title_en: "Free Avinor Wi-Fi",
+      location_it: "Terminal 3",
+      location_en: "Terminal 3 concourse",
+      details_it: "Wi-Fi gratuito ad alta velocità illimitato fornito da Avinor su tutti i gate.",
+      details_en: "Complimentary high-speed unlimited Wi-Fi provided by Avinor across all gates."
+    },
+      {
+      id: "bgo-power",
+      category: "power_charging",
+      title_it: "Postazioni Ricarica Dispositivi",
+      title_en: "Device Charging Areas",
+      location_it: "Poltroncine delle aree d’attesa gate",
+      location_en: "Gate boarding seating lounges",
+      details_it: "Prese elettriche standard e porte USB per la ricarica dei cellulari.",
+      details_en: "Power outlets and USB slots for phone recharging.",
+      availability: "abundant"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // QATAR - Aeroporto Internazionale Hamad di Doha (DOH)
+  DOH: {
+    id: "doh",
+    iata: "DOH",
+    icao: "OTHH",
+    name_it: "Aeroporto Internazionale Hamad di Doha",
+    name_en: "Hamad International Airport Doha",
+    name_es: "Aeropuerto Internacional Hamad de Doha",
+    city_it: "Doha",
+    city_en: "Doha",
+    city_es: "Doha",
+    country_it: "Qatar",
+    country_en: "Qatar",
+    country_es: "Catar",
+    countryCode: "QA",
+    officialWebsite: "https://dohahamadairport.com",
+    coordinates: {
+      lat: 25.2731,
+      lng: 51.6081
+    },
+    difficultyRating: 2,
+    difficultyLabel_it: "Mega-hub 5 stelle Skytrax con giardino tropicale indoor ORCHARD",
+    difficultyLabel_en: "Skytrax 5-star mega-hub with indoor tropical ORCHARD garden",
+    averageSecurityWaitMin: 10,
+    recommendedArrivalHours: {
+      domestic: 2.5,
+      international: 3
+    },
+    navigationAdvice_it: "Hub globale spettacolare con iconico Lamp Bear centrale, moli da A a E e la nuova espansione ORCHARD con giardini tropicali e cascate. Il treno passeggeri interno People Mover collega i bracci d’imbarco in meno di 90 secondi.",
+    navigationAdvice_en: "Spectacular global mega-hub featuring the iconic Lamp Bear sculpture, concourses A through E, and the ORCHARD indoor tropical garden. An automated transit train links opposite ends of the concourse in 90 seconds.",
+    securityPolicy: {
+      has3DScanners: true,
+      scannersNote_it: "Scanner TC 3D Smiths Detection avanzatissimi per partenze e transiti. Liquidi ed elettronica rimangono all’interno dei bagagli.",
+      scannersNote_en: "Cutting-edge 3D Smiths Detection CT technology across transfers and departures. Liquids and laptops remain inside cabin baggage.",
+      liquidsAllowance_it: "Liquidi e cosmetici ammessi all’interno della borsa senza obbligo di estrazione nelle corsie con tecnologia 3D",
+      liquidsAllowance_en: "Liquids and toiletries permitted inside cabin bags without removal on active 3D CT lanes",
+      liquidsMustBeRemoved: false,
+      liquidsNote_it: "Nessun bisogno di estrarre liquidi o cosmetici nei varchi di sicurezza e transito dotati di tomografia 3D.",
+      liquidsNote_en: "No need to remove liquids or cosmetics at security checkpoints equipped with 3D computed tomography.",
+      electronicsInBag: true,
+      electronicsNote_it: "Laptop, tablet, smartphone e fotocamere rimangono all’interno del bagaglio a mano durante la scansione.",
+      electronicsNote_en: "Laptops, tablets, phones, and cameras stay completely inside hand baggage during 3D screening.",
+      droneAllowedInCabin: false,
+      droneAllowedInHold: false,
+      dronePolicy_it: "I droni sono soggetti a rigide restrizioni d’importazione in Qatar e richiedono autorizzazione governativa preventiva.",
+      dronePolicy_en: "Drones are strictly regulated under Qatar civil aviation law and require advance governmental permits.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Ammessi solo nel bagaglio a mano fino a 100Wh (max 2 unità). Severamente vietati nella stiva.",
+      powerbankPolicy_en: "Hand luggage only up to 100Wh (max 2 units). Strictly forbidden in checked aircraft hold.",
+      officialSourceUrl: "https://dohahamadairport.com/airport-guide/at-the-airport/security-customs",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "main",
+      name: "Passenger Terminal Complex",
+      transferInfo_it: "Complesso terminale integrato a 5 concourse (A, B, C, D, E) e l’area ORCHARD, hub primario mondiale di Qatar Airways.",
+      transferInfo_en: "Integrated terminal complex across 5 concourses (A, B, C, D, E) and ORCHARD garden, primary home of Qatar Airways."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "Qatar Airways",
+      iataCode: "QR",
+      terminal: "Main Terminal",
+      checkInZone: "Aree Check-in 1-6"
+    },
+      {
+      airlineName: "British Airways",
+      iataCode: "BA",
+      terminal: "Main Terminal",
+      checkInZone: "Area Check-in 7"
+    },
+      {
+      airlineName: "Oman Air",
+      iataCode: "WY",
+      terminal: "Main Terminal",
+      checkInZone: "Area Check-in 8"
+    }
+    ],
+    venues: [
+      {
+      id: "doh-dutyfree",
+      name: "Qatar Duty Free Grand Plaza",
+      category: "duty_free",
+      terminal: "Main Terminal",
+      location: "Airside Concourse C / ORCHARD",
+      hours: "00:00 - 24:00",
+      is24Hours: true,
+      serviceType: "duty_free",
+      highlightNote_it: "Pluripremiato centro commerciale duty-free con marchi di alta moda e gastronomia mediorientale.",
+      highlightNote_en: "Award-winning luxury duty-free complex with haute couture and Arabian gourmet delights."
+    },
+      {
+      id: "doh-al-mourjan",
+      name: "Al Mourjan Garden Bistro & Lounge",
+      category: "dining",
+      terminal: "Main Terminal",
+      location: "ORCHARD Mezzanino",
+      hours: "00:00 - 24:00",
+      is24Hours: true,
+      serviceType: "table_service",
+      highlightNote_it: "Ristorazione raffinata affacciata sulla foresta indoor con specialità internazionali.",
+      highlightNote_en: "Fine dining overlooking the indoor tropical rainforest with global specialties."
+    }
+    ],
+    transports: [
+      {
+      id: "doh-metro",
+      type: "metro",
+      name_it: "Doha Metro (Red Line)",
+      name_en: "Doha Metro (Red Line)",
+      duration: "15 min",
+      frequency: "Ogni 3-5 min",
+      estimatedCost: "2 QAR (circa 0,50 €)",
+      pickupLocation_it: "Stazione sotterranea terminal Hamad",
+      pickupLocation_en: "Underground Hamad terminal metro station",
+      details_it: "Metropolitana automatizzata modernissima (Linea Rossa) che collega direttamente l’aeroporto a Msheireb e Lusail.",
+      details_en: "Ultra-modern driverless Red Line metro connecting the terminal directly to Msheireb Downtown and Lusail."
+    },
+      {
+      id: "doh-taxi",
+      type: "taxi",
+      name_it: "Karwa Taxis & Uber",
+      name_en: "Karwa Taxis & Uber",
+      duration: "20 min",
+      frequency: "Disponibile h24",
+      estimatedCost: "50-60 QAR (circa 15 €)",
+      pickupLocation_it: "Padiglione taxi uscite arrivi",
+      pickupLocation_en: "Taxi pavilion outside arrivals",
+      details_it: "Flotta di taxi ufficiali Karwa e corse Uber disponibili 24 ore su 24 davanti all’uscita arrivi.",
+      details_en: "Official Karwa metered taxis and Uber rides available 24/7 right outside arrivals pavilion."
+    }
+    ],
+    amenities: [
+      {
+      id: "doh-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito Hamad 5G",
+      title_en: "Free Hamad 5G Wi-Fi",
+      location_it: "Intero complesso aeroportuale",
+      location_en: "Entire terminal complex",
+      details_it: "Wi-Fi gratuito ad altissima velocità senza limiti di tempo in tutto il complesso aeroportuale.",
+      details_en: "Complimentary ultra-high-speed unlimited Wi-Fi available across the entire terminal complex."
+    },
+      {
+      id: "doh-quiet",
+      category: "quiet_area",
+      title_it: "Aree Relax e Quiet Rooms",
+      title_en: "Quiet Relaxation Rooms",
+      location_it: "Lungo i moli A, B, C, D ed E",
+      location_en: "Along concourses A, B, C, D, and E",
+      details_it: "Poltrone reclinabili silenziose per riposare durante i transiti notturni.",
+      details_en: "Quiet designated rest zones with recliners for transit passengers.",
+      availability: "abundant"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // ITALIA - Aeroporto del Salento di Brindisi (BDS)
+  BDS: {
+    id: "bds",
+    iata: "BDS",
+    icao: "LIBR",
+    name_it: "Aeroporto del Salento di Brindisi",
+    name_en: "Brindisi Salento Airport",
+    name_es: "Aeropuerto de Brindisi-Salento",
+    city_it: "Brindisi",
+    city_en: "Brindisi",
+    city_es: "Brindisi",
+    country_it: "Italia",
+    country_en: "Italy",
+    country_es: "Italia",
+    countryCode: "IT",
+    officialWebsite: "https://www.aeroportidipuglia.it",
+    coordinates: {
+      lat: 40.6576,
+      lng: 17.947
+    },
+    difficultyRating: 1,
+    difficultyLabel_it: "Scalo compatto e rapido per il Salento e Lecce",
+    difficultyLabel_en: "Compact and rapid gateway to Salento and Lecce",
+    averageSecurityWaitMin: 10,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 2.5
+    },
+    navigationAdvice_it: "Terminal passeggeri accogliente disposto su un unico livello principale. I controlli di sicurezza si trovano subito dopo i banchi check-in. La porta di accesso per le spiagge e i centri storici di Lecce, Ostuni e Otranto.",
+    navigationAdvice_en: "Welcoming passenger terminal laid out on a single main level. Security checkpoints are right after the check-in hall. Primary gateway to the Salento coastline, Lecce, Ostuni, and Otranto.",
+    securityPolicy: {
+      has3DScanners: false,
+      scannersNote_it: "Scanner radiogeni convenzionali Aeroporti di Puglia. Liquidi ed elettronica devono essere riposti separatamente.",
+      scannersNote_en: "Standard Aeroporti di Puglia X-ray screening. Liquids and electronic items must be placed in separate trays.",
+      liquidsAllowance_it: "Massimo 100ml per contenitore in sacchetto trasparente richiudibile da 1 litro",
+      liquidsAllowance_en: "Max 100ml per container in a transparent resealable 1-litre plastic bag",
+      liquidsMustBeRemoved: true,
+      liquidsNote_it: "Tutti i liquidi superiori a 100ml sono vietati al controllo di sicurezza e vanno registrati nel bagaglio da stiva.",
+      liquidsNote_en: "All liquids exceeding 100ml are prohibited at security checkpoints and must travel in hold luggage.",
+      electronicsInBag: false,
+      electronicsNote_it: "Computer portatili, tablet e fotocamere reflex devono essere estratti dal bagaglio e posizionati nelle vaschette.",
+      electronicsNote_en: "Laptops, tablets, and digital cameras must be extracted from hand luggage and screened in trays.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni ammessi nel bagaglio a mano con batterie LiPo sotto i 100Wh con morsetti isolati.",
+      dronePolicy_en: "Drones permitted in cabin baggage with LiPo batteries below 100Wh and terminals protected.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Solo nel bagaglio a mano fino a 100Wh (max 2 unità). Severamente vietati nella stiva aerea.",
+      powerbankPolicy_en: "Cabin baggage only up to 100Wh (max 2 units). Strictly prohibited in checked hold luggage.",
+      officialSourceUrl: "https://www.aeroportidipuglia.it/controlli-di-sicurezza",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "main",
+      name: "Terminal Salento",
+      transferInfo_it: "Terminal passeggeri unificato a piano unico per tutti i voli nazionali, europei e charter estivi.",
+      transferInfo_en: "Single-level unified passenger terminal serving domestic, European, and summer holiday charter flights."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "Ryanair",
+      iataCode: "FR",
+      terminal: "Terminal Salento",
+      checkInZone: "Banchi Check-in 1-10"
+    },
+      {
+      airlineName: "ITA Airways",
+      iataCode: "AZ",
+      terminal: "Terminal Salento",
+      checkInZone: "Banchi Check-in 11-16"
+    },
+      {
+      airlineName: "Wizz Air",
+      iataCode: "W6",
+      terminal: "Terminal Salento",
+      checkInZone: "Banchi Check-in 17-22"
+    }
+    ],
+    venues: [
+      {
+      id: "bds-dutyfree",
+      name: "Aelia Duty Free Brindisi",
+      category: "duty_free",
+      terminal: "Terminal Salento",
+      location: "Partenze Airside",
+      hours: "05:30 - 22:00",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Olio extravergine pugliese, taralli tradizionali, vini Primitivo e profumeria.",
+      highlightNote_en: "Authentic Apulian olive oils, handmade taralli, Primitivo wines, and perfumes."
+    },
+      {
+      id: "bds-salento-bar",
+      name: "Pasticceria & Caffè Salentino",
+      category: "cafe",
+      terminal: "Terminal Salento",
+      location: "Airside Gate 4",
+      hours: "05:30 - 22:30",
+      isEarlyMorning: true,
+      serviceType: "coffee_snack",
+      highlightNote_it: "Pasticciotti leccesi caldi alla crema, rustici salentini ed espresso.",
+      highlightNote_en: "Warm traditional pasticciotto pastries with custard and Italian espresso."
+    }
+    ],
+    transports: [
+      {
+      id: "bds-pugliairbus",
+      type: "bus",
+      name_it: "Pugliairbus (Aeroporti di Puglia)",
+      name_en: "Pugliairbus Airport Shuttle",
+      duration: "35 min",
+      frequency: "In coincidenza voli",
+      estimatedCost: "6,50 €",
+      pickupLocation_it: "Piazzale arrivi corsia bus",
+      pickupLocation_en: "Outside arrivals bus stance",
+      details_it: "Servizio navetta Pugliairbus diretto dall’aeroporto al terminal bus di Lecce e Taranto.",
+      details_en: "Pugliairbus direct coach shuttle connecting the airport directly to Lecce city terminal and Taranto."
+    },
+      {
+      id: "bds-stp",
+      type: "bus",
+      name_it: "STP Brindisi Navetta Aeroporto",
+      name_en: "STP Brindisi Airport Bus",
+      duration: "15 min",
+      frequency: "Ogni 30 min",
+      estimatedCost: "1,50 €",
+      pickupLocation_it: "Fermata bus uscite Piano Terra",
+      pickupLocation_en: "Bus stop ground floor exit",
+      details_it: "Navetta urbana STP ogni 30 minuti diretta alla stazione ferroviaria di Brindisi Centrale.",
+      details_en: "STP urban bus running every 30 minutes straight to Brindisi Centrale railway station."
+    }
+    ],
+    amenities: [
+      {
+      id: "bds-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito Aeroporti di Puglia",
+      title_en: "Free Aeroporti di Puglia Wi-Fi",
+      location_it: "Intero terminal",
+      location_en: "Throughout passenger terminal",
+      details_it: "Wi-Fi gratuito illimitato offerto da Aeroporti di Puglia in tutta la struttura.",
+      details_en: "Free unlimited Wi-Fi provided by Aeroporti di Puglia across the terminal building."
+    },
+      {
+      id: "bds-power",
+      category: "power_charging",
+      title_it: "Colonnine di Ricarica Dispositivi",
+      title_en: "Device Charging Towers",
+      location_it: "Area Gate 1-8",
+      location_en: "Gate 1-8 waiting lounge",
+      details_it: "Prese Schuko e connettori USB per ricaricare smartphone prima dell’imbarco.",
+      details_en: "European outlets and USB ports to recharge mobile phones before flight."
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
+  // ITALIA - Aeroporto di Treviso-Sant’Angelo Antonio Canova (TSF)
+  TSF: {
+    id: "tsf",
+    iata: "TSF",
+    icao: "LIPH",
+    name_it: "Aeroporto di Treviso-Sant’Angelo Antonio Canova",
+    name_en: "Treviso Antonio Canova Airport",
+    name_es: "Aeropuerto de Treviso Antonio Canova",
+    city_it: "Treviso",
+    city_en: "Treviso",
+    city_es: "Treviso",
+    country_it: "Italia",
+    country_en: "Italy",
+    country_es: "Italia",
+    countryCode: "IT",
+    officialWebsite: "https://www.trevisoairport.it",
+    coordinates: {
+      lat: 45.6508,
+      lng: 12.1944
+    },
+    difficultyRating: 1,
+    difficultyLabel_it: "Terminale low cost compatto e veloce per Venezia e Padova",
+    difficultyLabel_en: "Fast, compact low-cost gateway to Venice and Padua",
+    averageSecurityWaitMin: 12,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 2.5
+    },
+    navigationAdvice_it: "Aerostazione su due piani: arrivi al piano terra e partenze al primo piano. I banchi check-in e i varchi di sicurezza si trovano al primo piano. I bus diretti per Venezia Piazzale Roma e Mestre FS partono dal piazzale arrivi.",
+    navigationAdvice_en: "Two-story terminal: arrivals on ground level and departures on upper level. Check-in desks and security checkpoints are on the first floor. Direct express coaches to Venice Piazzale Roma depart outside arrivals.",
+    securityPolicy: {
+      has3DScanners: false,
+      scannersNote_it: "Scanner radiogeni convenzionali con corsie veloci. Liquidi ed elettronica devono essere posizionati nelle vaschette.",
+      scannersNote_en: "Conventional X-ray screening with fast-track options. Liquids and electronics must be placed in separate trays.",
+      liquidsAllowance_it: "Massimo 100ml per flacone in sacchetto trasparente richiudibile da 1 litro",
+      liquidsAllowance_en: "Max 100ml per bottle in a single clear resealable 1-litre plastic bag",
+      liquidsMustBeRemoved: true,
+      liquidsNote_it: "I contenitori superiori a 100ml non sono ammessi al controllo di sicurezza e devono essere riposti in stiva.",
+      liquidsNote_en: "Containers exceeding 100ml are not allowed through security and must be checked into hold baggage.",
+      electronicsInBag: false,
+      electronicsNote_it: "Laptop, tablet e altri grandi dispositivi elettronici devono essere estratti dal bagaglio a mano.",
+      electronicsNote_en: "Laptops, tablets, and large electronics must be removed from carry-on bags for scanning.",
+      droneAllowedInCabin: true,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Droni ammessi nel bagaglio a mano con batterie LiPo sotto i 100Wh con morsetti isolati.",
+      dronePolicy_en: "Drones permitted in cabin luggage with LiPo batteries under 100Wh with terminals protected.",
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Solo nel bagaglio a mano fino a 100Wh (massimo 2 pezzi). Vietati nella stiva.",
+      powerbankPolicy_en: "Cabin baggage only up to 100Wh (maximum 2 units). Strictly banned from checked baggage.",
+      officialSourceUrl: "https://www.trevisoairport.it/en/passengers/security-controls.html",
+      lastVerifiedDate: "2026-11-20"
+    },
+    terminals: [
+      {
+      id: "main",
+      name: "Terminal Canova",
+      transferInfo_it: "Terminal unico su due livelli dedicato ai voli europei di Ryanair, Wizz Air e collegamenti charter.",
+      transferInfo_en: "Single two-story terminal dedicated to European operations by Ryanair, Wizz Air, and charter flights."
+    }
+    ],
+    airlines: [
+      {
+      airlineName: "Ryanair",
+      iataCode: "FR",
+      terminal: "Terminal Canova",
+      checkInZone: "Banchi 1-14"
+    },
+      {
+      airlineName: "Wizz Air",
+      iataCode: "W6",
+      terminal: "Terminal Canova",
+      checkInZone: "Banchi 15-20"
+    }
+    ],
+    venues: [
+      {
+      id: "tsf-dutyfree",
+      name: "Aelia Duty Free Treviso",
+      category: "duty_free",
+      terminal: "Terminal Canova",
+      location: "Partenze Primo Piano",
+      hours: "06:00 - 22:00",
+      is24Hours: false,
+      serviceType: "duty_free",
+      highlightNote_it: "Prosecco di Valdobbiadene DOCG, grappe venete, dolciumi e profumi.",
+      highlightNote_en: "Valdobbiadene DOCG prosecco wines, regional grappa, and Italian perfumes."
+    },
+      {
+      id: "tsf-prosecco-bar",
+      name: "Bottega Prosecco Bar & Caffè",
+      category: "dining",
+      terminal: "Terminal Canova",
+      location: "Airside Gate 2",
+      hours: "06:00 - 22:30",
+      serviceType: "table_service",
+      highlightNote_it: "Degustazione di prosecco veneto, cicchetti e caffè espresso.",
+      highlightNote_en: "Venetian prosecco tastings paired with traditional cicchetti snacks."
+    }
+    ],
+    transports: [
+      {
+      id: "tsf-atvo",
+      type: "bus",
+      name_it: "ATVO Treviso Airport Bus Express",
+      name_en: "ATVO Treviso Airport Bus Express",
+      duration: "70 min",
+      frequency: "In coincidenza voli",
+      estimatedCost: "12,00 €",
+      pickupLocation_it: "Piazzale arrivi corsia bus espressi",
+      pickupLocation_en: "Outside arrivals express coach bay",
+      details_it: "Bus espresso ATVO diretto a Venezia Piazzale Roma e Mestre Stazione FS in coincidenza con i voli.",
+      details_en: "ATVO express coach linking the terminal directly to Venice Piazzale Roma and Mestre FS station."
+    },
+      {
+      id: "tsf-mom",
+      type: "bus",
+      name_it: "MOM Bus Linea 6 Treviso FS",
+      name_en: "MOM Bus Line 6 Treviso FS",
+      duration: "15 min",
+      frequency: "Ogni 20-30 min",
+      estimatedCost: "1,50 €",
+      pickupLocation_it: "Fermata bus fronte aeroporto",
+      pickupLocation_en: "Bus shelter outside main terminal",
+      details_it: "Bus urbano MOM Linea 6 per la stazione ferroviaria di Treviso Centrale ogni 20-30 minuti.",
+      details_en: "MOM urban bus line 6 to Treviso Centrale railway station running every 20-30 minutes."
+    }
+    ],
+    amenities: [
+      {
+      id: "tsf-wifi",
+      category: "wifi",
+      title_it: "Wi-Fi Gratuito Treviso Airport",
+      title_en: "Free Treviso Airport Wi-Fi",
+      location_it: "Intero terminal passeggeri",
+      location_en: "Throughout passenger terminal",
+      details_it: "Wi-Fi gratuito ad alta velocità illimitato disponibile in tutta l’aerostazione.",
+      details_en: "Free unlimited high-speed Wi-Fi available throughout the entire passenger terminal."
+    },
+      {
+      id: "tsf-power",
+      category: "power_charging",
+      title_it: "Punti di Ricarica Dispositivi",
+      title_en: "Device Charging Sockets",
+      location_it: "Area Gate 1-10",
+      location_en: "Gate 1-10 departure lounge",
+      details_it: "Prese e porte USB per caricare telefoni e dispositivi portatili.",
+      details_en: "Outlets and USB ports to charge mobile devices.",
+      availability: "moderate"
+    }
+    ],
+    lastUpdated: "2026-11-20"
+  },
+
 };
 
 
@@ -3869,5 +7089,33 @@ export const CITY_TO_IATA: Record<string, string> = {
 
   // Regional & General Aviation
   'ROMA URBE': 'QUR',
-  URBE: 'QUR'
+  URBE: 'QUR',
+
+  // Additional Curated Airports
+  'OPORTO': 'OPO',
+  'MÁLAGA': 'AGP',
+  'ALACANT': 'ALC',
+  'MANCHESTER': 'MAN',
+  'EDIMBURGO': 'EDI',
+  'EDINBURGH': 'EDI',
+  'BIRMINGHAM': 'BHX',
+  'NIZZA': 'NCE',
+  'NICE': 'NCE',
+  'LIONE': 'LYS',
+  'LYON': 'LYS',
+  'MARSIGLIA': 'MRS',
+  'MARSEILLE': 'MRS',
+  'MARSELLA': 'MRS',
+  'GINEBRA': 'GVA',
+  'BASILEA': 'BSL',
+  'BASEL': 'BSL',
+  'BÂLE': 'BSL',
+  'MULHOUSE': 'BSL',
+  'AMBURGO': 'HAM',
+  'HAMBURG': 'HAM',
+  'HAMBURGO': 'HAM',
+  'DUSSELDORF': 'DUS',
+  'DÜSSELDORF': 'DUS',
+  'BERGEN': 'BGO',
+
 };

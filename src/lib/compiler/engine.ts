@@ -463,8 +463,12 @@ export class AirportCompilerEngine {
    * automatically selects the next unseeded, high-quality certified airport
    * from AVIATION_REGISTRY, compiles and seeds it to Supabase, evaluates its SEO
    * quality to ensure it is indexable, and returns the newly published airport.
+   * Enforces a 3-day research & insertion cadence unless force is requested.
    */
-  public async autoExpandCatalog(): Promise<{
+  public async autoExpandCatalog(options?: {
+    minIntervalDays?: number;
+    force?: boolean;
+  }): Promise<{
     expanded: boolean;
     airport?: Airport;
     message: string;
@@ -475,6 +479,34 @@ export class AirportCompilerEngine {
     }
 
     try {
+      // 0. Enforce 3-day research & insertion cadence unless force is requested
+      const cadenceDays = options?.minIntervalDays ?? 3;
+      if (!options?.force) {
+        try {
+          const { data: latestAirport } = await supabase
+            .from('airports')
+            .select('created_at, iata_code')
+            .order('created_at', { ascending: false })
+            .limit(1)
+            .maybeSingle();
+
+          if (latestAirport?.created_at) {
+            const lastCreatedTime = Date.parse(latestAirport.created_at);
+            if (!Number.isNaN(lastCreatedTime)) {
+              const daysSinceLast = (Date.now() - lastCreatedTime) / (1000 * 60 * 60 * 24);
+              if (daysSinceLast < cadenceDays) {
+                return {
+                  expanded: false,
+                  message: `Auto-expansion cadence: 3-day interval active. Last airport (${latestAirport.iata_code}) was added ${daysSinceLast.toFixed(1)} days ago. Next research & insertion in ${(cadenceDays - daysSinceLast).toFixed(1)} days.`,
+                };
+              }
+            }
+          }
+        } catch (cadenceErr) {
+          console.warn('Could not verify latest airport creation date for cadence check:', cadenceErr);
+        }
+      }
+
       // 1. Fetch all existing airport IATA codes from database
       const { data: existingRows, error: fetchError } = await supabase
         .from('airports')
