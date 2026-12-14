@@ -51,7 +51,7 @@ const expectedIatas = [
   'VCE', 'CTA', 'PMO', 'FLR', 'TRN', 'VRN', 'CAG', 'LPA', 'TFS', 'IST', 'BRU', 'SIN',
   'OPO', 'SVQ', 'VLC', 'AGP', 'ALC', 'MAN', 'EDI', 'BHX', 'NCE', 'LYS', 'MRS', 'GVA',
   'BSL', 'HAM', 'DUS', 'OSL', 'BGO', 'DOH', 'BDS', 'TSF',
-  'STN', 'AYT'
+  'STN', 'AYT', 'TIA', 'LTN', 'SUF', 'MLA', 'CRL'
 ];
 for (const iata of expectedIatas) {
   assert(
