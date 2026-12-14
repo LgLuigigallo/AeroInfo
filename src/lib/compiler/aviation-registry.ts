@@ -6928,6 +6928,211 @@ export const AVIATION_REGISTRY: Record<string, Airport> = {
     lastUpdated: "2026-11-20"
   },
 
+  STN: {
+    id: "stn",
+    iata: "STN",
+    icao: "EGSS",
+    name_it: "Aeroporto di Londra Stansted",
+    name_en: "London Stansted Airport",
+    name_es: "Aeropuerto de Londres-Stansted",
+    city_it: "Londra",
+    city_en: "London",
+    city_es: "Londres",
+    country_it: "Regno Unito",
+    country_en: "United Kingdom",
+    country_es: "Reino Unido",
+    countryCode: "GB",
+    officialWebsite: "https://www.stanstedairport.com",
+    coordinates: {
+      lat: 51.885,
+      lng: 0.235
+    },
+    otherCityAirports: [
+      { iata: "LHR", name_it: "Londra Heathrow", name_en: "London Heathrow", name_es: "Londres-Heathrow" },
+      { iata: "LGW", name_it: "Londra Gatwick", name_en: "London Gatwick", name_es: "Londres-Gatwick" }
+    ],
+    difficultyRating: 3,
+    difficultyLabel_it: "Terminal unico molto trafficato, con stazione e autobus a due minuti a piedi",
+    difficultyLabel_en: "Busy single terminal, with the rail station and coaches a two-minute walk away",
+    averageSecurityWaitMin: 15,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 2.5
+    },
+    navigationAdvice_it: "Stansted ha un unico terminal passeggeri. La stazione ferroviaria e la stazione di autobus e pullman si trovano a circa due minuti a piedi dal terminal; la stazione dei pullman è di fronte all'ingresso principale, con accesso senza gradini. Il Security FastTrack è prenotabile online ed è aperto dalle 04:00 alle 20:00, con disponibilità limitata.",
+    navigationAdvice_en: "Stansted has a single passenger terminal. The railway station and the bus and coach station are about a two-minute walk from the terminal; the coach station is opposite the main entrance, with step-free access. Security FastTrack can be booked online and is open 04:00 to 20:00, with limited availability.",
+    securityPolicy: {
+      has3DScanners: true,
+      scannersNote_it: "Secondo il sito ufficiale (aggiornato a settembre 2026), liquidi fino a 100 ml e dispositivi elettronici possono restare nel bagaglio a mano durante il controllo. Il limite resta di 100 ml per contenitore. Gli oggetti nelle tasche vanno riposti nel bagaglio a mano.",
+      scannersNote_en: "According to the official website (updated September 2026), liquids up to 100ml and electronic items can stay in your hand luggage for the security search. The limit is still 100ml per container. Items from your pockets go inside your hand luggage.",
+      liquidsAllowance_it: "Massimo 100 ml per contenitore; i liquidi possono restare nel bagaglio a mano",
+      liquidsAllowance_en: "Max 100ml per container; liquids can stay in your hand luggage",
+      liquidsMustBeRemoved: false,
+      liquidsNote_it: "Liquidi, aerosol e gel oltre i 100 ml non passano il controllo. Fanno eccezione medicinali essenziali, esigenze alimentari particolari e alimenti per neonati; il latte materno è ammesso in contenitori fino a 2000 ml.",
+      liquidsNote_en: "Liquids, aerosols and gels over 100ml each are not permitted through security. Exemptions cover essential medication, special dietary needs and baby food or milk; breast milk is allowed in containers up to 2000ml.",
+      electronicsInBag: true,
+      electronicsNote_it: "Laptop, tablet e altri dispositivi elettronici possono restare nel bagaglio a mano durante il controllo.",
+      electronicsNote_en: "Laptops, tablets and other electrical items can be left in your hand luggage for the security search.",
+      droneAllowedInCabin: false,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Il sito dell'aeroporto non pubblica una regola sui droni: verifica con la compagnia aerea prima di partire.",
+      dronePolicy_en: "The airport website does not publish a drone rule: check with your airline before travelling.",
+      droneUnverified: true,
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Il sito dell'aeroporto rimanda alla CAA e alla compagnia aerea per le batterie: controlla i limiti della tua compagnia prima di partire.",
+      powerbankPolicy_en: "The airport website refers to the CAA and your airline for battery rules: check your airline's limits before travelling.",
+      powerbankUnverified: true,
+      officialSourceUrl: "https://www.stanstedairport.com/at-the-airport/security",
+      lastVerifiedDate: "2026-12-14"
+    },
+    terminals: [
+      {
+        id: "main",
+        name: "Terminal",
+        transferInfo_it: "Unico terminal passeggeri per tutti i voli. Stazione ferroviaria e stazione pullman sono raggiungibili a piedi in circa due minuti.",
+        transferInfo_en: "One passenger terminal for all flights. The railway station and coach station are about a two-minute walk away."
+      }
+    ],
+    airlines: [],
+    amenities: [],
+    venues: [],
+    transports: [
+      {
+        id: "stn-stansted-express",
+        type: "train",
+        name_it: "Stansted Express",
+        name_en: "Stansted Express",
+        duration: "circa 50 min",
+        frequency: "Ogni 15-30 min",
+        estimatedCost: "Vedi stanstedexpress.com",
+        pickupLocation_it: "Stazione ferroviaria dell'aeroporto, a due minuti a piedi dal terminal",
+        pickupLocation_en: "Airport railway station, a two-minute walk from the terminal",
+        details_it: "Treno diretto per London Liverpool Street con fermate a Tottenham Hale e Stratford. Da Liverpool Street ci sono le linee Central, Circle, Metropolitan, Hammersmith & City ed Elizabeth.",
+        details_en: "Direct train to London Liverpool Street, also serving Tottenham Hale and Stratford. Liverpool Street connects to the Central, Circle, Metropolitan, Hammersmith & City and Elizabeth lines."
+      },
+      {
+        id: "stn-coaches",
+        type: "bus",
+        name_it: "Pullman per Londra (National Express, Flibco)",
+        name_en: "Coaches to London (National Express, Flibco)",
+        duration: "Variabile",
+        frequency: "24 ore su 24",
+        estimatedCost: "Vedi sito dell'operatore",
+        pickupLocation_it: "Stazione bus e pullman di fronte all'ingresso principale del terminal",
+        pickupLocation_en: "Bus and coach station opposite the main terminal entrance",
+        details_it: "Servizi attivi 24 ore su 24. National Express A6 per Victoria via Baker Street e Paddington, A8 per Victoria via Liverpool Street e Waterloo, A9 per Liverpool Street via Stratford e Canary Wharf. Flibco ogni 30 minuti.",
+        details_en: "Services run 24 hours a day. National Express A6 to Victoria via Baker Street and Paddington, A8 to Victoria via Liverpool Street and Waterloo, A9 to Liverpool Street via Stratford and Canary Wharf. Flibco every 30 minutes."
+      }
+    ],
+    lastUpdated: "2026-12-14"
+  },
+
+  AYT: {
+    id: "ayt",
+    iata: "AYT",
+    icao: "LTAI",
+    name_it: "Aeroporto di Antalya",
+    name_en: "Antalya Airport",
+    name_es: "Aeropuerto de Antalya",
+    city_it: "Antalya",
+    city_en: "Antalya",
+    city_es: "Antalya",
+    country_it: "Turchia",
+    country_en: "Turkey",
+    country_es: "Turquía",
+    countryCode: "TR",
+    officialWebsite: "https://www.antalya-airport.aero",
+    coordinates: {
+      lat: 36.8987,
+      lng: 30.8005
+    },
+    difficultyRating: 3,
+    difficultyLabel_it: "Due terminal internazionali distanti 2,5 km: controlla il tuo prima di partire",
+    difficultyLabel_en: "Two international terminals 2.5 km apart: check yours before you go",
+    averageSecurityWaitMin: 15,
+    recommendedArrivalHours: {
+      domestic: 2,
+      international: 3
+    },
+    navigationAdvice_it: "Antalya ha due terminal internazionali (Terminal Internazionale 1 e 2) e un terminal nazionale. I terminal internazionali sono assegnati per compagnia aerea, non per nazionalità, e distano circa 2,5 km: tra i due si usano bus pubblici o taxi. Il Terminal Internazionale 1 e il terminal nazionale sono collegati direttamente.",
+    navigationAdvice_en: "Antalya has two international terminals (International Terminal 1 and 2) and one domestic terminal. International terminals are assigned by airline, not by nationality, and are about 2.5 km apart: use the public bus or a taxi between them. International Terminal 1 and the Domestic Terminal are directly connected.",
+    securityPolicy: {
+      has3DScanners: false,
+      scannersNote_it: "Al controllo il sacchetto dei liquidi va mostrato e passato ai raggi X separatamente dal bagaglio a mano. Computer, telefoni, macchine fotografiche e oggetti metallici vanno nelle vaschette; si tolgono giacca e cintura.",
+      scannersNote_en: "At the checkpoint the liquids bag must be shown and screened separately from your cabin bag. Computers, phones, cameras and metal objects go in the trays; take off your coat and belt.",
+      liquidsAllowance_it: "Massimo 100 ml per contenitore in un unico sacchetto trasparente richiudibile da 1 litro (20 x 20 cm)",
+      liquidsAllowance_en: "Max 100ml per container in one clear resealable 1-litre bag (20 x 20 cm)",
+      liquidsMustBeRemoved: true,
+      liquidsNote_it: "È ammesso un solo sacchetto per passeggero, da presentare separatamente al controllo di sicurezza.",
+      liquidsNote_en: "Only one bag per passenger, shown and screened separately at the security checkpoint.",
+      electronicsInBag: false,
+      electronicsNote_it: "Computer, telefoni e macchine fotografiche vanno messi nelle vaschette di plastica al controllo.",
+      electronicsNote_en: "Computers, phones and cameras go in the plastic trays at the checkpoint.",
+      droneAllowedInCabin: false,
+      droneAllowedInHold: false,
+      dronePolicy_it: "Il sito dell'aeroporto non pubblica una regola sui droni: verifica con la compagnia aerea prima di partire.",
+      dronePolicy_en: "The airport website does not publish a drone rule: check with your airline before travelling.",
+      droneUnverified: true,
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Il sito dell'aeroporto non pubblica limiti per i powerbank: controlla le regole della tua compagnia aerea.",
+      powerbankPolicy_en: "The airport website does not publish power bank limits: check your airline's rules.",
+      powerbankUnverified: true,
+      officialSourceUrl: "https://www.antalya-airport.aero/passengers-visitors/passenger-guide/departing-from-ayt/luggage-security-information/how-to-pack-allowed-quantities-of-liquids",
+      lastVerifiedDate: "2026-12-14"
+    },
+    terminals: [
+      {
+        id: "int-1",
+        name: "Terminal Internazionale 1",
+        transferInfo_it: "Terminal internazionale collegato direttamente al terminal nazionale. Dista circa 2,5 km dal Terminal Internazionale 2.",
+        transferInfo_en: "International terminal directly connected to the Domestic Terminal. About 2.5 km from International Terminal 2."
+      },
+      {
+        id: "int-2",
+        name: "Terminal Internazionale 2",
+        transferInfo_it: "Secondo terminal internazionale, a circa 2,5 km dal Terminal 1: tra i due terminal si usano bus pubblici o taxi.",
+        transferInfo_en: "Second international terminal, about 2.5 km from Terminal 1: use the public bus or a taxi between the two."
+      },
+      {
+        id: "domestic",
+        name: "Terminal Nazionale",
+        transferInfo_it: "Terminal per i voli interni, collegato direttamente al Terminal Internazionale 1.",
+        transferInfo_en: "Terminal for domestic flights, directly connected to International Terminal 1."
+      }
+    ],
+    airlines: [],
+    amenities: [],
+    venues: [],
+    transports: [
+      {
+        id: "ayt-antray",
+        type: "metro",
+        name_it: "Tram AntRay",
+        name_en: "AntRay tram",
+        duration: "Variabile",
+        frequency: "Vedi orari Antalya Ulaşım",
+        estimatedCost: "Tariffa Antalyakart",
+        pickupLocation_it: "Fermata del tram all'aeroporto",
+        pickupLocation_en: "Airport tram stop",
+        details_it: "Il tram AntRay collega l'aeroporto al centro di Antalya, all'autostazione interurbana e a Fatih, con fermate a Meydan e Fatih. Gli orari sono sul sito Antalya Ulaşım.",
+        details_en: "The AntRay tram links the airport with Antalya city centre, the Intercity Bus Terminal and Fatih, stopping at Meydan and Fatih. Timetables are on the Antalya Ulaşım website."
+      },
+      {
+        id: "ayt-city-bus",
+        type: "bus",
+        name_it: "Autobus urbani",
+        name_en: "City buses",
+        duration: "Variabile",
+        frequency: "Vedi app Antalyakart",
+        estimatedCost: "Tariffa Antalyakart",
+        pickupLocation_it: "Fermate bus dei terminal",
+        pickupLocation_en: "Terminal bus stops",
+        details_it: "Bus pubblici per l'autostazione interurbana e il centro città; servono entrambi i terminal internazionali. Orari nell'app Antalyakart o al numero 0242 606 07 07.",
+        details_en: "Public buses to the Intercity Bus Terminal and the city centre, serving both international terminals. Times in the Antalyakart app or on 0242 606 07 07."
+      }
+    ],
+    lastUpdated: "2026-12-14"
+  },
 };
 
 
