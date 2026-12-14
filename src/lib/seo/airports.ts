@@ -16,7 +16,7 @@ const STATIC_SEO_APPROVED_IATAS = new Set([
   'FLR', 'TRN', 'VRN', 'CAG', 'OLB', 'BDS', 'TSF', 'AGP', 'VLC', 'SVQ',
   'OPO', 'BRU', 'GVA', 'EDI', 'MAN', 'NCE', 'HAM', 'OSL', 'IST', 'DOH', 'SIN',
   'ALC', 'BHX', 'LYS', 'MRS', 'BSL', 'DUS', 'BGO',
-  'STN', 'AYT', 'TIA', 'LTN', 'SUF', 'MLA', 'CRL', 'BRS', 'AHO',
+  'STN', 'AYT', 'TIA', 'LTN', 'SUF', 'MLA', 'CRL', 'BRS', 'AHO', 'TRS', 'GOA',
 ]);
 
 function isMeaningful(value: string | undefined, minimum = 20): boolean {
