@@ -17,6 +17,8 @@ export interface CompilationReport {
   errors: string[];
 }
 
+const CADENCE_GRACE_DAYS = 0.5;
+
 export class AirportCompilerEngine {
   /**
    * Resolves a search query or IATA candidate into a full Airport object.
@@ -458,8 +460,49 @@ export class AirportCompilerEngine {
   }
 
   /**
+   * Latest airport published by auto-expansion: an AVIATION_REGISTRY airport
+   * that no user ever requested. Used for the auto-expansion cadence only.
+   */
+  private async findLatestAutoExpandedAirport(): Promise<{ iata: string; createdAt: number } | null> {
+    if (!supabase) return null;
+
+    const userRequestedIatas = new Set<string>();
+    const { data: requestRows, error: requestError } = await supabase
+      .from('airport_requests')
+      .select('query, iata_code');
+    if (requestError) throw requestError;
+    for (const row of requestRows || []) {
+      const fromIata = row.iata_code?.trim().toUpperCase();
+      const fromCity = row.query ? CITY_TO_IATA[row.query.trim().toUpperCase()] : undefined;
+      const fromQuery = row.query?.trim().toUpperCase();
+      if (fromIata) userRequestedIatas.add(fromIata);
+      if (fromCity) userRequestedIatas.add(fromCity);
+      if (fromQuery && /^[A-Z]{3}$/.test(fromQuery)) userRequestedIatas.add(fromQuery);
+    }
+
+    const autoIatas = Object.keys(AVIATION_REGISTRY)
+      .map((iata) => iata.toUpperCase())
+      .filter((iata) => !userRequestedIatas.has(iata));
+    if (autoIatas.length === 0) return null;
+
+    const { data: latest, error } = await supabase
+      .from('airports')
+      .select('created_at, iata_code')
+      .in('iata_code', autoIatas)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (error) throw error;
+    if (!latest?.created_at) return null;
+
+    const createdAt = Date.parse(latest.created_at);
+    if (Number.isNaN(createdAt)) return null;
+    return { iata: latest.iata_code, createdAt };
+  }
+
+  /**
    * Autonomous Catalog Expansion:
-   * When zero pending user requests exist during a scheduled cron run,
+   * On every scheduled cron run, independently of user requests,
    * automatically selects the next unseeded, high-quality certified airport
    * from AVIATION_REGISTRY, compiles and seeds it to Supabase, evaluates its SEO
    * quality to ensure it is indexable, and returns the newly published airport.
@@ -479,31 +522,27 @@ export class AirportCompilerEngine {
     }
 
     try {
-      // 0. Enforce 3-day research & insertion cadence unless force is requested
+      // 0. Enforce the 3-day research & insertion cadence unless force is requested.
+      // Only airports added by auto-expansion count: a user-requested airport
+      // must not push back the scheduled one.
       const cadenceDays = options?.minIntervalDays ?? 3;
       if (!options?.force) {
         try {
-          const { data: latestAirport } = await supabase
-            .from('airports')
-            .select('created_at, iata_code')
-            .order('created_at', { ascending: false })
-            .limit(1)
-            .maybeSingle();
-
-          if (latestAirport?.created_at) {
-            const lastCreatedTime = Date.parse(latestAirport.created_at);
-            if (!Number.isNaN(lastCreatedTime)) {
-              const daysSinceLast = (Date.now() - lastCreatedTime) / (1000 * 60 * 60 * 24);
-              if (daysSinceLast < cadenceDays) {
-                return {
-                  expanded: false,
-                  message: `Auto-expansion cadence: 3-day interval active. Last airport (${latestAirport.iata_code}) was added ${daysSinceLast.toFixed(1)} days ago. Next research & insertion in ${(cadenceDays - daysSinceLast).toFixed(1)} days.`,
-                };
-              }
+          const lastAuto = await this.findLatestAutoExpandedAirport();
+          if (lastAuto) {
+            const daysSinceLast = (Date.now() - lastAuto.createdAt) / (1000 * 60 * 60 * 24);
+            // The cron fires at the same hour every 3 days, so the previous
+            // insertion is a few seconds/minutes less than 3 days old. Allow a
+            // 12-hour grace window so the scheduled run is not skipped.
+            if (daysSinceLast < cadenceDays - CADENCE_GRACE_DAYS) {
+              return {
+                expanded: false,
+                message: `Auto-expansion cadence: ${cadenceDays}-day interval active. Last auto-expanded airport (${lastAuto.iata}) was added ${daysSinceLast.toFixed(1)} days ago. Next research & insertion in ${(cadenceDays - daysSinceLast).toFixed(1)} days.`,
+              };
             }
           }
         } catch (cadenceErr) {
-          console.warn('Could not verify latest airport creation date for cadence check:', cadenceErr);
+          console.warn('Could not verify latest auto-expanded airport for cadence check:', cadenceErr);
         }
       }
 

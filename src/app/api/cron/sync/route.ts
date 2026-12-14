@@ -37,27 +37,25 @@ export async function GET(request: NextRequest) {
     const urlsForIndexNow = new Set<string>();
     const nightlyAirportEntries: NightlyReportAirportEntry[] = [];
 
-    // 1b. Autonomous Catalog Expansion: If zero user requests were processed, expand catalog with 1 certified airport
-    let autoExpandReport: { expanded: boolean; airport?: Airport; message: string; error?: string } | null = null;
-    if (compileReport.compiledAirportsCount === 0) {
-      console.info('🌱 [CRON_SYNC] Zero pending user requests found. Auto-expanding catalog by 1 certified airport...');
-      autoExpandReport = await airportCompilerEngine.autoExpandCatalog();
-      if (autoExpandReport.expanded && autoExpandReport.airport) {
-        console.info(`✅ [CRON_SYNC] Auto-expanded catalog with ${autoExpandReport.airport.iata} (${autoExpandReport.airport.name_it})`);
-        compileReport.publishedIatas.push(autoExpandReport.airport.iata);
-        compileReport.compiledAirportsCount += 1;
-        // Collect URLs for IndexNow immediate broadcast
-        urlsForIndexNow.add(`${SITE_URL}${airportPath(autoExpandReport.airport, 'it')}`);
-        urlsForIndexNow.add(`${SITE_URL}${airportPath(autoExpandReport.airport, 'en')}`);
+    // 1b. Autonomous Catalog Expansion: add 1 certified airport every 3 days,
+    // independently of user requests (the cadence is enforced by the engine).
+    console.info('🌱 [CRON_SYNC] Running scheduled catalog expansion (1 certified airport every 3 days)...');
+    const autoExpandReport: { expanded: boolean; airport?: Airport; message: string; error?: string } = await airportCompilerEngine.autoExpandCatalog();
+    if (autoExpandReport.expanded && autoExpandReport.airport) {
+      console.info(`✅ [CRON_SYNC] Auto-expanded catalog with ${autoExpandReport.airport.iata} (${autoExpandReport.airport.name_it})`);
+      compileReport.publishedIatas.push(autoExpandReport.airport.iata);
+      compileReport.compiledAirportsCount += 1;
+      // Collect URLs for IndexNow immediate broadcast
+      urlsForIndexNow.add(`${SITE_URL}${airportPath(autoExpandReport.airport, 'it')}`);
+      urlsForIndexNow.add(`${SITE_URL}${airportPath(autoExpandReport.airport, 'en')}`);
 
-        // Register in nightly entries
-        nightlyAirportEntries.push({
-          iata: autoExpandReport.airport.iata,
-          name: autoExpandReport.airport.name_it,
-          status: 'NEWLY_ADDED',
-          seoStatus: autoExpandReport.airport.seoStatus || 'indexable',
-        });
-      }
+      // Register in nightly entries
+      nightlyAirportEntries.push({
+        iata: autoExpandReport.airport.iata,
+        name: autoExpandReport.airport.name_it,
+        status: 'NEWLY_ADDED',
+        seoStatus: autoExpandReport.airport.seoStatus || 'indexable',
+      });
     }
 
     // 2. Fetch full active airport list (from Supabase or local fallback)

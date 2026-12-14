@@ -18,15 +18,19 @@ assert(
   'autoExpandCatalog must persist SEO evaluation to Supabase'
 );
 
-// 2. Verify cron sync route invokes autoExpandCatalog when compiledAirportsCount is 0
+// 2. Verify cron sync route invokes autoExpandCatalog on every run, independently of user requests
 const cronSyncFile = readFileSync('src/app/api/cron/sync/route.ts', 'utf8');
 assert(
-  cronSyncFile.includes('autoExpandReport = await airportCompilerEngine.autoExpandCatalog()'),
-  'cron sync route must invoke autoExpandCatalog when pending requests are 0'
+  cronSyncFile.includes('= await airportCompilerEngine.autoExpandCatalog()'),
+  'cron sync route must invoke autoExpandCatalog'
 );
 assert(
-  cronSyncFile.includes('compileReport.compiledAirportsCount === 0'),
-  'cron sync route must check compiledAirportsCount === 0 before auto-expanding'
+  !cronSyncFile.includes('compileReport.compiledAirportsCount === 0'),
+  'auto-expansion must not depend on user requests being empty'
+);
+assert(
+  engineFile.includes('findLatestAutoExpandedAirport') && engineFile.includes("from('airport_requests')") && engineFile.includes('CADENCE_GRACE_DAYS'),
+  '3-day cadence must count only auto-expanded airports, with a grace window for cron timing'
 );
 assert(
   cronSyncFile.includes('urlsForIndexNow.add(`${SITE_URL}${airportPath(autoExpandReport.airport, \'it\')}`)'),
