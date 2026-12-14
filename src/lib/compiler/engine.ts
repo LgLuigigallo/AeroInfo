@@ -263,6 +263,7 @@ export class AirportCompilerEngine {
     // 1. Seed to Supabase
     let publishedAirport = airport;
     let notificationsSent = 0;
+    let isNewAirport = !supabase;
     const notificationErrors: string[] = [];
     if (supabase) {
       const { data: existingAirport, error: existingError } = await supabase
@@ -272,6 +273,7 @@ export class AirportCompilerEngine {
         .maybeSingle();
       if (existingError) return { success: false, error: `Could not verify whether airport ${airport.iata} already exists.` };
       if (!existingAirport) {
+        isNewAirport = true;
         const seedResult = await seedAllAirportsToSupabase([airport]);
         if (!seedResult.success && seedResult.errors.length > 0) {
           console.warn(`Supabase seed warning for ${airport.iata}:`, seedResult.errors);
@@ -358,8 +360,10 @@ export class AirportCompilerEngine {
       }
     }
 
-    // 3. Notify Admin of new published airport unless skipped (e.g. handled by autoExpandCatalog with final status)
-    if (!options?.skipAdminNotification) {
+    // 3. Notify Admin of a newly inserted airport unless skipped (e.g. handled by
+    // autoExpandCatalog with final status). A request for an airport already in
+    // the catalog is not a new airport, so it does not trigger this email.
+    if (!options?.skipAdminNotification && isNewAirport) {
       try {
         await sendAdminAirportAddedNotification({
           airport: publishedAirport,
