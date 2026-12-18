@@ -102,8 +102,17 @@ assert(
   'vercel.json must schedule cron sync every 3 days (0 3 */3 * *)'
 );
 assert(
-  vercelJson.crons.some((c) => c.path === '/api/cron/requests' && c.schedule === '30 * * * *'),
-  'vercel.json must run the user request queue every hour'
+  vercelJson.crons.some((c) => c.path === '/api/cron/requests'),
+  'vercel.json must schedule the user request queue (daily on Hobby)'
+);
+assert(
+  vercelJson.crons.every((c) => /^\d+ \d+ /.test(c.schedule)),
+  'Vercel Hobby only allows cron jobs that run at most once per day'
+);
+const hourlyWorkflow = readFileSync('.github/workflows/user-requests-hourly.yml', 'utf8');
+assert(
+  hourlyWorkflow.includes('/api/cron/requests') && hourlyWorkflow.includes("cron: '17 * * * *'"),
+  'GitHub Actions must call the user request queue every hour'
 );
 
 // 6. Verify AVIATION_REGISTRY contains the 20 new curated airports

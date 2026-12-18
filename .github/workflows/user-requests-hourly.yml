@@ -1,0 +1,30 @@
+# Hourly safety net for user-requested airports.
+# New requests are published right after submission; this job retries anything
+# still queued so a requested airport goes live within an hour. It runs on
+# GitHub Actions because Vercel Hobby allows only daily cron jobs.
+# Needs the repository secret CRON_SECRET (same value as on Vercel).
+name: User requests (hourly)
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  process-requests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Process queued user requests
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::warning::CRON_SECRET repository secret is not set; skipping."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error --max-time 90 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            https://www.aero-info.eu/api/cron/requests
