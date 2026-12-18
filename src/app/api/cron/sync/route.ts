@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { scraperEngine } from '@/lib/scraper/engine';
 import { supabase, getLiveAirports, isSupabaseAdminConfigured } from '@/lib/supabase';
-import { airportCompilerEngine } from '@/lib/compiler/engine';
+import { airportCompilerEngine, CompilationReport } from '@/lib/compiler/engine';
 import { evaluateAirportSeoQuality, saveAirportSeoEvaluation, SITE_URL } from '@/lib/seo/airports';
 import { submitToIndexNow } from '@/lib/seo/indexnow';
 import { airportPath } from '@/lib/airport-slug';
@@ -29,10 +29,16 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    // 1. Autonomous Compilation: Process all pending user requests into published airports
-    console.info('🚀 [CRON_SYNC] Running autonomous compiler for pending user requests...');
-    const compileReport = await airportCompilerEngine.processPendingRequests();
-    console.info('✅ [CRON_SYNC] Autonomous compiler finished:', compileReport);
+    // 1. User requests are handled separately and with priority by
+    // /api/cron/requests (and right after submission), not by this 3-day run.
+    const compileReport: CompilationReport = {
+      totalPendingRequests: 0,
+      compiledAirportsCount: 0,
+      publishedIatas: [],
+      notifiedSubscribersCount: 0,
+      errors: [],
+      newAirports: [],
+    };
 
     const urlsForIndexNow = new Set<string>();
     const nightlyAirportEntries: NightlyReportAirportEntry[] = [];

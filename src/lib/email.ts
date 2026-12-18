@@ -322,7 +322,7 @@ AeroInfo Admin Notification System`;
           </div>
 
           <p style="font-size: 13px; color: #475569; margin: 0; line-height: 1.5;">
-            Lo scalo è stato registrato nel database. Verrà compilato ed esaminato automaticamente durante il ciclo di sync notturno (03:00 UTC).
+            Lo scalo è stato registrato nel database. Viene compilato e pubblicato subito dopo la richiesta; il controllo orario (/api/cron/requests) riprova entro un'ora se qualcosa non va.
           </p>
 
           <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 20px 0;" />

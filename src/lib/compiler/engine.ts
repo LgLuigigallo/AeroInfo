@@ -15,9 +15,12 @@ export interface CompilationReport {
   publishedIatas: string[];
   notifiedSubscribersCount: number;
   errors: string[];
+  /** Airports inserted for the first time in this run (not requests for airports already in the catalog). */
+  newAirports: Airport[];
 }
 
 const CADENCE_GRACE_DAYS = 0.5;
+const STALE_CLAIM_MINUTES = 15;
 
 export class AirportCompilerEngine {
   /**
@@ -254,7 +257,7 @@ export class AirportCompilerEngine {
     candidateIata?: string | null,
     specificRequestIds?: string[],
     options?: { origin?: 'user_requests' | 'auto_expansion' | 'admin_manual'; skipAdminNotification?: boolean }
-  ): Promise<{ success: boolean; airport?: Airport; error?: string; notificationsSent?: number; notificationErrors?: string[] }> {
+  ): Promise<{ success: boolean; airport?: Airport; isNewAirport?: boolean; error?: string; notificationsSent?: number; notificationErrors?: string[] }> {
     const airport = this.resolveAirport(query, candidateIata);
     if (!airport) {
       return { success: false, error: `Could not resolve airport for query: "${query}"` };
@@ -375,7 +378,7 @@ export class AirportCompilerEngine {
       }
     }
 
-    return { success: true, airport, notificationsSent, notificationErrors };
+    return { success: true, airport, isNewAirport, notificationsSent, notificationErrors };
   }
 
   /**
@@ -387,7 +390,8 @@ export class AirportCompilerEngine {
       compiledAirportsCount: 0,
       publishedIatas: [],
       notifiedSubscribersCount: 0,
-      errors: []
+      errors: [],
+      newAirports: []
     };
 
     if (!supabase) {
@@ -396,6 +400,16 @@ export class AirportCompilerEngine {
     }
 
     try {
+      // A run that died mid-compilation (timeout, crash) leaves its requests in
+      // 'scraping'. Put them back in the queue so the next run retries them.
+      const staleCutoff = new Date(Date.now() - STALE_CLAIM_MINUTES * 60 * 1000).toISOString();
+      const { error: staleError } = await supabase
+        .from('airport_requests')
+        .update({ status: 'queued', updated_at: new Date().toISOString() })
+        .eq('status', 'scraping')
+        .lt('updated_at', staleCutoff);
+      if (staleError) report.errors.push(`Could not requeue stale requests: ${staleError.message}`);
+
       const { data: pendingRequests, error } = await supabase
         .from('airport_requests')
         .select('*')
@@ -447,6 +461,7 @@ export class AirportCompilerEngine {
             report.compiledAirportsCount++;
             report.publishedIatas.push(result.airport.iata);
             report.notifiedSubscribersCount += result.notificationsSent || 0;
+            if (result.isNewAirport) report.newAirports.push(result.airport);
           } else if (result.error) {
             report.errors.push(result.error);
             await supabase.from('airport_requests').update({ status: 'queued', updated_at: new Date().toISOString(), scraped_data: { admin_or_cron_error: result.error } }).in('id', requestIds).eq('status', 'scraping');

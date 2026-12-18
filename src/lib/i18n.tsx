@@ -145,8 +145,8 @@ export const translations: Translations = {
   alreadyRequestedBadge: { it: 'Verifica già in corso', en: 'Verification in Progress' , es: 'Verificación en curso' },
   alreadyRequestedTitle: { it: 'Aeroporto già in fase di verifica', en: 'Airport Already in Verification' , es: 'Aeropuerto ya en fase de verificación' },
   alreadyRequestedDesc: {
-    it: 'Questo aeroporto è già stato richiesto ed è attualmente in lavorazione per il prossimo aggiornamento programmato. Non è necessario inviare una nuova richiesta: inserisci la tua email per ricevere l\'avviso non appena la scheda ufficiale sarà online.',
-    en: 'This airport has already been requested and is currently being processed for the upcoming scheduled update. No need to request it again: enter your email below to receive an alert when the official profile goes live.'
+    it: 'Questo aeroporto è già stato richiesto e sarà pubblicato entro un\'ora. Non è necessario inviare una nuova richiesta: inserisci la tua email per ricevere l\'avviso non appena la scheda ufficiale sarà online.',
+    en: 'This airport has already been requested and will be published within an hour. No need to request it again: enter your email below to receive an alert when the official profile goes live.'
   , es: 'Este aeropuerto ya ha sido solicitado y está en proceso. Deja tu correo para avisarte cuando esté publicado.' },
   subscribeAlertBtn: { it: 'Avvisami alla Pubblicazione', en: 'Notify Me When Published' , es: 'Avisarme al Publicar' },
   subscribeAlertSubmitting: { it: 'Iscrizione notifica in corso...', en: 'Subscribing to alert...' },

@@ -3,6 +3,10 @@
     {
       "path": "/api/cron/sync",
       "schedule": "0 3 */3 * *"
+    },
+    {
+      "path": "/api/cron/requests",
+      "schedule": "30 * * * *"
     }
   ]
 }
