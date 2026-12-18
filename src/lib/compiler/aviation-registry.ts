@@ -7930,6 +7930,112 @@ export const AVIATION_REGISTRY: Record<string, Airport> = {
     ],
     lastUpdated: "2026-12-14"
   },
+
+  ZTH: {
+    id: "zth",
+    iata: "ZTH",
+    icao: "LGZA",
+    name_it: "Aeroporto Internazionale di Zante Dionysios Solomos",
+    name_en: "Zakynthos International Airport Dionysios Solomos",
+    name_es: "Aeropuerto Internacional de Zante Dionysios Solomos",
+    city_it: "Zante",
+    city_en: "Zakynthos",
+    city_es: "Zante",
+    country_it: "Grecia",
+    country_en: "Greece",
+    country_es: "Grecia",
+    countryCode: "GR",
+    officialWebsite: "https://www.zth-airport.gr",
+    coordinates: {
+      lat: 37.7509,
+      lng: 20.8843
+    },
+    difficultyRating: 1,
+    difficultyLabel_it: "Scalo insulare compatto, con bus e taxi davanti al terminal",
+    difficultyLabel_en: "Compact island airport, with bus and taxis right outside the terminal",
+    averageSecurityWaitMin: 15,
+    recommendedArrivalHours: {
+      domestic: 1.5,
+      international: 2
+    },
+    navigationAdvice_it: "Terminal unico gestito da Fraport Greece. La fermata del bus per la città di Zante è fuori dal terminal, lato arrivi, e il posteggio taxi è davanti all'edificio. Ai controlli togli dal bagaglio a mano il sacchetto dei liquidi e il portatile. Ai varchi sono possibili attese più lunghe: per gli orari di check-in e imbarco fai riferimento alla compagnia aerea.",
+    navigationAdvice_en: "Single terminal run by Fraport Greece. The bus stop for Zakynthos town is outside the terminal on the arrivals side, and the taxi rank is in front of the building. At security take your liquids bag and laptop out of your cabin bag. Longer waits are possible at the checkpoints: check check-in and boarding times with your airline.",
+    securityPolicy: {
+      has3DScanners: false,
+      scannersNote_it: "Controllo con vaschette: liquidi, aerosol e gel vanno estratti dal bagaglio a mano; portatili e altri dispositivi elettronici grandi vanno tolti dalla custodia e messi in una vaschetta a parte.",
+      scannersNote_en: "Tray-based screening: liquids, aerosols and gels must come out of your cabin bag; laptops and other large electronics must be taken out of their cases and placed in a separate tray.",
+      liquidsAllowance_it: "Massimo 100 ml per contenitore in un solo sacchetto trasparente richiudibile da 1 litro a passeggero",
+      liquidsAllowance_en: "Max 100ml per container in one clear resealable 1-litre bag per passenger",
+      liquidsMustBeRemoved: true,
+      liquidsNote_it: "Medicinali, alimenti per l'infanzia e latte sono ammessi anche oltre i 100 ml. I liquidi del duty free oltre i 100 ml sono ammessi se sigillati nella busta di sicurezza (STEB) intatta con lo scontrino all'interno.",
+      liquidsNote_en: "Medicines, baby food and milk are allowed above 100ml. Duty-free liquids above 100ml are allowed if sealed in an intact security tamper-evident bag (STEB) with the receipt inside.",
+      electronicsInBag: false,
+      electronicsNote_it: "Computer portatili e altri dispositivi elettrici di grandi dimensioni vanno tolti dalla custodia e controllati in una vaschetta separata.",
+      electronicsNote_en: "Laptops and other large electrical items must be taken out of their cases and screened in a separate tray.",
+      droneAllowedInCabin: false,
+      droneAllowedInHold: false,
+      dronePolicy_it: "La pagina ufficiale sui controlli non tratta i droni: verifica con la compagnia aerea prima di partire.",
+      dronePolicy_en: "The official security page does not cover drones: check with your airline before travelling.",
+      droneUnverified: true,
+      maxPowerbankWh: 100,
+      powerbankPolicy_it: "Per le batterie al litio valgono regole speciali che dipendono dalla compagnia aerea: controlla i limiti prima di partire.",
+      powerbankPolicy_en: "Special rules apply to lithium batteries depending on the airline: check the limits before travelling.",
+      powerbankUnverified: true,
+      officialSourceUrl: "https://www.zth-airport.gr/en/category-detailed/ctg_id-169/nd_id-712",
+      lastVerifiedDate: "2026-12-18"
+    },
+    terminals: [
+      {
+        id: "main",
+        name: "Terminal passeggeri",
+        transferInfo_it: "Terminal unico: le partenze hanno un'area Schengen e un'area extra Schengen, con bar e ristoranti in entrambe.",
+        transferInfo_en: "Single terminal: departures has a Schengen area and a non-Schengen area, with cafes and restaurants in both."
+      }
+    ],
+    airlines: [],
+    amenities: [
+      {
+        id: "zth-wifi",
+        category: "wifi",
+        title_it: "Wi-Fi gratuito",
+        title_en: "Free Wi-Fi",
+        location_it: "Tutto l'aeroporto",
+        location_en: "Throughout the airport",
+        details_it: "Seleziona la rete Fraport-Free e apri il browser per la pagina di benvenuto. Il servizio è gratuito per tutti i passeggeri e visitatori.",
+        details_en: "Select the Fraport-Free network and open your browser for the welcome page. It is free for all travellers and visitors."
+      }
+    ],
+    venues: [],
+    transports: [
+      {
+        id: "zth-ktel",
+        type: "bus",
+        name_it: "Bus KTEL Zakynthos",
+        name_en: "KTEL Zakynthos bus",
+        duration: "Variabile",
+        frequency: "Vedi ktel-zakynthos.gr",
+        estimatedCost: "Vedi ktel-zakynthos.gr",
+        pickupLocation_it: "Fuori dal terminal, lato arrivi",
+        pickupLocation_en: "Outside the terminal, arrivals side",
+        details_it: "Bus tra l'aeroporto e la città di Zante. Orari e tariffe sono sul sito KTEL Zakynthos (ktel-zakynthos.gr).",
+        details_en: "Bus between the airport and Zakynthos town. Timetable and fares are on the KTEL Zakynthos website (ktel-zakynthos.gr)."
+      },
+      {
+        id: "zth-taxi",
+        type: "taxi",
+        name_it: "Taxi",
+        name_en: "Taxi",
+        duration: "Variabile",
+        frequency: "Al posteggio",
+        estimatedCost: "Non indicato dall'aeroporto",
+        pickupLocation_it: "Posteggio taxi davanti al terminal",
+        pickupLocation_en: "Taxi rank in front of the terminal",
+        details_it: "Il posteggio dei taxi si trova davanti all'edificio del terminal, all'uscita dagli arrivi.",
+        details_en: "The taxi rank is in front of the terminal building, as you leave arrivals."
+      }
+    ],
+    lastUpdated: "2026-12-18"
+  },
 };
 
 
@@ -8073,6 +8179,10 @@ export const CITY_TO_IATA: Record<string, string> = {
   HERAKLION: 'HER',
   RODI: 'RHO',
   RHODES: 'RHO',
+  ZANTE: 'ZTH',
+  ZACINTO: 'ZTH',
+  ZAKYNTHOS: 'ZTH',
+  ZAKINTHOS: 'ZTH',
   CORFU: 'CFU',
   CORFÙ: 'CFU',
   SANTORINI: 'JTR',
