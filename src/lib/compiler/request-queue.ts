@@ -3,6 +3,7 @@ import 'server-only';
 import { airportCompilerEngine, CompilationReport } from '@/lib/compiler/engine';
 import { evaluateAirportSeoQuality, saveAirportSeoEvaluation, SITE_URL } from '@/lib/seo/airports';
 import { submitToIndexNow } from '@/lib/seo/indexnow';
+import { sendAdminUnresolvedRequestNotification } from '@/lib/email';
 import { airportPath } from '@/lib/airport-slug';
 import type { AirportSeoStatus } from '@/types/airport';
 
@@ -22,6 +23,16 @@ export interface UserRequestQueueReport {
  */
 export async function processUserRequestQueue(): Promise<UserRequestQueueReport> {
   const compileReport = await airportCompilerEngine.processPendingRequests();
+
+  // Each unresolved request is parked once as 'needs_iata', so this email
+  // goes out once per request, not every hour.
+  for (const query of compileReport.unresolvedQueries) {
+    try {
+      await sendAdminUnresolvedRequestNotification(query);
+    } catch (err) {
+      console.error('Unresolved request email failed:', err);
+    }
+  }
 
   const seo: UserRequestQueueReport['seo'] = [];
   const urlsForIndexNow = new Set<string>();
