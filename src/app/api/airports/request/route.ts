@@ -1,5 +1,6 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { NextRequest, NextResponse, after } from 'next/server';
+import { supabase, isSupabaseAdminConfigured } from '@/lib/supabase';
+import { processUserRequestQueue } from '@/lib/compiler/request-queue';
 import { AirportScraperEngine, OFFICIAL_DOMAIN_WHITELIST } from '@/lib/scraper/engine';
 import { sendRequestConfirmationEmail, sendAdminAirportRequestNotification } from '@/lib/email';
 import { CITY_TO_IATA } from '@/lib/compiler/aviation-registry';
@@ -7,6 +8,25 @@ import { getClientIp, checkRateLimit } from '@/lib/security/rate-limit';
 import { sanitizePostgrestParam, isValidEmail } from '@/lib/security/sanitize';
 
 export const maxDuration = 60;
+
+/**
+ * User requests have priority: publish right after responding to the user,
+ * with the same flow as the cron. /api/cron/requests retries anything left.
+ */
+function publishQueuedRequestsAfterResponse() {
+  if (!supabase || !isSupabaseAdminConfigured()) return;
+  after(async () => {
+    try {
+      const report = await processUserRequestQueue();
+      console.info('✈️ [AIRPORT_REQUEST] Immediate publication finished:', {
+        published: report.compileReport.publishedIatas,
+        errors: report.compileReport.errors.length,
+      });
+    } catch {
+      console.warn('Immediate publication failed; /api/cron/requests will retry.');
+    }
+  });
+}
 
 /**
  * GET /api/airports/request?query=...
@@ -190,8 +210,8 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({
           success: false,
           alreadyRequested: true,
-          message_it: 'Questo aeroporto è già stato richiesto ed è in coda per il prossimo aggiornamento programmato di domani. Inserisci la tua email per ricevere la notifica.',
-          message_en: 'This airport has already been requested and is queued for tomorrow\'s scheduled update. Enter your email to be notified.'
+          message_it: 'Questo aeroporto è già stato richiesto e sarà pubblicato entro un\'ora. Inserisci la tua email per ricevere la notifica.',
+          message_en: 'This airport has already been requested and will be published within an hour. Enter your email to be notified.'
         }, { status: 400 });
       }
 
@@ -205,6 +225,8 @@ export async function POST(request: NextRequest) {
           created_at: new Date().toISOString()
         });
       }
+
+      publishQueuedRequestsAfterResponse();
 
       // Send confirmation email to subscriber
       let emailStatus: { sent: boolean; provider?: string; error?: string } = { sent: false };
@@ -251,10 +273,9 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    // 3. Queue new request for NEXT DAY'S scheduled sync cycle (03:00 UTC)
+    // 3. Queue the new request: it is published right after this response
+    // (see publishQueuedRequestsAfterResponse), within an hour at the latest.
     const scheduledDate = new Date();
-    scheduledDate.setDate(scheduledDate.getDate() + 1);
-    scheduledDate.setUTCHours(3, 0, 0, 0);
 
     let recordId = 'req-' + Date.now();
     if (supabase) {
@@ -282,6 +303,8 @@ export async function POST(request: NextRequest) {
         console.warn('Database error when saving request.');
       }
     }
+
+    publishQueuedRequestsAfterResponse();
 
     // 4. Dispatch Confirmation Email if user provided an email address
     let emailStatus: { sent: boolean; provider?: string; error?: string } = { sent: false };
@@ -330,7 +353,7 @@ export async function POST(request: NextRequest) {
       airportIata: candidateIata,
       query: query.trim(),
       status: 'queued',
-      scheduledFor: 'Prossimo aggiornamento programmato',
+      scheduledFor: 'Entro un\'ora',
       thankYouLine_it,
       thankYouLine_en,
       message_it: thankYouLine_it,

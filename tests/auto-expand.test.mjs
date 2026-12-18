@@ -70,11 +70,40 @@ assert(
   'evaluateAirportSeoQuality must include official authority domains'
 );
 
+// 4b. User requests are processed separately and with priority
+const requestsCronFile = readFileSync('src/app/api/cron/requests/route.ts', 'utf8');
+const requestRouteFile = readFileSync('src/app/api/airports/request/route.ts', 'utf8');
+const queueFile = readFileSync('src/lib/compiler/request-queue.ts', 'utf8');
+assert(
+  !cronSyncFile.includes('processPendingRequests()'),
+  'the 3-day sync cron must not process user requests'
+);
+assert(
+  requestsCronFile.includes('processUserRequestQueue()') && queueFile.includes('processPendingRequests()'),
+  '/api/cron/requests must process the user request queue'
+);
+assert(
+  requestRouteFile.includes('after(') && requestRouteFile.includes('processUserRequestQueue()'),
+  'a new user request must be published right after the response'
+);
+assert(
+  queueFile.includes('evaluateAirportSeoQuality(airport)') && queueFile.includes('submitToIndexNow('),
+  'user requests must follow the same SEO audit and IndexNow flow'
+);
+assert(
+  engineFile.includes('STALE_CLAIM_MINUTES'),
+  'requests stuck in scraping must be requeued'
+);
+
 // 5. Verify 3-day research & insertion cron cadence in vercel.json
 const vercelJson = JSON.parse(readFileSync('vercel.json', 'utf8'));
 assert(
   vercelJson.crons?.[0]?.schedule === '0 3 */3 * *',
   'vercel.json must schedule cron sync every 3 days (0 3 */3 * *)'
+);
+assert(
+  vercelJson.crons.some((c) => c.path === '/api/cron/requests' && c.schedule === '30 * * * *'),
+  'vercel.json must run the user request queue every hour'
 );
 
 // 6. Verify AVIATION_REGISTRY contains the 20 new curated airports
