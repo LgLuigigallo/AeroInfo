@@ -91,6 +91,10 @@ assert(
   'user requests must follow the same SEO audit and IndexNow flow'
 );
 assert(
+  engineFile.includes('report.unresolvedQueries.push(') && engineFile.includes('unresolved: true'),
+  'a query that matches no airport must wait for an admin, not fail the hourly run'
+);
+assert(
   engineFile.includes('STALE_CLAIM_MINUTES'),
   'requests stuck in scraping must be requeued'
 );
