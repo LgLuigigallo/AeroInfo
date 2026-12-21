@@ -25,6 +25,12 @@ jobs:
             echo "::warning::CRON_SECRET repository secret is not set; skipping."
             exit 0
           fi
-          curl --fail-with-body --silent --show-error --max-time 90 \
+          body=$(curl --fail-with-body --silent --show-error --max-time 90 \
             -H "Authorization: Bearer $CRON_SECRET" \
-            https://www.aero-info.eu/api/cron/requests
+            https://www.aero-info.eu/api/cron/requests) || { echo "$body"; exit 1; }
+          echo "$body"
+          # A query that matches no airport waits for an admin to assign an
+          # IATA code: flag it without failing the run.
+          echo "$body" | jq -r '.compileReport.unresolvedQueries[]? // empty | gsub("[\\r\\n%:]"; " ")' | while IFS= read -r query; do
+            echo "::warning::No airport matches the request \"$query\": assign an IATA code in the admin console."
+          done

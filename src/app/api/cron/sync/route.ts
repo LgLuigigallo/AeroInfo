@@ -37,6 +37,7 @@ export async function GET(request: NextRequest) {
       publishedIatas: [],
       notifiedSubscribersCount: 0,
       errors: [],
+      unresolvedQueries: [],
       newAirports: [],
     };
 

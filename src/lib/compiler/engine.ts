@@ -15,6 +15,11 @@ export interface CompilationReport {
   publishedIatas: string[];
   notifiedSubscribersCount: number;
   errors: string[];
+  /**
+   * Queries that match no known airport. They stay queued until an admin assigns
+   * an IATA code: they wait for a person, so they are not errors of the run.
+   */
+  unresolvedQueries: string[];
   /** Airports inserted for the first time in this run (not requests for airports already in the catalog). */
   newAirports: Airport[];
 }
@@ -257,10 +262,10 @@ export class AirportCompilerEngine {
     candidateIata?: string | null,
     specificRequestIds?: string[],
     options?: { origin?: 'user_requests' | 'auto_expansion' | 'admin_manual'; skipAdminNotification?: boolean }
-  ): Promise<{ success: boolean; airport?: Airport; isNewAirport?: boolean; error?: string; notificationsSent?: number; notificationErrors?: string[] }> {
+  ): Promise<{ success: boolean; airport?: Airport; isNewAirport?: boolean; error?: string; unresolved?: boolean; notificationsSent?: number; notificationErrors?: string[] }> {
     const airport = this.resolveAirport(query, candidateIata);
     if (!airport) {
-      return { success: false, error: `Could not resolve airport for query: "${query}"` };
+      return { success: false, unresolved: true, error: `Could not resolve airport for query: "${query}"` };
     }
 
     // 1. Seed to Supabase
@@ -391,6 +396,7 @@ export class AirportCompilerEngine {
       publishedIatas: [],
       notifiedSubscribersCount: 0,
       errors: [],
+      unresolvedQueries: [],
       newAirports: []
     };
 
@@ -463,7 +469,8 @@ export class AirportCompilerEngine {
             report.notifiedSubscribersCount += result.notificationsSent || 0;
             if (result.isNewAirport) report.newAirports.push(result.airport);
           } else if (result.error) {
-            report.errors.push(result.error);
+            if (result.unresolved) report.unresolvedQueries.push(sample.query);
+            else report.errors.push(result.error);
             await supabase.from('airport_requests').update({ status: 'queued', updated_at: new Date().toISOString(), scraped_data: { admin_or_cron_error: result.error } }).in('id', requestIds).eq('status', 'scraping');
           }
         } catch (itemErr: unknown) {
