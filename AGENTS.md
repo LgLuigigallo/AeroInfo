@@ -23,3 +23,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   5. The Header action items (Official Verification Tag, Feedback pill, and Language switcher pill) in `Header.tsx`.
 - **EXCEPTION**: ONLY if the user explicitly and directly requests a border on a specific element. Never re-add borders under any other circumstances.
 
+
+## Drinking Water Points (every airport, present and future)
+
+- Passengers want the exact spot (terminal, gate, landmark), not "after security". Whenever an airport is added to `src/data/airports.ts` or `src/lib/compiler/aviation-registry.ts`, research its fountains and add an entry to `src/data/water-points.ts`. `tests/water-points.test.mjs` fails until it is there.
+- Look in this order: the airport's own website or service charter, then recent traveller reports (for example wateratairports.com), then other guides. Record the source URL and the day it was read.
+- Never write a location without a source. If only a general statement exists, use `area`; if fountains are reported absent, `none`; if nothing is found, `unknown`.

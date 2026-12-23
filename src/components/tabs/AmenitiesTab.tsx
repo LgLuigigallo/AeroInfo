@@ -1,10 +1,11 @@
 'use client';
 
 import React from 'react';
-import { Zap, Wifi, Droplets, Moon, PackageCheck, Cigarette, MapPin, AlertCircle } from 'lucide-react';
+import { Zap, Wifi, Moon, PackageCheck, Cigarette, MapPin, AlertCircle } from 'lucide-react';
 import { Airport, AmenityCategory } from '@/types/airport';
 import { useLanguage } from '@/lib/i18n';
 import { UnverifiedBadge } from '@/components/UnverifiedBadge';
+import { WaterPointsCard } from '@/components/WaterPointsCard';
 
 interface AmenitiesTabProps {
   airport: Airport;
@@ -19,8 +20,6 @@ export function AmenitiesTab({ airport }: AmenitiesTabProps) {
         return <Zap className="w-4 h-4 text-amber-500" />;
       case 'wifi':
         return <Wifi className="w-4 h-4 text-blue-500" />;
-      case 'water_refill':
-        return <Droplets className="w-4 h-4 text-cyan-500" />;
       case 'quiet_area':
         return <Moon className="w-4 h-4 text-purple-500" />;
       case 'luggage_storage':
@@ -60,8 +59,9 @@ export function AmenitiesTab({ airport }: AmenitiesTabProps) {
 
   return (
     <div className="space-y-4">
+      <WaterPointsCard iata={airport.iata} />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        {(airport.amenities || []).map((item) => (
+        {(airport.amenities || []).filter((item) => item.category !== 'water_refill').map((item) => (
           <div
             key={item.id}
             className="p-4 sm:p-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xs space-y-3"
@@ -122,7 +122,7 @@ export function AmenitiesTab({ airport }: AmenitiesTabProps) {
               <div className="p-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200/80 dark:border-zinc-800">
                 <div className="flex items-center gap-1.5 text-zinc-400 font-mono font-bold mb-0.5 uppercase tracking-wider text-[10px]">
                   <MapPin className="w-3 h-3 text-blue-500" />
-                  <span>{lang === 'it' ? 'Posizione esatta verificata' : 'Exact Verified Location'}</span>
+                  <span>{lang === 'it' ? 'Posizione' : 'Location'}</span>
                 </div>
                 <span className="text-zinc-800 dark:text-zinc-200 font-medium leading-relaxed block text-[11px]">
                   {lang === 'it' ? item.location_it : item.location_en}
