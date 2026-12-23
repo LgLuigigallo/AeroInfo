@@ -39,7 +39,6 @@ export async function GET(request: NextRequest) {
       errors: [],
       unresolvedQueries: [],
       newAirports: [],
-      unresolvedQueries: [],
     };
 
     const urlsForIndexNow = new Set<string>();

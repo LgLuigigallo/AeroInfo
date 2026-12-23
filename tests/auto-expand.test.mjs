@@ -132,6 +132,11 @@ assert(
   readFileSync('src/app/api/admin/requests/route.ts', 'utf8').includes("status === 'needs_iata'"),
   'Assigning an IATA code must put a needs_iata request back in the queue'
 );
+assert(
+  engineFile.includes('refreshPlaceholderAirports') &&
+    readFileSync('src/lib/compiler/request-queue.ts', 'utf8').includes('...placeholders.refreshed'),
+  'Airports published with placeholder data must be replaced by their registry dossier and re-audited'
+);
 assert(registryFile_check(), 'Zante aliases must map to ZTH');
 function registryFile_check() {
   const r = readFileSync('src/lib/compiler/aviation-registry.ts', 'utf8');
