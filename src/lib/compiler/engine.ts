@@ -23,6 +23,8 @@ export interface CompilationReport {
   unresolvedQueries: string[];
   /** Airports inserted for the first time in this run (not requests for airports already in the catalog). */
   newAirports: Airport[];
+  /** Requests no airport could be found for: moved to 'needs_iata' so they are not retried every hour. */
+  unresolvedQueries: string[];
 }
 
 const CADENCE_GRACE_DAYS = 0.5;
@@ -472,6 +474,11 @@ export class AirportCompilerEngine {
             report.publishedIatas.push(result.airport.iata);
             report.notifiedSubscribersCount += result.notificationsSent || 0;
             if (result.isNewAirport) report.newAirports.push(result.airport);
+          } else if (result.error && result.error.startsWith('Could not resolve airport')) {
+            // Retrying cannot help: the query matches no known airport. Park it
+            // until an admin assigns the IATA code from the admin console.
+            report.unresolvedQueries.push(sample.query);
+            await supabase.from('airport_requests').update({ status: 'needs_iata', updated_at: new Date().toISOString(), scraped_data: { admin_or_cron_error: result.error } }).in('id', requestIds).eq('status', 'scraping');
           } else if (result.error) {
             if (result.unresolved) report.unresolvedQueries.push(sample.query);
             else report.errors.push(result.error);

@@ -51,7 +51,7 @@ const expectedIatas = [
   'VCE', 'CTA', 'PMO', 'FLR', 'TRN', 'VRN', 'CAG', 'LPA', 'TFS', 'IST', 'BRU', 'SIN',
   'OPO', 'SVQ', 'VLC', 'AGP', 'ALC', 'MAN', 'EDI', 'BHX', 'NCE', 'LYS', 'MRS', 'GVA',
   'BSL', 'HAM', 'DUS', 'OSL', 'BGO', 'DOH', 'BDS', 'TSF',
-  'STN', 'AYT', 'TIA', 'LTN', 'SUF', 'MLA', 'CRL', 'BRS', 'AHO', 'TRS', 'GOA'
+  'STN', 'AYT', 'TIA', 'LTN', 'SUF', 'MLA', 'CRL', 'BRS', 'AHO', 'TRS', 'GOA', 'ZTH'
 ];
 for (const iata of expectedIatas) {
   assert(
@@ -118,6 +118,25 @@ assert(
   hourlyWorkflow.includes('/api/cron/requests') && hourlyWorkflow.includes("cron: '17 * * * *'"),
   'GitHub Actions must call the user request queue every hour'
 );
+
+// 5b. Unresolvable user requests are parked once, not retried (and failed) every hour
+assert(
+  engineFile.includes("status: 'needs_iata'") && engineFile.includes('unresolvedQueries'),
+  'Requests that match no airport must be moved to needs_iata instead of being requeued'
+);
+assert(
+  readFileSync('src/lib/compiler/request-queue.ts', 'utf8').includes('sendAdminUnresolvedRequestNotification'),
+  'The admin must be emailed when a request needs an IATA code'
+);
+assert(
+  readFileSync('src/app/api/admin/requests/route.ts', 'utf8').includes("status === 'needs_iata'"),
+  'Assigning an IATA code must put a needs_iata request back in the queue'
+);
+assert(registryFile_check(), 'Zante aliases must map to ZTH');
+function registryFile_check() {
+  const r = readFileSync('src/lib/compiler/aviation-registry.ts', 'utf8');
+  return r.includes("ZANTE: 'ZTH'") && r.includes("ZAKYNTHOS: 'ZTH'") && r.includes('  ZTH: {');
+}
 
 // 6. Verify AVIATION_REGISTRY contains the 20 new curated airports
 const registryFile = readFileSync('src/lib/compiler/aviation-registry.ts', 'utf8');

@@ -63,7 +63,11 @@ export async function POST(request: NextRequest) {
     if (!manualIata) {
       return NextResponse.json({ error: 'Codice IATA non valido (richieste esattamente 3 lettere, es. NAS).' }, { status: 400 });
     }
-    const { data, error } = await adminDb.from('airport_requests').update({ iata_code: manualIata, updated_at: new Date().toISOString() }).eq('id', id).select('id, iata_code').maybeSingle();
+    const { data, error } = await adminDb.from('airport_requests').update({ iata_code: manualIata, updated_at: new Date().toISOString() }).eq('id', id).select('id, iata_code, status').maybeSingle();
+    // A request parked because no airport matched goes back in the queue now that it has a code.
+    if (data?.status === 'needs_iata') {
+      await adminDb.from('airport_requests').update({ status: 'queued', updated_at: new Date().toISOString() }).eq('id', id).eq('status', 'needs_iata');
+    }
     if (error) return NextResponse.json({ error: 'Impossibile aggiornare il codice IATA.' }, { status: 503 });
     if (!data) return NextResponse.json({ error: 'Richiesta non trovata.' }, { status: 404 });
     await writeAdminAudit(identity, 'request.assign_iata.completed', 'airport_request', id, { iata_code: manualIata }, 'success');
