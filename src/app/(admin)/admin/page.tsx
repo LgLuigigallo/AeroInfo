@@ -24,7 +24,7 @@ const sections: { id: Section; label: string; icon: typeof Gauge }[] = [
 ];
 
 const labelStatus: Record<string, string> = {
-  queued: 'In coda', pending: 'In attesa', queued_weekly: 'Pianificata', scraping: 'In elaborazione', published: 'Pubblicata', cancelled: 'Annullata', needs_iata: 'Serve IATA',
+  queued: 'In coda', pending: 'In attesa', queued_weekly: 'Pianificata', scraping: 'In elaborazione', published: 'Pubblicata', cancelled: 'Annullata', needs_iata: 'Serve IATA', needs_dossier: 'Serve scheda',
   approved: 'Approvata',
   pending_verification: 'Da verificare', verified: 'Verificata', unconfirmed: 'Non confermata', new: 'Nuovo', reviewed: 'Esaminato', resolved: 'Risolto',
   pending_quality: 'In revisione', indexable: 'Indicizzabile', blocked: 'Bloccato', SUCCESS: 'Completata', FAILED: 'Con errori',
@@ -176,7 +176,7 @@ export default function AdminPage() {
       {section === 'overview' && <Overview overview={overview} onOpen={setSection} />}
         {section !== 'overview' && <>
         {section !== 'audit' && <div className="admin-filters"><label className="admin-search"><Search size={16} /><input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder={section === 'requests' ? 'Cerca nome, città o IATA…' : section === 'syncs' ? 'Cerca codice IATA…' : 'Cerca…'} /></label>
-          <label className="admin-select"><SlidersHorizontal size={15} /><select value={statusFilter} onChange={(event) => { setStatusFilter(event.target.value); setPage(1); }}><option value="">Tutti gli stati</option>{(section === 'requests' ? ['queued', 'pending', 'queued_weekly', 'needs_iata', 'scraping', 'published', 'cancelled'] : section === 'suggestions' ? ['pending_verification', 'verified', 'unconfirmed'] : section === 'feedback' ? ['new', 'reviewed', 'resolved'] : section === 'syncs' ? ['SUCCESS', 'FAILED'] : ['pending_quality', 'indexable', 'blocked']).map((value) => <option key={value} value={value}>{labelStatus[value] || value}</option>)}</select><ChevronDown size={14} /></label>
+          <label className="admin-select"><SlidersHorizontal size={15} /><select value={statusFilter} onChange={(event) => { setStatusFilter(event.target.value); setPage(1); }}><option value="">Tutti gli stati</option>{(section === 'requests' ? ['queued', 'pending', 'queued_weekly', 'needs_iata', 'needs_dossier', 'scraping', 'published', 'cancelled'] : section === 'suggestions' ? ['pending_verification', 'verified', 'unconfirmed'] : section === 'feedback' ? ['new', 'reviewed', 'resolved'] : section === 'syncs' ? ['SUCCESS', 'FAILED'] : ['pending_quality', 'indexable', 'blocked']).map((value) => <option key={value} value={value}>{labelStatus[value] || value}</option>)}</select><ChevronDown size={14} /></label>
           {(section === 'suggestions' || section === 'feedback') && <label className="admin-select"><SlidersHorizontal size={15} /><select value={categoryFilter} onChange={(event) => { setCategoryFilter(event.target.value); setPage(1); }}><option value="">Tutte le categorie</option>{(section === 'suggestions' ? ['3d_scanners', 'liquids', 'drones', 'power_outlets', 'terminals', 'dining', 'other'] : ['suggestion', 'bug_report', 'inquiry', 'general']).map((value) => <option key={value} value={value}>{value.replaceAll('_', ' ')}</option>)}</select><ChevronDown size={14} /></label>}
           {(section === 'requests' || section === 'suggestions' || section === 'feedback' || section === 'syncs') && <div className="admin-date-filters"><label>Da<input type="date" value={dateFrom} onChange={(event) => { setDateFrom(event.target.value); setPage(1); }} /></label><label>A<input type="date" value={dateTo} onChange={(event) => { setDateTo(event.target.value); setPage(1); }} /></label></div>}
         </div>}
@@ -237,7 +237,7 @@ function Overview({ overview, onOpen }: { overview: Row | null; onOpen: (section
 function Requests({ rows, total, onDetail, onRun, onAssignIata, onApprove, onCancel, busy }: { rows: Row[]; total: number; onDetail: (row: Row) => void; onRun: (row: Row) => void; onAssignIata: (row: Row) => void; onApprove: (id: string) => void; onCancel: (id: string) => void; busy: boolean }) {
   if (!rows.length) return <Empty text="Nessuna richiesta corrisponde ai filtri." />;
   return <section className="admin-panel"><div className="admin-panel-heading"><div><p className="admin-eyebrow">CODA AUTOMATICA</p><h2>{total} richieste</h2></div></div><div className="admin-table-wrap"><table><thead><tr><th>Ricerca</th><th>IATA</th><th>Stato</th><th>Revisione admin</th><th>Ricevuta</th><th>Programmata</th><th>Contatto</th><th>Azioni</th></tr></thead><tbody>{rows.map((row) => {
-    const pending = ['queued', 'pending', 'queued_weekly'].includes(String(row.status));
+    const pending = ['queued', 'pending', 'queued_weekly', 'needs_iata', 'needs_dossier'].includes(String(row.status));
     const displayIata = row.iata_code ? String(row.iata_code) : row.resolved_iata ? `${String(row.resolved_iata)} (auto)` : null;
     return <tr key={String(row.id)}>
       <td><button className="admin-row-link" onClick={() => onDetail(row)}>{String(row.query)}</button></td>

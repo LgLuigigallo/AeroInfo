@@ -761,21 +761,29 @@ https://www.aero-info.eu`;
 }
 
 /**
- * Tells the admin that a user request matched no known airport. The request
- * is parked as 'needs_iata' until the admin assigns the code in the console.
+ * Tells the admin that a user request is parked: without `iata` it needs a
+ * code ('needs_iata'), with it the airport has no dossier yet ('needs_dossier').
  */
-export async function sendAdminUnresolvedRequestNotification(query: string): Promise<SendEmailResult> {
+export async function sendAdminUnresolvedRequestNotification(query: string, iata: string | null = null): Promise<SendEmailResult> {
   const cleanQuery = query.trim();
-  const subject = `[AeroInfo • Serve IATA] ${cleanQuery.toUpperCase()}`;
-  const text = `Una richiesta utente non corrisponde a nessun aeroporto conosciuto.
+  const label = iata ? 'Serve scheda' : 'Serve IATA';
+  const title = iata ? `Serve la scheda di ${cleanQuery} (${iata})` : `Serve un codice IATA: ${cleanQuery}`;
+  const problem = iata
+    ? 'Per questo aeroporto non esiste ancora una scheda con fonti verificate, quindi non è stato pubblicato nulla.'
+    : 'Questa richiesta utente non corrisponde a nessun aeroporto conosciuto.';
+  const nextStep = iata
+    ? 'Quando la scheda viene aggiunta al registro, il controllo orario la pubblica e avvisa chi l\'ha richiesta. Se il codice è sbagliato, correggilo in Admin > Richieste.'
+    : 'Apri Admin > Richieste e assegna il codice IATA: se la scheda esiste, il controllo orario la pubblica entro un\'ora.';
+  const subject = `[AeroInfo • ${label}] ${cleanQuery.toUpperCase()}`;
+  const text = `${problem}
 
-Ricerca: ${cleanQuery}
+Ricerca: ${cleanQuery}${iata ? `\nIATA: ${iata}` : ''}
 
-La richiesta è ferma con stato "Serve IATA" e non viene più riprovata ogni ora.
-Per pubblicarla, apri Admin > Richieste e assegna il codice IATA: il controllo orario la pubblica entro un'ora.
+La richiesta è in attesa con stato "${label}".
+${nextStep}
 
 ---
 AeroInfo Admin Notification System`;
-  const html = `<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"></head><body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; margin: 0; padding: 24px; color: #0f172a;"><div style="max-width: 580px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; padding: 24px;"><h2 style="font-size: 20px; margin: 0 0 12px 0;">Serve un codice IATA: ${escapeHtml(cleanQuery)}</h2><p style="font-size: 14px; line-height: 1.6;">Questa richiesta utente non corrisponde a nessun aeroporto conosciuto. È ferma con stato <strong>Serve IATA</strong> e non viene più riprovata ogni ora.</p><p style="font-size: 14px; line-height: 1.6;">Per pubblicarla, apri <strong>Admin &gt; Richieste</strong> e assegna il codice IATA: il controllo orario la pubblica entro un'ora.</p></div></body></html>`;
+  const html = `<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"></head><body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; margin: 0; padding: 24px; color: #0f172a;"><div style="max-width: 580px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; padding: 24px;"><h2 style="font-size: 20px; margin: 0 0 12px 0;">${escapeHtml(title)}</h2><p style="font-size: 14px; line-height: 1.6;">${escapeHtml(problem)} È in attesa con stato <strong>${label}</strong>.</p><p style="font-size: 14px; line-height: 1.6;">${escapeHtml(nextStep)}</p></div></body></html>`;
   return sendEmail({ to: getAdminNotificationEmail(), subject, html, text });
 }

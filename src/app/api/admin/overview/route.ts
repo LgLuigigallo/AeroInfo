@@ -6,7 +6,7 @@ export async function GET(request: NextRequest) {
   if (!isAdminIdentity(identity)) return identity;
   if (!adminDb) return NextResponse.json({ error: 'Archivio admin non configurato.' }, { status: 503 });
   const [requests, suggestions, feedback, seo, syncs] = await Promise.all([
-    adminDb.from('airport_requests').select('id', { count: 'exact', head: true }).in('status', ['pending', 'queued', 'queued_weekly', 'scraping']),
+    adminDb.from('airport_requests').select('id', { count: 'exact', head: true }).in('status', ['pending', 'queued', 'queued_weekly', 'needs_iata', 'needs_dossier', 'scraping']),
     adminDb.from('airport_suggestions').select('id', { count: 'exact', head: true }).eq('status', 'pending_verification'),
     adminDb.from('site_feedback').select('id', { count: 'exact', head: true }).in('status', ['new', 'reviewed']),
     adminDb.from('airports').select('iata_code', { count: 'exact', head: true }).eq('seo_status', 'pending_quality'),
