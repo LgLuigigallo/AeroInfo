@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { adminDb, isAdminIdentity, requireAdmin, writeAdminAudit } from '@/lib/admin/server';
-import { airportCompilerEngine } from '@/lib/compiler/engine';
+import { airportCompilerEngine, PARKED_REQUEST_STATUSES, parkedStatusFor } from '@/lib/compiler/engine';
 import { sanitizePostgrestParam } from '@/lib/security/sanitize';
 
 export async function GET(request: NextRequest) {
@@ -58,15 +58,15 @@ export async function POST(request: NextRequest) {
   try { await writeAdminAudit(identity, actionName, 'airport_request', id); }
   catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : 'Audit non disponibile.' }, { status: 503 }); }
 
-  const eligible = ['pending', 'queued', 'queued_weekly'];
+  const eligible = ['pending', 'queued', 'queued_weekly', ...PARKED_REQUEST_STATUSES];
   if (action === 'assign_iata') {
     if (!manualIata) {
       return NextResponse.json({ error: 'Codice IATA non valido (richieste esattamente 3 lettere, es. NAS).' }, { status: 400 });
     }
     const { data, error } = await adminDb.from('airport_requests').update({ iata_code: manualIata, updated_at: new Date().toISOString() }).eq('id', id).select('id, iata_code, status').maybeSingle();
-    // A request parked because no airport matched goes back in the queue now that it has a code.
-    if (data?.status === 'needs_iata') {
-      await adminDb.from('airport_requests').update({ status: 'queued', updated_at: new Date().toISOString() }).eq('id', id).eq('status', 'needs_iata');
+    // A parked request goes back in the queue now that its code changed.
+    if (data && (PARKED_REQUEST_STATUSES as readonly string[]).includes(data.status)) {
+      await adminDb.from('airport_requests').update({ status: 'queued', updated_at: new Date().toISOString() }).eq('id', id).in('status', [...PARKED_REQUEST_STATUSES]);
     }
     if (error) return NextResponse.json({ error: 'Impossibile aggiornare il codice IATA.' }, { status: 503 });
     if (!data) return NextResponse.json({ error: 'Richiesta non trovata.' }, { status: 404 });
@@ -118,9 +118,10 @@ export async function POST(request: NextRequest) {
   }
   const result = await airportCompilerEngine.compileAndPublishAirport(claim.query, effectiveIata, claimedIds);
   if (!result.success) {
-    await adminDb.from('airport_requests').update({ status: 'queued', updated_at: new Date().toISOString(), scraped_data: { admin_run_error: result.error || 'Elaborazione non riuscita' } }).in('id', claimedIds).eq('status', 'scraping');
+    const failedStatus = result.unresolved ? parkedStatusFor(effectiveIata) : 'queued';
+    await adminDb.from('airport_requests').update({ status: failedStatus, updated_at: new Date().toISOString(), scraped_data: { admin_run_error: result.error || 'Elaborazione non riuscita' } }).in('id', claimedIds).eq('status', 'scraping');
     await writeAdminAudit(identity, 'request.run.completed', 'airport_request', id, { status: 'failed' }, 'failure');
-    return NextResponse.json({ success: false, error: result.error || 'Elaborazione non riuscita.' }, { status: 422 });
+    return NextResponse.json({ success: false, error: failedStatus === 'needs_dossier' ? `Nessuna scheda verificata per ${effectiveIata}: la richiesta resta in attesa.` : failedStatus === 'needs_iata' ? 'Nessun aeroporto corrisponde: assegna un codice IATA.' : result.error || 'Elaborazione non riuscita.' }, { status: 422 });
   }
   const { data: finalRequest } = await adminDb.from('airport_requests').select('status').eq('id', id).maybeSingle();
   await writeAdminAudit(identity, 'request.run.completed', 'airport_request', id, { status: finalRequest?.status || 'published', airportIata: result.airport?.iata, notificationsSent: result.notificationsSent || 0, notificationErrorCount: result.notificationErrors?.length || 0 }, 'success');

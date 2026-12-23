@@ -24,11 +24,11 @@ export interface UserRequestQueueReport {
 export async function processUserRequestQueue(): Promise<UserRequestQueueReport> {
   const compileReport = await airportCompilerEngine.processPendingRequests();
 
-  // Each unresolved request is parked once as 'needs_iata', so this email
-  // goes out once per request, not every hour.
-  for (const query of compileReport.unresolvedQueries) {
+  // Each unresolved request is parked once, so this email goes out once per
+  // request, not every hour.
+  for (const parked of compileReport.parkedRequests) {
     try {
-      await sendAdminUnresolvedRequestNotification(query);
+      await sendAdminUnresolvedRequestNotification(parked.query, parked.status === 'needs_dossier' ? parked.iata : null);
     } catch (err) {
       console.error('Unresolved request email failed:', err);
     }

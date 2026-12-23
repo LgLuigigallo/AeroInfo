@@ -29,8 +29,8 @@ jobs:
             -H "Authorization: Bearer $CRON_SECRET" \
             https://www.aero-info.eu/api/cron/requests) || { echo "$body"; exit 1; }
           echo "$body"
-          # A query that matches no airport waits for an admin to assign an
-          # IATA code: flag it without failing the run.
+          # A query without a sourced dossier waits for an admin (IATA code or
+          # dossier missing): flag it without failing the run.
           echo "$body" | jq -r '.compileReport.unresolvedQueries[]? // empty | gsub("[\\r\\n%:]"; " ")' | while IFS= read -r query; do
-            echo "::warning::No airport matches the request \"$query\": assign an IATA code in the admin console."
+            echo "::warning::No verified airport dossier for the request \"$query\": it is on hold, see the admin console."
           done

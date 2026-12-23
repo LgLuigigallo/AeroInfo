@@ -38,6 +38,7 @@ export async function GET(request: NextRequest) {
       notifiedSubscribersCount: 0,
       errors: [],
       unresolvedQueries: [],
+      parkedRequests: [],
       newAirports: [],
     };
 

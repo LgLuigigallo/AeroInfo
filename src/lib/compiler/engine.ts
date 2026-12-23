@@ -7,8 +7,19 @@ import { airportPath } from '@/lib/airport-slug';
 import { airportsData } from '@/data/airports';
 import { getStaticAirportSlugs } from '@/lib/static-airport-slugs';
 import { sanitizePostgrestParam } from '@/lib/security/sanitize';
-import { cleanOfficialWebsiteUrl } from '@/lib/aviation-authority';
 import { evaluateAirportSeoQuality, saveAirportSeoEvaluation } from '@/lib/seo/airports';
+
+/**
+ * Requests that cannot be published yet: 'needs_iata' waits for an admin to
+ * assign a code, 'needs_dossier' has a code but no dossier in AVIATION_REGISTRY.
+ * Both go back in the queue by themselves once they resolve to an airport.
+ */
+export const PARKED_REQUEST_STATUSES = ['needs_iata', 'needs_dossier'] as const;
+export type ParkedRequestStatus = (typeof PARKED_REQUEST_STATUSES)[number];
+
+export function parkedStatusFor(iata?: string | null): ParkedRequestStatus {
+  return iata && /^[A-Z]{3}$/i.test(iata.trim()) ? 'needs_dossier' : 'needs_iata';
+}
 
 export interface CompilationReport {
   totalPendingRequests: number;
@@ -17,23 +28,25 @@ export interface CompilationReport {
   notifiedSubscribersCount: number;
   errors: string[];
   /**
-   * Queries that match no known airport. They are parked as 'needs_iata' until an
-   * admin assigns an IATA code: they wait for a person, so they are not errors of the run.
+   * Queries parked in this run because no sourced dossier matches them. They
+   * wait for a person, so they are not errors of the run.
    */
   unresolvedQueries: string[];
+  parkedRequests: Array<{ query: string; iata: string | null; status: ParkedRequestStatus }>;
   /** Airports inserted for the first time in this run (not requests for airports already in the catalog). */
   newAirports: Airport[];
 }
 
 const CADENCE_GRACE_DAYS = 0.5;
 const STALE_CLAIM_MINUTES = 15;
-/** Coordinates given to synthesized airports; no real airport in the catalog has them. */
+/** Coordinates of airports once published with synthesized data; no real airport in the catalog has them. */
 const PLACEHOLDER_COORDINATES = { lat: 45, lng: 12 };
 
 export class AirportCompilerEngine {
   /**
    * Resolves a search query or IATA candidate into a full Airport object.
-   * Guarantees strict resolution without slicing arbitrary city names.
+   * Guarantees strict resolution without slicing arbitrary city names, and
+   * only returns airports with a sourced dossier.
    */
   public resolveAirport(query: string, candidateIata?: string | null): Airport | null {
     const cleanQuery = query.trim().toUpperCase();
@@ -59,6 +72,13 @@ export class AirportCompilerEngine {
       if (AVIATION_REGISTRY[targetIata]) {
         return AVIATION_REGISTRY[targetIata];
       }
+
+      // The code is known but has no dossier: a loose name search would return
+      // a different airport ("Kos" matches "Nikos Kazantzakis" in Heraklion).
+      // Only a three-letter query that is exactly a city name is still a match.
+      return [...airportsData, ...Object.values(AVIATION_REGISTRY)].find(
+        (a) => targetIata === cleanQuery && [a.city_it, a.city_en].some((city) => city.toUpperCase() === cleanQuery)
+      ) || null;
     }
 
     // 3. Search by exact or partial city/airport name in static airportsData
@@ -105,156 +125,9 @@ export class AirportCompilerEngine {
       }
     }
 
-    // 5. Fallback Synthesizer ONLY if targetIata is a verified 3-letter IATA code
-    if (targetIata && /^[A-Z]{3}$/.test(targetIata)) {
-      return this.synthesizeGenericAirport(targetIata, query);
-    }
-
+    // No sourced dossier: never publish made-up data. The request is parked
+    // until the airport is added to AVIATION_REGISTRY (see PARKED_REQUEST_STATUSES).
     return null;
-  }
-
-  /**
-   * Synthesizes a standardized, certified passenger dossier following EU & ICAO aviation standards.
-   */
-  private synthesizeGenericAirport(iata: string, originalQuery: string): Airport {
-    const formattedCity = originalQuery.replace(/[^a-zA-Z\s]/g, '').trim();
-    const city = formattedCity.length > 2 && formattedCity.toUpperCase() !== iata
-      ? formattedCity.charAt(0).toUpperCase() + formattedCity.slice(1).toLowerCase()
-      : iata;
-
-    const officialSite = cleanOfficialWebsiteUrl(null, iata, 'EU');
-
-    return {
-      id: iata.toLowerCase(),
-      iata: iata.toUpperCase(),
-      icao: `L${iata.toUpperCase().slice(0, 3)}`,
-      name_it: `Aeroporto Internazionale di ${city} (${iata})`,
-      name_en: `${city} International Airport (${iata})`,
-      city_it: city,
-      city_en: city,
-      country_it: 'Europa / Internazionale',
-      country_en: 'Europe / International',
-      countryCode: 'EU',
-      officialWebsite: officialSite,
-      coordinates: { ...PLACEHOLDER_COORDINATES },
-      difficultyRating: 2,
-      difficultyLabel_it: 'Standard passeggeri',
-      difficultyLabel_en: 'Standard passenger flow',
-      averageSecurityWaitMin: 18,
-      recommendedArrivalHours: { domestic: 2, international: 3 },
-      navigationAdvice_it: `Terminal passeggeri operativo. Seguire la segnaletica per i varchi di sicurezza e raggiungere l'area imbarchi con almeno 2 ore di anticipo.`,
-      navigationAdvice_en: `Operational passenger terminal. Follow overhead directional signs to security and arrive at least 2 hours before flight departure.`,
-      securityPolicy: {
-        has3DScanners: false,
-        scannersNote_it: 'Scanner radiogeni convenzionali. Obbligatorio separare liquidi ed elettronica.',
-        scannersNote_en: 'Standard X-ray scanners. Liquids and electronics must be separated into trays.',
-        liquidsAllowance_it: 'Massimo 100ml per flacone in sacchetto trasparente richiudibile da 1 litro',
-        liquidsAllowance_en: 'Max 100ml per bottle in 1L transparent resealable bag',
-        liquidsMustBeRemoved: true,
-        liquidsNote_it: 'Tutti i liquidi superiori a 100ml devono essere riposti nel bagaglio registrato in stiva.',
-        liquidsNote_en: 'All liquids larger than 100ml must be placed in checked luggage.',
-        electronicsInBag: false,
-        electronicsNote_it: 'Computer portatili, tablet e lettori e-book vanno estratti prima dello scanner.',
-        electronicsNote_en: 'Laptops, tablets, and e-readers must be placed in separate security bins.',
-        droneAllowedInCabin: true,
-        droneAllowedInHold: false,
-        dronePolicy_it: 'Ammesso nel bagaglio a mano con batterie LiPo isolate (max 100Wh).',
-        dronePolicy_en: 'Permitted in cabin luggage only with batteries disconnected (max 100Wh).',
-        maxPowerbankWh: 100,
-        powerbankPolicy_it: 'Ammessi solo in cabina fino a 100Wh (vietati in stiva).',
-        powerbankPolicy_en: 'Allowed only in carry-on up to 100Wh (prohibited in checked luggage).',
-        officialSourceUrl: '',
-        liquidsUnverified: true,
-        electronicsUnverified: true,
-        droneUnverified: true,
-        powerbankUnverified: true,
-        lastVerifiedDate: ''
-      },
-      terminals: [
-        {
-          id: 't-main',
-          name: 'Terminal 1',
-          transferInfo_it: 'Terminal principale per partenze e arrivi passeggeri.',
-          transferInfo_en: 'Main passenger terminal for departures and arrivals.',
-          isUnverified: true
-        }
-      ],
-      airlines: [
-        { airlineName: 'Voli di Linea & Low Cost', iataCode: 'ALL', terminal: 'Terminal 1', isUnverified: true }
-      ],
-      amenities: [
-        {
-          id: `${iata.toLowerCase()}-wifi`,
-          category: 'wifi',
-          title_it: 'Connessione Wi-Fi Gratuita',
-          title_en: 'Free Wi-Fi Internet',
-          terminal: 'Terminal 1',
-          location_it: 'In tutto il terminal',
-          location_en: 'Terminal-wide',
-          details_it: 'Rete Wi-Fi aperta disponibile in tutte le aree passeggeri.',
-          details_en: 'Open Wi-Fi network available throughout the terminal.',
-          isUnverified: true
-        },
-        {
-          id: `${iata.toLowerCase()}-power`,
-          category: 'power_charging',
-          title_it: 'Prese elettriche e porte USB',
-          title_en: 'Power Sockets & USB Charging',
-          terminal: 'Terminal 1',
-          location_it: 'Presso le sedute delle sale d\'attesa',
-          location_en: 'Near boarding gate waiting areas',
-          details_it: 'Prese per la ricarica di smartphone e computer portatili.',
-          details_en: 'Outlets for charging smartphones and mobile devices.',
-          isUnverified: true
-        }
-      ],
-      venues: [
-        {
-          id: `${iata.toLowerCase()}-v1`,
-          name: 'Airport Coffee & Snack Bar',
-          category: 'cafe',
-          terminal: 'Terminal 1',
-          location: 'Airside - Area imbarchi',
-          hours: '05:00 - 22:00',
-          isEarlyMorning: true,
-          serviceType: 'coffee_snack',
-          highlightNote_it: 'Caffetteria, cornetti caldi, bibite e snack veloci.',
-          highlightNote_en: 'Coffee, pastries, cold beverages and quick snacks.',
-          isUnverified: true
-        }
-      ],
-      transports: [
-        {
-          id: `${iata.toLowerCase()}-bus`,
-          type: 'bus',
-          name_it: 'Autobus Navetta Centro Città',
-          name_en: 'Airport City Shuttle Bus',
-          duration: '25-35 min',
-          frequency: 'Ogni 30 minuti',
-          estimatedCost: '5,00 - 8,00 €',
-          pickupLocation_it: 'Fronte uscita Arrivi',
-          pickupLocation_en: 'Outside Arrivals hall',
-          details_it: 'Collegamento diretto tra l\'aeroporto e la stazione centrale della città.',
-          details_en: 'Direct bus connection between airport and central train station.',
-          isUnverified: true
-        },
-        {
-          id: `${iata.toLowerCase()}-taxi`,
-          type: 'taxi',
-          name_it: 'Servizio Taxi Ufficiale',
-          name_en: 'Official Taxi Service',
-          duration: '15-25 min',
-          frequency: 'Disponibile h24 agli Arrivi',
-          estimatedCost: '20,00 - 30,00 €',
-          pickupLocation_it: 'Corsia taxi all\'uscita Arrivi',
-          pickupLocation_en: 'Taxi rank at Arrivals exit',
-          details_it: 'Tariffa a tassametro per il centro città.',
-          details_en: 'Metered fares to city center.',
-          isUnverified: true
-        }
-      ],
-      lastUpdated: ''
-    };
   }
 
   /**
@@ -403,6 +276,7 @@ export class AirportCompilerEngine {
       notifiedSubscribersCount: 0,
       errors: [],
       unresolvedQueries: [],
+      parkedRequests: [],
       newAirports: []
     };
 
@@ -421,6 +295,8 @@ export class AirportCompilerEngine {
         .eq('status', 'scraping')
         .lt('updated_at', staleCutoff);
       if (staleError) report.errors.push(`Could not requeue stale requests: ${staleError.message}`);
+
+      await this.requeueResolvableRequests(report);
 
       const { data: pendingRequests, error } = await supabase
         .from('airport_requests')
@@ -475,10 +351,12 @@ export class AirportCompilerEngine {
             report.notifiedSubscribersCount += result.notificationsSent || 0;
             if (result.isNewAirport) report.newAirports.push(result.airport);
           } else if (result.unresolved) {
-            // Retrying cannot help: the query matches no known airport. Park it
-            // until an admin assigns the IATA code from the admin console.
+            // Retrying cannot help until someone assigns a code or adds the dossier.
+            const requestedIata = sample.iata_code || key;
+            const status = parkedStatusFor(requestedIata);
             report.unresolvedQueries.push(sample.query);
-            await supabase.from('airport_requests').update({ status: 'needs_iata', updated_at: new Date().toISOString(), scraped_data: { admin_or_cron_error: result.error } }).in('id', requestIds).eq('status', 'scraping');
+            report.parkedRequests.push({ query: sample.query, iata: status === 'needs_dossier' ? requestedIata : null, status });
+            await supabase.from('airport_requests').update({ status, updated_at: new Date().toISOString(), scraped_data: { admin_or_cron_error: result.error } }).in('id', requestIds).eq('status', 'scraping');
           } else if (result.error) {
             report.errors.push(result.error);
             await supabase.from('airport_requests').update({ status: 'queued', updated_at: new Date().toISOString(), scraped_data: { admin_or_cron_error: result.error } }).in('id', requestIds).eq('status', 'scraping');
@@ -495,9 +373,30 @@ export class AirportCompilerEngine {
     return report;
   }
 
+  /** Puts parked requests back in the queue once a dossier or alias resolves them. */
+  private async requeueResolvableRequests(report: CompilationReport): Promise<void> {
+    if (!supabase) return;
+    const { data, error } = await supabase
+      .from('airport_requests')
+      .select('id, query, iata_code')
+      .in('status', [...PARKED_REQUEST_STATUSES]);
+    if (error) {
+      report.errors.push(`Could not read parked requests: ${error.message}`);
+      return;
+    }
+    const ids = (data || []).filter((row) => this.resolveAirport(row.query, row.iata_code)).map((row) => row.id);
+    if (!ids.length) return;
+    const { error: requeueError } = await supabase
+      .from('airport_requests')
+      .update({ status: 'queued', updated_at: new Date().toISOString() })
+      .in('id', ids)
+      .in('status', [...PARKED_REQUEST_STATUSES]);
+    if (requeueError) report.errors.push(`Could not requeue parked requests: ${requeueError.message}`);
+  }
+
   /**
-   * Replaces airports published with synthesized placeholder data (see
-   * synthesizeGenericAirport) once AVIATION_REGISTRY holds a sourced dossier
+   * Replaces airports published with synthesized placeholder data before
+   * requests without a dossier were parked, once AVIATION_REGISTRY holds a sourced dossier
    * for them. Rows edited by an admin are left alone.
    */
   public async refreshPlaceholderAirports(): Promise<{ refreshed: Airport[]; errors: string[] }> {

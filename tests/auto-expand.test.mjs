@@ -121,21 +121,29 @@ assert(
 
 // 5b. Unresolvable user requests are parked once, not retried (and failed) every hour
 assert(
-  engineFile.includes("status: 'needs_iata'") && engineFile.includes('unresolvedQueries'),
-  'Requests that match no airport must be moved to needs_iata instead of being requeued'
+  engineFile.includes("? 'needs_dossier' : 'needs_iata'") && engineFile.includes('requeueResolvableRequests'),
+  'Requests without a sourced dossier must be parked, and requeued once one exists'
+);
+assert(
+  !engineFile.includes('synthesizeGenericAirport') && !engineFile.includes('Airport City Shuttle Bus'),
+  'The compiler must never publish synthesized airport data'
 );
 assert(
   readFileSync('src/lib/compiler/request-queue.ts', 'utf8').includes('sendAdminUnresolvedRequestNotification'),
   'The admin must be emailed when a request needs an IATA code'
 );
 assert(
-  readFileSync('src/app/api/admin/requests/route.ts', 'utf8').includes("status === 'needs_iata'"),
-  'Assigning an IATA code must put a needs_iata request back in the queue'
+  readFileSync('src/app/api/admin/requests/route.ts', 'utf8').includes('PARKED_REQUEST_STATUSES as readonly string[]).includes(data.status)'),
+  'Assigning an IATA code must put a parked request back in the queue'
 );
 assert(
   engineFile.includes('refreshPlaceholderAirports') &&
     readFileSync('src/lib/compiler/request-queue.ts', 'utf8').includes('...placeholders.refreshed'),
   'Airports published with placeholder data must be replaced by their registry dossier and re-audited'
+);
+assert(
+  engineFile.includes('targetIata === cleanQuery && [a.city_it, a.city_en]'),
+  'A known IATA code without a dossier must not fall back to a loose name match with another airport'
 );
 assert(registryFile_check(), 'Zante aliases must map to ZTH');
 function registryFile_check() {
