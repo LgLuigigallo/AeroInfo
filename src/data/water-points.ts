@@ -662,6 +662,7 @@ const WATER_INFO: Record<string, WaterInfo> = {
     it: 'I viaggiatori segnalano fontanelle fuori da tutti i bagni, prima e dopo i controlli, e alcuni erogatori di acqua calda. L\'aeroporto non elenca i gate.',
     en: 'Travellers report fountains outside all toilets, before and after security, plus some hot water machines. The airport does not list gates.'
   }),
+  ZTH: unknown(),
   NAS: unknown(),
   DJG: unknown(),
   HKG: exact(press('Sleeping in Airports', 'https://www.sleepinginairports.net/asia/hongkong.htm'), [

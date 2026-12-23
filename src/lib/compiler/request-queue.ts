@@ -34,9 +34,14 @@ export async function processUserRequestQueue(): Promise<UserRequestQueueReport>
     }
   }
 
+  // Airports published with placeholder data get their sourced dossier as soon
+  // as the registry has one, then go through the same SEO audit as new ones.
+  const placeholders = await airportCompilerEngine.refreshPlaceholderAirports();
+  compileReport.errors.push(...placeholders.errors);
+
   const seo: UserRequestQueueReport['seo'] = [];
   const urlsForIndexNow = new Set<string>();
-  for (const airport of compileReport.newAirports) {
+  for (const airport of [...compileReport.newAirports, ...placeholders.refreshed]) {
     try {
       const reasons = evaluateAirportSeoQuality(airport);
       const hasPlaceholder = reasons.some((reason) => reason.includes('segnaposto/generici'));

@@ -17,18 +17,18 @@ export interface CompilationReport {
   notifiedSubscribersCount: number;
   errors: string[];
   /**
-   * Queries that match no known airport. They stay queued until an admin assigns
-   * an IATA code: they wait for a person, so they are not errors of the run.
+   * Queries that match no known airport. They are parked as 'needs_iata' until an
+   * admin assigns an IATA code: they wait for a person, so they are not errors of the run.
    */
   unresolvedQueries: string[];
   /** Airports inserted for the first time in this run (not requests for airports already in the catalog). */
   newAirports: Airport[];
-  /** Requests no airport could be found for: moved to 'needs_iata' so they are not retried every hour. */
-  unresolvedQueries: string[];
 }
 
 const CADENCE_GRACE_DAYS = 0.5;
 const STALE_CLAIM_MINUTES = 15;
+/** Coordinates given to synthesized airports; no real airport in the catalog has them. */
+const PLACEHOLDER_COORDINATES = { lat: 45, lng: 12 };
 
 export class AirportCompilerEngine {
   /**
@@ -136,7 +136,7 @@ export class AirportCompilerEngine {
       country_en: 'Europe / International',
       countryCode: 'EU',
       officialWebsite: officialSite,
-      coordinates: { lat: 45.0, lng: 12.0 },
+      coordinates: { ...PLACEHOLDER_COORDINATES },
       difficultyRating: 2,
       difficultyLabel_it: 'Standard passeggeri',
       difficultyLabel_en: 'Standard passenger flow',
@@ -474,14 +474,13 @@ export class AirportCompilerEngine {
             report.publishedIatas.push(result.airport.iata);
             report.notifiedSubscribersCount += result.notificationsSent || 0;
             if (result.isNewAirport) report.newAirports.push(result.airport);
-          } else if (result.error && result.error.startsWith('Could not resolve airport')) {
+          } else if (result.unresolved) {
             // Retrying cannot help: the query matches no known airport. Park it
             // until an admin assigns the IATA code from the admin console.
             report.unresolvedQueries.push(sample.query);
             await supabase.from('airport_requests').update({ status: 'needs_iata', updated_at: new Date().toISOString(), scraped_data: { admin_or_cron_error: result.error } }).in('id', requestIds).eq('status', 'scraping');
           } else if (result.error) {
-            if (result.unresolved) report.unresolvedQueries.push(sample.query);
-            else report.errors.push(result.error);
+            report.errors.push(result.error);
             await supabase.from('airport_requests').update({ status: 'queued', updated_at: new Date().toISOString(), scraped_data: { admin_or_cron_error: result.error } }).in('id', requestIds).eq('status', 'scraping');
           }
         } catch (itemErr: unknown) {
@@ -494,6 +493,33 @@ export class AirportCompilerEngine {
     }
 
     return report;
+  }
+
+  /**
+   * Replaces airports published with synthesized placeholder data (see
+   * synthesizeGenericAirport) once AVIATION_REGISTRY holds a sourced dossier
+   * for them. Rows edited by an admin are left alone.
+   */
+  public async refreshPlaceholderAirports(): Promise<{ refreshed: Airport[]; errors: string[] }> {
+    if (!supabase) return { refreshed: [], errors: [] };
+    const { data, error } = await supabase
+      .from('airports')
+      .select('iata_code')
+      .eq('latitude', PLACEHOLDER_COORDINATES.lat)
+      .eq('longitude', PLACEHOLDER_COORDINATES.lng)
+      .not('admin_content_locked', 'is', true);
+    if (error) return { refreshed: [], errors: [`Could not look for placeholder airports: ${error.message}`] };
+
+    const refreshed: Airport[] = [];
+    const errors: string[] = [];
+    for (const row of data || []) {
+      const curated = AVIATION_REGISTRY[row.iata_code.toUpperCase()];
+      if (!curated) continue;
+      const result = await seedAllAirportsToSupabase([curated]);
+      if (result.success) refreshed.push(curated);
+      else errors.push(...result.errors);
+    }
+    return { refreshed, errors };
   }
 
   /**
