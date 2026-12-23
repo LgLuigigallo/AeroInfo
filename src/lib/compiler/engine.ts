@@ -395,9 +395,11 @@ export class AirportCompilerEngine {
   }
 
   /**
-   * Replaces airports published with synthesized placeholder data before
-   * requests without a dossier were parked, once AVIATION_REGISTRY holds a sourced dossier
-   * for them. Rows edited by an admin are left alone.
+   * Replaces airports published with synthesized placeholder data (from before
+   * requests without a dossier were parked) once AVIATION_REGISTRY holds a
+   * sourced dossier for them. This includes rows an admin edited: while the
+   * coordinates are still the placeholder ones, the rest of the row is made up
+   * too. Once replaced, a row no longer matches.
    */
   public async refreshPlaceholderAirports(): Promise<{ refreshed: Airport[]; errors: string[] }> {
     if (!supabase) return { refreshed: [], errors: [] };
@@ -405,8 +407,7 @@ export class AirportCompilerEngine {
       .from('airports')
       .select('iata_code')
       .eq('latitude', PLACEHOLDER_COORDINATES.lat)
-      .eq('longitude', PLACEHOLDER_COORDINATES.lng)
-      .not('admin_content_locked', 'is', true);
+      .eq('longitude', PLACEHOLDER_COORDINATES.lng);
     if (error) return { refreshed: [], errors: [`Could not look for placeholder airports: ${error.message}`] };
 
     const refreshed: Airport[] = [];
@@ -414,7 +415,7 @@ export class AirportCompilerEngine {
     for (const row of data || []) {
       const curated = AVIATION_REGISTRY[row.iata_code.toUpperCase()];
       if (!curated) continue;
-      const result = await seedAllAirportsToSupabase([curated]);
+      const result = await seedAllAirportsToSupabase([curated], { allowAdminLocked: true });
       if (result.success) refreshed.push(curated);
       else errors.push(...result.errors);
     }

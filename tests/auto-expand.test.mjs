@@ -138,6 +138,7 @@ assert(
 );
 assert(
   engineFile.includes('refreshPlaceholderAirports') &&
+    engineFile.includes('seedAllAirportsToSupabase([curated], { allowAdminLocked: true })') &&
     readFileSync('src/lib/compiler/request-queue.ts', 'utf8').includes('...placeholders.refreshed'),
   'Airports published with placeholder data must be replaced by their registry dossier and re-audited'
 );
