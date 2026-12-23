@@ -5,6 +5,7 @@ import { seedAllAirportsToSupabase } from '@/lib/supabase-sync';
 import { sendAirportPublishedEmail, sendAdminAirportAddedNotification } from '@/lib/email';
 import { airportPath } from '@/lib/airport-slug';
 import { airportsData } from '@/data/airports';
+import { getStaticAirportSlugs } from '@/lib/static-airport-slugs';
 import { sanitizePostgrestParam } from '@/lib/security/sanitize';
 import { cleanOfficialWebsiteUrl } from '@/lib/aviation-authority';
 import { evaluateAirportSeoQuality, saveAirportSeoEvaluation } from '@/lib/seo/airports';
@@ -288,7 +289,10 @@ export class AirportCompilerEngine {
           return { success: false, error: `Airport ${airport.iata} was not fully saved; request remains pending.` };
         }
       }
-      if (existingAirport?.seo_slug_it || existingAirport?.seo_slug_en) {
+      const staticSlugs = getStaticAirportSlugs(airport.iata);
+      if (staticSlugs) {
+        publishedAirport = { ...airport, ...staticSlugs };
+      } else if (existingAirport?.seo_slug_it || existingAirport?.seo_slug_en) {
         publishedAirport = {
           ...airport,
           seoSlugIt: existingAirport.seo_slug_it || undefined,

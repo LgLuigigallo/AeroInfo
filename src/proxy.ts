@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { airportsData } from '@/data/airports';
 import { makeAirportSlug } from '@/lib/airport-slug';
+import { getStaticAirportSlugs } from '@/lib/static-airport-slugs';
 
 type AirportSlugRow = {
   iata_code: string;
@@ -19,7 +20,9 @@ function slugFromDatabaseName(name: string, iata: string): string {
 }
 
 async function getAirportSlug(iata: string): Promise<string | null> {
-  const staticAirport = airportsData.find((airport) => airport.iata.toUpperCase() === iata);
+  // Same slug the catalog redirect uses, so ?airport=XXX reaches it in one hop.
+  const staticSlugs = getStaticAirportSlugs(iata);
+  if (staticSlugs) return staticSlugs.seoSlugIt;
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -38,15 +41,15 @@ async function getAirportSlug(iata: string): Promise<string | null> {
         const row = rows[0];
         if (row) {
           if (row.seo_slug_it) return row.seo_slug_it;
-          if (!staticAirport && row.name_it) return slugFromDatabaseName(row.name_it, iata);
+          if (row.name_it) return slugFromDatabaseName(row.name_it, iata);
         }
       }
     } catch {
-      // Keep legacy links working for the curated static airport catalog.
+      // Database unavailable: leave the request untouched.
     }
   }
 
-  return staticAirport ? makeAirportSlug(staticAirport, 'it') : null;
+  return null;
 }
 
 function hasStaticAirportSlug(slug: string, lang: 'it' | 'en' | 'es'): boolean {
