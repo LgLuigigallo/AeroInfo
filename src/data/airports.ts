@@ -301,38 +301,6 @@ export const airportsData: Airport[] = [
             isVerified: true
           },
           {
-            id: 'prg-map-t2-water-c',
-            category: 'water',
-            name_it: 'Fontanella Acqua Potabile Gratuita (Gate C02)',
-            name_en: 'Free Drinking Water Fountain (Gate C02)',
-            location_it: 'Presso i servizi igienici di fronte al Gate C02',
-            location_en: 'Next to restrooms opposite Gate C02',
-            terminal: 'Terminal 2',
-            zone: 'Molo C',
-            x: 67,
-            y: 32,
-            availability: 'moderate',
-            details_it: 'Distributore con erogatore a getto verticale progettato per riempire rapidamente borracce e bottiglie vuote post-sicurezza.',
-            details_en: 'Vertical jet dispenser designed for rapid refill of empty water bottles post-security.',
-            isVerified: true
-          },
-          {
-            id: 'prg-map-t2-water-d',
-            category: 'water',
-            name_it: 'Fontanella Acqua Potabile Gratuita (Gate D01)',
-            name_en: 'Free Drinking Water Fountain (Gate D01)',
-            location_it: 'Presso i servizi igienici vicino al Gate D01',
-            location_en: 'Next to restrooms near Gate D01',
-            terminal: 'Terminal 2',
-            zone: 'Molo D',
-            x: 67,
-            y: 68,
-            availability: 'moderate',
-            details_it: 'Erogatore gratuito di acqua potabile fresca per borracce.',
-            details_en: 'Free chilled drinking water dispenser for refillable bottles.',
-            isVerified: true
-          },
-          {
             id: 'prg-map-t2-pilsner',
             category: 'dining',
             name_it: 'Pilsner Urquell Original Restaurant',
@@ -419,22 +387,6 @@ export const airportsData: Airport[] = [
             availability: 'scarce',
             details_it: 'Poche prese Schuko disponibili nel corridoio centrale prima dell\'accesso al singolo gate d\'imbarco.',
             details_en: 'Limited Schuko outlets in central corridor before entering gated boarding areas.',
-            isVerified: true
-          },
-          {
-            id: 'prg-map-t1-water',
-            category: 'water',
-            name_it: 'Fontanella Acqua Potabile (Gate A04)',
-            name_en: 'Free Drinking Water Fountain (Gate A04)',
-            location_it: 'Presso i servizi igienici vicino al Gate A04',
-            location_en: 'Next to restrooms near Gate A04',
-            terminal: 'Terminal 1',
-            zone: 'Molo A',
-            x: 55,
-            y: 40,
-            availability: 'moderate',
-            details_it: 'Erogatore gratuito per borracce disponibile nel corridoio principale del T1.',
-            details_en: 'Free bottle refilling station located along main T1 concourse.',
             isVerified: true
           }
         ]

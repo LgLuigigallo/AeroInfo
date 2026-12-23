@@ -33,6 +33,7 @@ import {
 import { Airport, TerminalMapPOI, MapPoiCategory, VenueItem } from '@/types/airport';
 import { useLanguage } from '@/lib/i18n';
 import { UnverifiedBadge } from '@/components/UnverifiedBadge';
+import { WaterPointsCard } from '@/components/WaterPointsCard';
 import { cleanOfficialWebsiteUrl } from '@/lib/aviation-authority';
 
 interface TerminalMapTabProps {
@@ -220,7 +221,8 @@ export function TerminalMapTab({ airport }: TerminalMapTabProps) {
       isVerified: true
     });
 
-    // B. Key Passenger Amenities (Water, Power, Lounge)
+    // B. Key Passenger Amenities (Power, Lounge). Water points are listed in WaterPointsCard:
+    // their real coordinates are unknown, so they never get a pin on the drawing.
     airport.amenities.forEach((am, idx) => {
       let cat: MapPoiCategory = 'info';
       let x = 45;
@@ -230,10 +232,6 @@ export function TerminalMapTab({ airport }: TerminalMapTabProps) {
         cat = 'power';
         x = 65 + (idx * 6) % 15;
         y = 35 + (idx * 8) % 15;
-      } else if (am.category === 'water_refill') {
-        cat = 'water';
-        x = 55 + (idx * 6) % 12;
-        y = 65 + (idx * 6) % 15;
       } else if (am.category === 'quiet_area') {
         cat = 'lounge';
         x = 86;
@@ -517,6 +515,8 @@ export function TerminalMapTab({ airport }: TerminalMapTabProps) {
           </div>
         </div>
 
+        <WaterPointsCard iata={airport.iata} />
+
         {/* Terminal Switcher Bar (se multi-terminal) */}
         {terminals.length > 1 && (
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-100/70 dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-800">
@@ -599,12 +599,8 @@ export function TerminalMapTab({ airport }: TerminalMapTabProps) {
           </button>
           <button
             type="button"
-            onClick={() => setSelectedCategory('water')}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-semibold shrink-0 transition-all cursor-pointer ${
-              selectedCategory === 'water'
-                ? 'bg-cyan-500 text-white shadow-xs'
-                : 'bg-cyan-500/10 text-cyan-800 dark:text-cyan-300 hover:bg-cyan-500/20 border border-cyan-500/20'
-            }`}
+            onClick={() => document.getElementById('water-points')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-semibold shrink-0 transition-all cursor-pointer bg-cyan-500/10 text-cyan-800 dark:text-cyan-300 hover:bg-cyan-500/20"
           >
             <Droplets className="w-3.5 h-3.5" />
             <span>{t('filterWater')}</span>
