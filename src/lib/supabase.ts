@@ -3,6 +3,7 @@ import 'server-only';
 import { createClient } from '@supabase/supabase-js';
 import { Airport } from '@/types/airport';
 import { airportsData } from '@/data/airports';
+import { getStaticAirportSlugs } from '@/lib/static-airport-slugs';
 import { AVIATION_REGISTRY } from '@/lib/compiler/aviation-registry';
 import { cleanOfficialWebsiteUrl, isGeneralAviationAirport } from '@/lib/aviation-authority';
 
@@ -80,6 +81,8 @@ export async function getLiveAirports(): Promise<Airport[]> {
         (a) => a.iata.toUpperCase() === upperIata
       ) || AVIATION_REGISTRY[upperIata];
 
+      const staticSlugs = getStaticAirportSlugs(upperIata);
+
       const cleanSite = cleanOfficialWebsiteUrl(
         row.official_website || staticMatch?.officialWebsite,
         upperIata,
@@ -99,8 +102,9 @@ export async function getLiveAirports(): Promise<Airport[]> {
       return {
         id: row.iata_code.toLowerCase(),
         seoStatus: row.seo_status || 'pending_quality',
-        seoSlugIt: row.seo_slug_it || undefined,
-        seoSlugEn: row.seo_slug_en || undefined,
+        seoSlugIt: staticSlugs?.seoSlugIt || row.seo_slug_it || undefined,
+        seoSlugEn: staticSlugs?.seoSlugEn || row.seo_slug_en || undefined,
+        seoSlugEs: staticSlugs?.seoSlugEs,
         seoLastEvaluatedAt: row.seo_last_evaluated_at || undefined,
         seoBlockReasons: Array.isArray(row.seo_block_reasons) ? row.seo_block_reasons : [],
         createdAt: row.created_at || undefined,
